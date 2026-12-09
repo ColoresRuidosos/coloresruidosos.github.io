@@ -33,6 +33,17 @@
       },
       "vista": "2026-12-08T18:33:03.645775-06:00"
     },
+    "https://consequence.net/2026/12/bad-bunny-rips-trump-administration": {
+      "c": {
+        "artista": "Bad Bunny",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-08T22:28:48.615158-06:00"
+    },
     "https://consequence.net/2026/12/best-holiday-headphone-deals-2026": {
       "c": null,
       "vista": "2026-12-08T18:33:03.645775-06:00"
@@ -524,10 +535,6 @@
         "titulo_lanzamiento": "Ni tú de mí"
       },
       "vista": "2026-12-08T18:33:03.645775-06:00"
-    },
-    "https://indierocks.mx/musica/noticias/nuevos-discos-del-28-de-noviembre-al-4-de-diciembre": {
-      "c": null,
-      "vista": "2026-12-04T20:10:35.747986-06:00"
     },
     "https://indierocks.mx/musica/noticias/self-affirmations-lo-nuevo-de-winona-fighter": {
       "c": {
@@ -1627,16 +1634,19 @@
     "antonio luque|lanzamiento": "2026-11-25T20:34:11.356807-06:00",
     "arcade fire|anuncio": "2026-11-25T20:34:11.356807-06:00",
     "ashe|lanzamiento": "2026-11-30T22:28:18.293815-06:00",
+    "asobi seksu|anuncio": "2026-12-08T22:28:48.615158-06:00",
     "atlas sound|lanzamiento": "2026-11-29T15:35:08.850144-06:00",
     "avalanches|lanzamiento": "2026-12-05T15:44:12.720122-06:00",
     "baskiat|lanzamiento": "2026-12-08T18:33:03.645775-06:00",
     "beatles|anuncio": "2026-11-27T16:30:20.207632-06:00",
+    "beck|gira": "2026-12-08T22:28:48.615158-06:00",
     "benjamin clementine|gira": "2026-11-25T16:57:38.801443-06:00",
     "blanco pinata|lanzamiento": "2026-12-08T18:33:03.645775-06:00",
     "blnko|gira": "2026-12-08T00:36:37.924204-06:00",
     "bradford cox|anuncio": "2026-11-26T20:33:59.724685-06:00",
     "buck meek|lanzamiento": "2026-12-02T06:16:43.761474-06:00",
     "burial|lanzamiento": "2026-12-05T15:44:12.720122-06:00",
+    "cage the elephant|anuncio": "2026-12-08T22:28:48.615158-06:00",
     "camel power club|lanzamiento": "2026-12-08T00:36:37.924204-06:00",
     "carolina durante|gira": "2026-11-27T16:30:20.207632-06:00",
     "caroline rose|lanzamiento": "2026-12-07T21:22:21.080967-06:00",
@@ -1664,6 +1674,7 @@
     "fat dog|lanzamiento": "2026-12-08T00:36:37.924204-06:00",
     "femtanyl|lanzamiento": "2026-12-05T19:22:33.544367-06:00",
     "fontaines d c|gira": "2026-11-25T20:34:11.356807-06:00",
+    "gatta morta|gira": "2026-12-08T22:28:48.615158-06:00",
     "godspeed you black emperor|anuncio": "2026-12-06T15:38:23.634756-06:00",
     "godspeed you black emperor|gira": "2026-12-06T15:38:23.634756-06:00",
     "haute freddy|gira": "2026-12-02T06:16:43.761474-06:00",
@@ -1688,7 +1699,6 @@
     "la linea roja|lanzamiento": "2026-12-04T20:10:35.747986-06:00",
     "la paloma|lanzamiento": "2026-11-27T20:25:06.902613-06:00",
     "la pegatina|gira": "2026-12-04T20:10:35.747986-06:00",
-    "lambrini girls|lanzamiento": "2026-11-24T21:16:17.415498-06:00",
     "las dianas|lanzamiento": "2026-12-02T09:52:52.441909-06:00",
     "las petunias|lanzamiento": "2026-12-07T21:22:21.080967-06:00",
     "lcd soundsystem|gira": "2026-12-01T03:11:05.141321-06:00",
@@ -1706,20 +1716,18 @@
     "marissa nadler|lanzamiento": "2026-12-06T15:38:23.634756-06:00",
     "markfeel|lanzamiento": "2026-12-08T18:33:03.645775-06:00",
     "mars volta|anuncio": "2026-12-02T06:16:43.761474-06:00",
-    "mastodon|gira": "2026-11-24T21:16:17.415498-06:00",
     "mastodon|lanzamiento": "2026-12-03T14:22:38.046951-06:00",
     "modeselektor|lanzamiento": "2026-11-26T16:50:15.419311-06:00",
     "moradillos fest|anuncio": "2026-11-26T20:33:59.724685-06:00",
     "nick cave|gira": "2026-12-04T15:50:22.513880-06:00",
-    "ninajirashi|lanzamiento": "2026-11-24T21:16:17.415498-06:00",
     "nine below zero|gira": "2026-11-28T15:35:05.510597-06:00",
     "oathbreaker|lanzamiento": "2026-11-28T15:35:05.510597-06:00",
     "olafur arnalds|lanzamiento": "2026-11-27T16:30:20.207632-06:00",
     "osees|lanzamiento": "2026-12-05T19:22:33.544367-06:00",
+    "page mcconnell|lanzamiento": "2026-12-08T22:28:48.615158-06:00",
     "panchiko|lanzamiento": "2026-11-25T16:57:38.801443-06:00",
     "paul smith|lanzamiento": "2026-12-02T09:52:52.441909-06:00",
     "peaches|lanzamiento": "2026-12-04T15:50:22.513880-06:00",
-    "pearl jam|anuncio": "2026-11-24T21:16:17.415498-06:00",
     "phoebe bridgers|anuncio": "2026-12-05T19:22:33.544367-06:00",
     "plastilina mosh|lanzamiento": "2026-12-08T00:36:37.924204-06:00",
     "policias y ladrones|lanzamiento": "2026-11-30T22:28:18.293815-06:00",
@@ -1732,8 +1740,9 @@
     "rose chamber|lanzamiento": "2026-11-25T20:34:11.356807-06:00",
     "sadies|gira": "2026-12-03T10:19:41.925512-06:00",
     "seal|lanzamiento": "2026-11-27T16:30:20.207632-06:00",
+    "shudder to think|lanzamiento": "2026-12-08T22:28:48.615158-06:00",
+    "sick of it all|anuncio": "2026-12-08T22:28:48.615158-06:00",
     "silitia|lanzamiento": "2026-12-03T14:22:38.046951-06:00",
-    "slipknot|anuncio": "2026-11-24T21:16:17.415498-06:00",
     "socunbohemio|gira": "2026-12-07T21:22:21.080967-06:00",
     "sonic boom|lanzamiento": "2026-12-02T06:16:43.761474-06:00",
     "sonorama ribera del duero mexico|anuncio": "2026-11-26T16:50:15.419311-06:00",
@@ -1758,7 +1767,6 @@
     "villanelle|anuncio": "2026-12-04T15:50:22.513880-06:00",
     "vive latino|gira": "2026-12-05T15:44:12.720122-06:00",
     "waxahatchee|lanzamiento": "2026-12-05T15:44:12.720122-06:00",
-    "wilco|gira": "2026-11-24T21:16:17.415498-06:00",
     "wild nothing|gira": "2026-12-03T10:19:41.925512-06:00",
     "winona fighter|lanzamiento": "2026-12-08T18:33:03.645775-06:00",
     "zea mays|anuncio": "2026-11-26T20:33:59.724685-06:00",
@@ -1766,6 +1774,7 @@
     "zwan|lanzamiento": "2026-11-25T16:57:38.801443-06:00"
   },
   "urls_publicadas": {
+    "https://brooklynvegan.com/shudder-to-think-the-whole-listen": "2026-12-08T22:28:48.615158-06:00",
     "https://consequence.net/2026/11/beabadoobee-bananas-4-cats-new-album-no-punctuation-stream": "2026-11-19T15:58:47.599546-06:00",
     "https://consequence.net/2026/11/big-thief-announce-2027-us-summer-tour": "2026-11-17T19:58:31.332954-06:00",
     "https://consequence.net/2026/11/chvrches-new-us-tour-dates-new-song-evil-stream": "2026-11-18T19:35:12.428287-06:00",
@@ -1798,7 +1807,9 @@
     "https://consequence.net/2026/11/u2-thanksgiving-eve-nfl-show": "2026-11-26T20:33:59.724685-06:00",
     "https://consequence.net/2026/11/wilco-wilcoworld-tour-2027": "2026-11-24T21:16:17.415498-06:00",
     "https://consequence.net/2026/12/all-time-low-2027-tour": "2026-12-06T15:38:23.634756-06:00",
+    "https://consequence.net/2026/12/back-channel-music-festival-inaugural-lineup-cage-the-elephant-the-war-on-drugs": "2026-12-08T22:28:48.615158-06:00",
     "https://consequence.net/2026/12/damon-albarn-artifical-soundtrack-new-songs-the-saddest-song-panphallic-stream": "2026-12-05T15:44:12.720122-06:00",
+    "https://consequence.net/2026/12/gatta-morta-us-tour-2027": "2026-12-08T22:28:48.615158-06:00",
     "https://consequence.net/2026/12/jack-white-2027-north-american-tour-dates": "2026-12-08T00:36:37.924204-06:00",
     "https://consequence.net/2026/12/underscores-2027-north-american-tour-charli-xcx-rescheduled-dates": "2026-12-07T21:22:21.080967-06:00",
     "https://indierocks.mx/agenda/bad-religion-se-presentara-en-el-pabellon-oeste": "2026-11-11T15:05:03.846680-06:00",
@@ -2008,7 +2019,9 @@
     "https://mondosonoro.com/noticias-actualidad-musical/ultraligera-sold-out-en-barcelona": "2026-12-04T15:50:22.513880-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/vecinos-cambio-corto": "2026-11-13T18:35:16.328459-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/vetusta-morla-se-suman-al-cartel-del-sansan-como-cabezas": "2026-11-23T19:29:47.946559-06:00",
+    "https://pitchfork.com/story/asobi-seksu-announces-20th-anniversary-edition-of-citrus": "2026-12-08T22:28:48.615158-06:00",
     "https://pitchfork.com/story/beabadoobee-goes-bananas-4-cats-on-new-album-and-song": "2026-11-19T15:58:47.599546-06:00",
+    "https://pitchfork.com/story/beck-lines-up-2027-tour": "2026-12-08T22:28:48.615158-06:00",
     "https://pitchfork.com/story/belle-and-sebastian-reissuing-if-youre-feeling-sinister-with-new-rarities-album": "2026-11-18T15:43:09.989076-06:00",
     "https://pitchfork.com/story/big-thief-death-cab-for-cutie-remi-wolf-to-headline-green-river-festival-2027": "2026-11-17T19:58:31.332954-06:00",
     "https://pitchfork.com/story/big-thief-plots-2027-us-tour": "2026-11-17T19:58:31.332954-06:00",
@@ -2040,6 +2053,7 @@
     "https://pitchfork.com/story/portishead-reportedly-pull-music-from-israeli-streaming-services": "2026-11-25T16:57:38.801443-06:00",
     "https://pitchfork.com/story/pup-compose-new-music-for-sample-pack-benefitting-kids-in-toronto": "2026-11-26T20:33:59.724685-06:00",
     "https://pitchfork.com/story/ryley-walker-announces-tour-and-first-album-in-six-years": "2026-11-17T19:58:31.332954-06:00",
+    "https://pitchfork.com/story/shudder-to-think-reveal-first-album-since-1997": "2026-12-08T22:28:48.615158-06:00",
     "https://pitchfork.com/story/superchunk-set-2027-north-american-tour": "2026-11-17T19:58:31.332954-06:00",
     "https://pitchfork.com/story/the-distillers-unveil-first-album-in-24-years": "2026-12-04T15:50:22.513880-06:00",
     "https://pitchfork.com/story/the-killers-dave-keuning-survived-a-major-stroke-this-month": "2026-11-27T20:25:06.902613-06:00",
@@ -2142,6 +2156,9 @@
     "https://stereogum.com/2526233/femtanyl-the-wall/music": "2026-12-05T19:22:33.544367-06:00",
     "https://stereogum.com/2526236/everything-but-the-girl-scala/music": "2026-12-05T19:22:33.544367-06:00",
     "https://stereogum.com/2528213/jadu-heart-thats-life/music": "2026-12-06T15:38:23.634756-06:00",
-    "https://stereogum.com/2529997/james-blake-affiliated-music-platform-vault-shuts-down/news": "2026-12-08T18:33:03.645775-06:00"
+    "https://stereogum.com/2529561/shudder-to-think-announce-first-new-album-in-30-years-yes-machine/music": "2026-12-08T22:28:48.615158-06:00",
+    "https://stereogum.com/2529997/james-blake-affiliated-music-platform-vault-shuts-down/news": "2026-12-08T18:33:03.645775-06:00",
+    "https://stereogum.com/2531726/sick-of-it-all-reveal-vocalist-for-first-show-since-lou-kollers-death/news": "2026-12-08T22:28:48.615158-06:00",
+    "https://stereogum.com/2531741/phishs-page-mcconnell-announces-new-solo-album-dirty-keys-feat-iggy-pop-on-two-tracks/music": "2026-12-08T22:28:48.615158-06:00"
   }
 }
