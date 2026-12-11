@@ -104,6 +104,7 @@ export const OPTION_ITEMS = [
   { key: 'assist', name: 'MODO ASISTIDO', help: 'SÍ: NO SE PIERDEN CORAZONES (NO CUENTA PARA RÉCORDS NI RETOS «SIN DAÑO»)' },
   { key: 'music', name: 'MÚSICA Y SONIDO', help: 'TAMBIÉN CON LA TECLA M' },
   { key: 'notas', name: 'NOTAS EN PANTALLA', help: 'NO: SIN DATOS, PENSAMIENTOS NI AVISOS MIENTRAS JUEGAS. LOS DATOS SIGUEN EN «¿SABÍAS QUE…?» AL ACABAR CADA NIVEL. TAMBIÉN CON LA TECLA N' },
+  { key: 'navidad', name: 'ESPECIAL NAVIDEÑO', help: 'DEL 1 DE DICIEMBRE AL 6 DE ENERO: NIEVE, LUCES Y GORRO NAVIDEÑO. NO: EL JUEGO SE VE COMO SIEMPRE' },
   { key: 'guia', name: 'GUÍA DE OBJETOS', help: 'PARA QUÉ SIRVE CADA COSA' },
   { key: 'back', name: 'VOLVER', help: '' },
 ];
@@ -111,7 +112,7 @@ export function drawOptions(g, options, sel, t) {
   g.fillStyle = 'rgba(18,4,10,0.94)'; g.fillRect(0, 0, W, H);
   text(g, 'OPCIONES', W / 2, 14, { scale: 2, align: 'center', color: '#ffcf7a' });
   OPTION_ITEMS.forEach((it, i) => {
-    const y = 42 + i * 18, on = i === sel;
+    const y = 38 + i * 16, on = i === sel;   // v11: 8 opciones
     if (on) R(g, '#3a2050', 24, y - 4, W - 48, 16);
     text(g, (on ? '▶ ' : '  ') + it.name, 32, y, { color: on ? '#ffffff' : '#b9a8d6' });
     if (it.key !== 'back' && it.key !== 'guia') text(g, options[it.key] ? 'SÍ' : 'NO', W - 32, y, { align: 'right', color: options[it.key] ? '#7ad07a' : '#ff9a5a' });

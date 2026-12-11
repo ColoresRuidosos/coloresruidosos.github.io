@@ -68,6 +68,11 @@ let screen = 'title', back = 'title', camX = 0, cam = null, t = 0, paused = fals
 let game, art, run = null, museumDoor = null, toast = null, toastT = 0, endInfo = {};
 import { guideOf } from './data/guia.js';
 import { albumFor, PLATAFORMAS } from './data/escuchar.js';
+import { navidadOn } from './game/navidad.js';
+import { drawSnow, drawGarland, drawXmasBanner } from './render/draw-navidad.js';
+import { text as drawText } from './render/draw.js';
+// v11: la fecha del dispositivo; los tests de navegador la fijan con window.__JMV_FECHA.
+const hoy = () => (window.__JMV_FECHA ? new Date(window.__JMV_FECHA) : new Date());
 let guideSel = 0, guideBack = 'options';
 let optSel = 0, galSel = 0, prologueIdx = 0, cut = null, cutArt = null;
 // Escenas de cada mundo (spec §3.0f I): A avanza, B las salta. Se dibujan siempre a color (con el arte del Museo).
@@ -350,7 +355,9 @@ function frame(now) {
   const duel = game.boss && game.boss.alive;
   const target = duel ? (p.x + p.w / 2 + game.boss.x + game.boss.w / 2) / 2 + W * 0.08 : p.x + p.w / 2;
   camX = stepCamera(cam, target, game.level.w * 16, duel ? 0 : p.facing);
-  const vis = { flashes: opt.flashes, shake: opt.shake };
+  const where = screen === 'title' ? 'titulo' : (screen === 'museum' || screen === 'gallery' || (screen === 'options' && back === 'museum')) ? 'museo' : run?.world ?? 'museo';
+  const xmas = navidadOn(hoy(), opt, where);   // v11
+  const vis = { flashes: opt.flashes, shake: opt.shake, navidad: xmas };
   if (screen === 'guide') drawGuide(ctx, guideSel, t); // la guía ocupa toda la pantalla
   else if (screen === 'prologue') drawPrologue(ctx, PROLOGO[prologueIdx], prologueIdx, screenT, art, opt.flashes);
   else if (screen === 'cutscene') {
@@ -359,6 +366,7 @@ function frame(now) {
   }
   else if (screen === 'title' || (screen === 'options' && back === 'title')) {
     drawTitle(ctx, t, art);
+    if (xmas) { drawSnow(ctx, t); drawXmasBanner(ctx, drawText); }
     if (screen === 'options') drawOptions(ctx, opt, optSel, t);
   } else if (screen === 'museum' || screen === 'gallery' || (screen === 'options' && back === 'museum')) {
     const info = museumInfo();
@@ -370,7 +378,10 @@ function frame(now) {
     const L = WORLD_DATA[run.world].levels[run.idx];
     drawWorld(ctx, game, art, camX, t, L.id, vis);
     if (game.intro) drawIntro(ctx, game, camX, t, vis);
-    else noteZones = drawHud(ctx, game, `${L.id} ${L.name}`, t, art, { notas: opt.notas }) || {};
+    else {
+      noteZones = drawHud(ctx, game, `${L.id} ${L.name}`, t, art, { notas: opt.notas }) || {};
+      if (xmas) drawGarland(ctx, t, { gray: !!art.theme?.gray, flashes: opt.flashes });   // v11
+    }
     if (screen === 'victory') drawVictory(ctx, game, camX, screenT, opt.flashes);
     if (screen === 'card') drawCard(ctx, card, art, t);
     if (screen === 'end') drawEnd(ctx, game, save.data.record, art, t, endInfo);
@@ -392,6 +403,7 @@ window.__jmv = {
   get level() { return run ? WORLD_DATA[run.world].levels[run.idx].id : 'museo'; },
   get door() { return museumDoor?.id ?? null; },
   get listening() { return listening; },
+  get navidad() { return navidadOn(hoy(), opt, run?.world ?? 'museo'); },
   start() { tapStart = true; },
   goto(i, world = run?.world ?? 'carmesi') { if (!run || run.world !== world) run = { world, idx: 0, carry: {}, levelStart: {}, time: 0 }; loadLevel(i, run.carry); screen = 'play'; },
   museum(door) { enterMuseum(door); },

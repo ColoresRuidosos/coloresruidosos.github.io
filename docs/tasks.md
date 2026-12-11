@@ -184,3 +184,12 @@ Orden TDD: primero la prueba en rojo, luego el código.
 - ✅ Íconos de las insignias y sprites de los 7 trajes
 - ✅ Pantalla: premios en el resultado, vestidor, traje guardado
 - ✅ e2e en móvil (390 px): primera insignia, sin repetir, vestidor, traje guardado tras recargar, insignias visibles en la trivia
+
+## Fase 22 — Trivia José Madero: Carmesí y Noche (F30/D37)
+- ✅ Spec y plan
+- ✅ Banco `docs/trivia-madero.md`: 27 preguntas (con 4 de la deluxe) con 2 fuentes o más, listas de canciones de los 2 discos, descartadas y 🟡
+- ⏳ Revisión fan (V14): marcar `verificada`; buscar segunda fuente para las 🟡 (V15)
+- ⏳ 🔴→🟢 Generador y contrato de `data/trivia-madero.json`
+- ⏳ Motor por juego, `/games/trivia-madero/`, contrarreloj y Adivina la canción
+- ⏳ Tarjeta en `data/games.json` cuando haya 5 verificadas por dificultad
+- ✅ PDF de revisión para contactos de confianza (`docs/generar_pdf_revision_madero.py`)

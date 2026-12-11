@@ -13,6 +13,8 @@ before(async () => {
   await new Promise((r) => server.stdout.once('data', r));
   browser = await chromium.launch();
   page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  // v11: fuera de la temporada navideña, para que estas pruebas no cambien según el mes en que se corran.
+  await page.addInitScript(() => { window.__JMV_FECHA = '2027-06-15T12:00:00'; });
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.goto('http://127.0.0.1:5199/');
@@ -207,7 +209,7 @@ test('v8.3: al vencer al jefe, pose de festejo; A la salta y salen las tarjetas'
 test('v9.1: la guía de objetos se abre desde las Opciones de la portada y desde la pausa', async () => {
   await page.reload(); await page.waitForTimeout(400);
   await page.keyboard.press('KeyX'); await page.waitForTimeout(200); // portada → Opciones
-  for (let i = 0; i < 5; i++) { await page.keyboard.press('ArrowDown'); await page.waitForTimeout(120); } // hasta «GUÍA DE OBJETOS» (6.ª opción desde v9.4)
+  for (let i = 0; i < 6; i++) { await page.keyboard.press('ArrowDown'); await page.waitForTimeout(120); } // hasta «GUÍA DE OBJETOS» (7.ª opción desde v11)
   await page.keyboard.press('KeyZ'); await page.waitForTimeout(120);
   assert.equal(await page.evaluate(() => window.__jmv.screen), 'guide');
   await page.screenshot({ path: 'out/10-guia.png' });
@@ -327,3 +329,27 @@ test('v9.7: 🎧 abre el disco del mundo en Spotify, Apple Music y YouTube Music
   assert.deepEqual(errs, []);
   await ctx.close();
 });
+
+// ── v11 (spec §3.0f R): especial navideño ──
+for (const [fecha, esperado] of [['2026-12-15T12:00:00', true], ['2027-06-15T12:00:00', false]]) {
+  test(`v11: el especial navideño ${esperado ? 'se ve' : 'no se ve'} el ${fecha.slice(0, 10)}`, async () => {
+    const p = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+    await p.addInitScript((f) => { window.__JMV_FECHA = f; }, fecha);
+    await p.goto('http://127.0.0.1:5199/'); await p.waitForTimeout(400);
+    await p.evaluate(() => window.__jmv.goto(0, 'carmesi')); await p.waitForTimeout(600);
+    assert.equal(await p.evaluate(() => window.__jmv.navidad), esperado);
+    // En Alba nunca (tiene su vestuario).
+    await p.evaluate(() => window.__jmv.goto(0, 'alba')); await p.waitForTimeout(300);
+    assert.equal(await p.evaluate(() => window.__jmv.navidad), false);
+    if (esperado) {
+      await p.evaluate(() => window.__jmv.goto(0, 'noche')); await p.waitForTimeout(400);
+      await p.screenshot({ path: 'out/v11-navidad-noche.png' });
+      // La opción lo apaga.
+      await p.evaluate(() => { window.__jmv.save.data.options.navidad = false; });
+      assert.equal(await p.evaluate(() => window.__jmv.navidad), false);
+    }
+    assert.deepEqual(errs, []);
+    await p.close();
+  });
+}

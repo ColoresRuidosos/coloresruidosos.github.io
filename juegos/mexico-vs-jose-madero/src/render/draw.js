@@ -3,6 +3,7 @@ import { GLYPHS, ADVANCE, ACCENT, textWidth } from './font.js';
 import { micHand, micTip, aimHook } from '../game/game.js';
 import { beamRect } from '../game/boss.js';
 import { PEPE_META, PEPE_PNG } from '../data/pepe-atlas.js';
+import { drawSnowCaps, drawSnow, drawXmasHat, drawTree } from './draw-navidad.js';
 import { ENEMIES_META, ENEMIES_PNG } from '../data/enemies-atlas.js';
 import { TRAIDOR_META, TRAIDOR_PNG } from '../data/traidor-atlas.js';
 import { FLASHBOT_META, FLASHBOT_PNG } from '../data/flashbot-atlas.js';
@@ -281,6 +282,10 @@ export function drawWorld(ctx, g, art, camX, t, levelId = '', opts = {}) {
   }
 
   ctx.drawImage(art.tiles, 0, 0);
+  if (opts.navidad) {   // v11: nieve acumulada y, en el Museo, el árbol junto a la entrada
+    drawSnowCaps(ctx, g.level, camX);
+    if (levelId === 'museo') drawTree(ctx, 3 * TILE + 8, floorAt(g.level, 3) ?? (g.level.grid.length - 1) * TILE, t, flashes);
+  }
   opts.decor?.(ctx);
   const drawHooks = () => { for (const h of g.level.hooks) th.chandelier ? drawChandelier(ctx, h, t, flashes) : drawHook(ctx, h, t, flashes); };
   drawHooks();
@@ -350,7 +355,10 @@ export function drawWorld(ctx, g, art, camX, t, levelId = '', opts = {}) {
   if (!(blink && flashes && Math.floor(t * 15) % 2)) {
     if (blink && !flashes) ctx.globalAlpha = 0.55;
     if (p.frozen > 0) ctx.filter = 'brightness(1.7) saturate(0.4)';
-    if (!(g.alba && drawAlbaPepe(ctx, g, t, p.x + p.w / 2, p.y + p.h, p.facing < 0))) drawPepe(ctx, g, art, t, p.x + p.w / 2, p.y + p.h, p.facing < 0);
+    if (!(g.alba && drawAlbaPepe(ctx, g, t, p.x + p.w / 2, p.y + p.h, p.facing < 0))) {
+      drawPepe(ctx, g, art, t, p.x + p.w / 2, p.y + p.h, p.facing < 0);
+      if (opts.navidad) drawXmasHat(ctx, p.x + p.w / 2, p.y + p.h, p.facing < 0, { gray: !!th.gray, crouch: p.crouch });   // v11
+    }
     ctx.filter = 'none'; ctx.globalAlpha = 1;
   }
   // Noche: oscuridad con el farol de Pepe (y los ojos del Enmascarado, que se ven siempre).
@@ -371,6 +379,12 @@ export function drawWorld(ctx, g, art, camX, t, levelId = '', opts = {}) {
   }
   ctx.restore();
   if (g.alba) drawAlbaOverlay(ctx, g, t, flashes);
+  if (opts.navidad) drawSnow(ctx, t);   // v11
+}
+// Suelo bajo la columna tx (para colocar el árbol del Museo).
+function floorAt(level, tx) {
+  for (let ty = 0; ty < level.grid.length; ty++) if (level.grid[ty][tx] === '#') return ty * TILE;
+  return null;
 }
 
 const BUBBLE = (e) => e.kind === 'titular' ? e.word

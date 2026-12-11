@@ -131,6 +131,15 @@
 - **Página:** el paquete de Halley Flip suma `logica.js` e `insignias.js`. La sección «Trajes e insignias» va debajo de la consola, como el ranking, para que quepa en el celular.
 - **Pruebas:** `tests-js/halley.test.js` (catálogo, desbloqueo y respaldo) y `tests-js/trivia.test.js` (`cerrarHalley`, familia nueva, íconos y conteo).
 
+**D37 Trivia José Madero (2026-11-07):** F30.
+- **Banco:** `docs/trivia-madero.md`, con el mismo formato y las mismas reglas que `docs/trivia.md`.
+- **Generador y datos:** cuando se construya el juego, un generador (adaptado de `generar_trivia_json.py`) pasará el banco a `data/trivia-madero.json`.
+- **Motor:** se parametriza el de `assets/js/trivia/` por «juego» (banco, etapas, categorías, insignias y escenas), sin duplicar la lógica, y se sirve en `/games/trivia-madero/`.
+- **Contrarreloj:** usa las listas de canciones del §3 del banco.
+- **Adivina la canción:** usa `audio-trivia.yml` con el artista y los discos de Madero (coincidencia exacta de título, artista y disco en Apple Music).
+- **Ranking:** el mismo Apps Script, con modos nuevos (`madero-*`).
+- **Publicación:** la trivia sale solo cuando se cumple el mínimo de preguntas verificadas.
+
 ## Verificaciones pendientes
 | ID | Qué | Plan B |
 |---|---|---|
@@ -145,6 +154,8 @@
 | V9 | Tracklists completos de *V.E.H.N.* y de los tres discos en inglés | Esos discos aparecen solo como opción incorrecta |
 | V11 | Cuántas canciones del banco tienen avance en Apple Music y enlace en Spotify (primera corrida de `audio-trivia.yml`) | Jugar solo con las que tengan avance |
 | V12 | El equipo publica la nueva versión de `Code.gs` (Gestionar implementaciones → editar → Nueva versión) | Contrarreloj y Adivina la canción sin ranking hasta entonces |
+| V14 | Revisión fan del banco `docs/trivia-madero.md`: abrir cada enlace y marcar `verificada` | La trivia no sale hasta tener 5 verificadas por dificultad |
+| V15 | Segunda fuente con enlace para los datos 🟡 del banco, varios de los cuales ya salen en el juego (N2–N7, D7, D13) | Se quedan fuera de la trivia; revisar si siguen en el juego |
 | V10 | ~~El equipo publica el Apps Script y comparte la URL~~ Hecho el 2026-11-03; falta la prueba de punta a punta contra el Sheet real (desde el entorno de desarrollo no se alcanza `script.google.com`) | Si falla, vaciar `trivia_ranking_url` oculta el ranking |
 
 ## Riesgos aceptados por publicar sin revisión
