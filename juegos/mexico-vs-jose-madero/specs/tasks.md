@@ -154,6 +154,12 @@
 - [x] ES2 🧪 `albumFor(screen, run, door)`: el disco del mundo o de la puerta abierta; ninguno en portada ni en puertas cerradas
 - [x] ES3 🎨 Botón 🎧 y panel (pausa, 3 plataformas en otra pestaña, Volver al juego); navegador
 
+## Fase 2p — v11 · Especial navideño (§3.0f R; 🧪 primero)
+- [x] NV1 🧪 `navidad.js`: `isChristmas` (bordes 30 nov · 1 dic · 6 ene · 7 ene), `snowFlakes` deterministas y `snowCaps` por nivel
+- [x] NV2 🧪 `options.navidad` (por defecto SÍ, también en partidas viejas) y la opción en el menú
+- [x] NV3 🎨 Nieve, guirnalda (con color y gris; sin parpadeo sin destellos), gorro (sin bufanda, para no tapar el pañuelo oficial), árbol del Museo y rótulo de portada
+- [x] NV4 🧪 Navegador: activo en diciembre y apagado en junio; con la opción en NO no se dibuja; sin errores
+
 ## Fase 3 — Mundos 2–8 + epílogo (para cada uno: 🧪 enemigos · 🧪 jefe · 🎨 nivel · 🧪 repetición)
 - [~] W2 Noche (v7, pendiente de visto bueno de textos y jefe) · W3 Alba (§3.0f Q, Fase 3a) · W4 Psalmos · W5 Giallo · W6 Aurora · W7 Sarajevo · W8 Querido…
 - [ ] W9 Rueda de Prensa (intermedio) · W10 🧪 Final «MÉXICO VS. JOSÉ MADERO» (barra de público, ritmo) · W★ La Bestia (secreto)

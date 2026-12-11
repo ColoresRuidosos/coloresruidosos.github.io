@@ -808,6 +808,23 @@ Los datos siguen siendo los aprobados (D1–D20, §3.0e) y en orden cronológico
 - **Pepe:** traje automático del mundo, la **camisa blanca** (sin datos de vestuario reales; es ficción).
 - **Escuchar el disco:** el botón 🎧 abre la búsqueda de *Alba* en las plataformas (§3.0f P).
 
+#### R. v11 · Especial navideño en *Carmesí* y *Noche* (pedido del usuario, 11 dic 2026)
+- **Qué es:** una versión navideña de *Carmesí*, *Noche*, el Museo y la portada. Es **ambientación del juego**: no afirma nada sobre José Madero ni sus discos, así que no lleva datos ni fuentes.
+- **Cuándo:** solo **del 1 de diciembre al 6 de enero** (Día de Reyes), con la fecha del dispositivo del jugador. Fuera de ese periodo el juego se ve como siempre. Las fechas son una constante (`NAVIDAD` en `src/game/navidad.js`).
+- **Qué cambia:**
+  - **Nieve** que cae, escasa y por detrás del marcador, y **nieve acumulada** sobre el borde de las plataformas (`#` y `=` con aire encima).
+  - **Guirnalda de luces** bajo el marcador: de colores en *Carmesí* y blanca y gris en *Noche*, para respetar su blanco y negro. Con **Destellos: NO**, las luces no parpadean.
+  - **Gorro navideño** de diseño propio (por código), encima de cualquier traje. Sin bufanda: taparía el pañuelo rojo del arte oficial de Pepe, que ya es navideño. No sale en *Alba*, que tiene su propio vestuario.
+  - **Árbol navideño** en el Museo, junto a las puertas, y el rótulo **«EDICIÓN NAVIDEÑA»** en la portada.
+- **Opción «ESPECIAL NAVIDEÑO» (SÍ/NO)** en Opciones. Por defecto SÍ y se guarda en `options.navidad`. Con NO, aunque sea temporada, el juego se ve como siempre.
+- **No cambia la jugabilidad:** la nieve y las luces no tapan enemigos ni ganchos (nieve de 1–2 px, pocos copos) y los niveles son los mismos.
+- **Pruebas:**
+  - `isChristmas` en los bordes del periodo (30 nov, 1 dic, 6 ene y 7 ene);
+  - copos deterministas dentro de la pantalla;
+  - bordes con nieve en cada nivel de *Carmesí* y *Noche*;
+  - la opción, y los navegadores en diciembre y en junio.
+  - En los tests de navegador antiguos se fija la fecha en junio con `window.__JMV_FECHA`, para que no cambien según el mes en que se corran.
+
 ### 3.1b Jugabilidad: mismos controles, un giro por mundo
 Controles comunes: **correr, saltar, micrófono** (lanzar y recoger; en el aire sirve para engancharse a ganchos). Cada mundo añade **una** mecánica:
 
