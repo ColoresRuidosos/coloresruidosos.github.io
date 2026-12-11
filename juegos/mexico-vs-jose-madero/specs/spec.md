@@ -825,6 +825,88 @@ Los datos siguen siendo los aprobados (D1–D20, §3.0e) y en orden cronológico
   - la opción, y los navegadores en diciembre y en junio.
   - En los tests de navegador antiguos se fija la fecha en junio con `window.__JMV_FECHA`, para que no cambien según el mes en que se corran.
 
+#### S. v12 · Mundo 4 «Psalmos»: la catedral de vidrieras (W4; decisiones del usuario, 11 dic 2026) ⏳ borrador para aprobar
+**Decidido por el usuario:** mundo de **acción** (vuelven el daño, los corazones y el jefe) con la idea **«Catedral y vidrieras»**. Color del mundo: **azul** (§3.0, fila 4).
+
+**Visión.**
+- Pepe entra en una catedral de vidrieras azules.
+- La luz que atraviesa los vitrales es la que abre el camino: **en la luz aparecen los puentes de cristal y las sombras se pueden vencer; fuera de ella, no**.
+- El jefe, «Codependientes», son dos figuras de vitral unidas por una cadena. Lo inspira el título de la canción, no las personas que la cantan. Para vencerlas hay que separarlas, y al final **se sueltan**: no mueren.
+- Es ficción del juego. Los datos reales van aparte, con su fuente.
+
+**Niveles** (nombres tomados de títulos de canciones verificados del disco; §S.datos):
+| Nivel | Nombre | Escenario | Lo nuevo |
+|---|---|---|---|
+| 4-1 | LAMENTABLE | La nave central, horizontal | Rayos de luz que barren despacio; puentes de cristal `v` que solo son sólidos dentro de un rayo |
+| 4-2 | PADRE NUESTRO | El campanario, **vertical**: se sube | Cámara vertical (trabajo nuevo del motor, §S.riesgos); campanas que lanzan ondas |
+| 4-3 | IMPOSIBLE | El rosetón, arena del jefe | Jefe «Codependientes» |
+
+**Mecánicas.**
+- **Rayos de luz `w`:**
+  - cada ventana marcada con `w` proyecta un rayo de unos 32 px de ancho que se mueve de lado a lado en un ciclo de 6 s;
+  - el rayo es claro y se distingue bien (no depende del color) y no parpadea;
+  - con **Destellos: NO**, el rayo se dibuja sin brillo animado.
+- **Puentes de cristal `v`:** son sólidos solo mientras un rayo los toca. Cuando la luz se va, avisan 0,5 s antes de desaparecer (se agrietan).
+- **Sombras:** los enemigos de sombra solo reciben golpes dentro de la luz. Fuera de ella, el micrófono los atraviesa.
+
+**Enemigos** (originales; nada de marcas ni personajes de terceros):
+| Tile | Enemigo | Comportamiento |
+|---|---|---|
+| `Y` | **Feligrés de sombra** | Camina y te sigue; solo se le golpea dentro de un rayo |
+| `g` | **Gárgola** | Estatua quieta que despierta al acercarte y planea en picada |
+| `c` | **Campana** | Colgada; toca cada 3 s y lanza una onda que empuja (no hace daño en asistido) |
+| `y` | **Cirio** | Llama que salta de vela en vela |
+
+**Jefe «Codependientes»** (tile `k`; 8 golpes en total):
+1. Las dos figuras se mueven juntas y una protege a la otra. Solo recibe golpes la que queda dentro del rayo.
+2. La cadena se tensa: tirones que arrastran a Pepe. Se salta la cadena cuando avisa.
+3. La cadena se rompe con el último golpe de la fase 2. Cada figura va por su lado, más lenta y sin protegerse.
+- **Final:** las dos figuras se sueltan y se van cada una por su lado. Pepe celebra.
+- **Pieza que se gana:** «Vitral azul», para la exposición del Museo.
+
+**Historia** (ficción, mismo formato que los otros mundos):
+- **Escena de entrada:** Pepe llega a una catedral azul y la luz entra por los vitrales.
+- **Recuerdo recuperado** (2019), título «SOLTAR»:
+  > «PSALMOS, 2019. / ME ACUERDO: HAY QUE SABER SOLTAR / PARA SEGUIR CANTANDO.»
+- ⏳ Los carteles de cada nivel, los pensamientos y los textos de las escenas se escriben para tu aprobación en la siguiente vuelta.
+
+**Datos verificados (✅ 2 fuentes con enlace, 11 dic 2026)** para los Titulares y el «¿Sabías que…?»:
+| ID | Dato | Fuentes |
+|---|---|---|
+| PS1 | *Psalmos* (2019) es el cuarto disco de estudio de José Madero | https://zetatijuana.com/2019/09/psalmos-es-una-fusion-de-espiritualidad-y-desamor-jose-madero/ · https://www.sanborns.com.mx/producto/310413/undefined |
+| PS2 | «Codependientes» es un dueto con la cantante chilena Cami | https://zetatijuana.com/2019/09/psalmos-es-una-fusion-de-espiritualidad-y-desamor-jose-madero/ · https://acordes.lacuerda.net/jose_madero/codependientes.shtml |
+| PS3 | *Psalmos* tiene 12 canciones | https://music.apple.com/ca/album/psalmos/1478927921 · https://www.walmart.com.mx/ip/musical/00060250822875 · https://www.discogs.com/release/14829324-Jos%C3%A9-Madero-Psalmos- |
+| PS4 | Abre con «Lamentable» y cierra con «Imposible» | https://music.apple.com/ca/album/psalmos/1478927921 · https://www.cifraclub.com/jose-madero/discografia/psalmos-2019/ |
+| PS5 | Salió con EMI / Universal Music México | https://music.apple.com/ca/album/psalmos/1478927921 · https://www.qobuz.com/be-fr/interpreter/jose-madero/435696 |
+| PS6 | Se le describe como uno de sus discos más personales | https://www.milenio.com/cultura/laberinto/jose-madero-dara-concierto-instagram-live · https://www.sopitas.com/?p=1256250 |
+
+- **❌ Descartado:** el día exacto de salida. Apple Music, Qobuz y Sanborns dicen 6 de septiembre de 2019; AllMusic, 16 de septiembre. En pantalla, solo «2019».
+- **🟡 En espera** (1 fuente; no sale en pantalla):
+  - «Fusión de espiritualidad y desamor» y que el título remite a los Salmos (Zeta Tijuana);
+  - adelantó la salida por amenazas de filtración (El Universal);
+  - la idea original sobre Peter Pan;
+  - cuatro sencillos (La Jornada);
+  - n.º 1 en México;
+  - la descripción de la portada (figura en posición fetal en una esquina): no se encontró ninguna fuente, así que **el mundo no evoca esa portada** hasta confirmarla.
+
+**Arte** (como en *Noche* y *Alba*: fondos e ilustraciones de ChatGPT o Gemini que pide el usuario, y sprites por código de respaldo):
+- 3 fondos panorámicos de 224 px de alto: nave, campanario (vertical) y rosetón;
+- jefe (2 figuras de vitral y la cadena);
+- 4 enemigos;
+- 4 viñetas de escena.
+- Prompts en `art/PROMPTS-GEMINI.md` §0h (en la siguiente vuelta).
+- Mientras llegan, se ven versiones por código.
+
+**Otros.**
+- **Traje automático del mundo:** clásico, salvo que el usuario quiera uno nuevo.
+- **Escuchar el disco:** el botón 🎧 suma *Psalmos* (§3.0f P).
+- **Música:** original y por código.
+- **Ritmo de salida:** «un disco cada 2 semanas» (lo que anunció el reel).
+
+**Riesgos.**
+- **Cámara vertical en 4-2:** es un cambio del motor (`camera.js`, el dibujo con `camY`, el fondo vertical y la oscuridad no aplica). Si se complica, 4-2 se hace en zigzag horizontal ascendente.
+- **Pocos datos sólidos (6):** se reparten entre Titulares y tarjetas sin repetir. Los contactos de confianza pueden ayudar con los 🟡.
+
 ### 3.1b Jugabilidad: mismos controles, un giro por mundo
 Controles comunes: **correr, saltar, micrófono** (lanzar y recoger; en el aire sirve para engancharse a ganchos). Cada mundo añade **una** mecánica:
 

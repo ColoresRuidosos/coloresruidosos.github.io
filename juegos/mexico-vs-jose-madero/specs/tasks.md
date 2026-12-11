@@ -160,6 +160,17 @@
 - [x] NV3 🎨 Nieve, guirnalda (con color y gris; sin parpadeo sin destellos), gorro (sin bufanda, para no tapar el pañuelo oficial), árbol del Museo y rótulo de portada
 - [x] NV4 🧪 Navegador: activo en diciembre y apagado en junio; con la opción en NO no se dibuja; sin errores
 
+## Fase 3b — v12 · Mundo 4 «Psalmos», catedral de vidrieras (§3.0f S; 🧪 primero)
+- [x] PS0 Spec (borrador) con datos verificados (PS1–PS6), descartados y 🟡
+- [ ] PS0b ⏳ El usuario aprueba el borrador (niveles, enemigos, jefe y recuerdo)
+- [ ] PS1 🧪 `psalmos.js`: rayos `w` (ciclo de 6 s), puentes `v` sólidos solo en la luz (aviso de 0,5 s), sombras golpeables solo en la luz
+- [ ] PS2 🧪 Enemigos: feligrés de sombra `Y`, gárgola `g`, campana `c`, cirio `y`
+- [ ] PS3 🧪 Jefe «Codependientes» `k` (3 fases, 8 golpes, se sueltan) y bot que lo vence
+- [ ] PS4 🧪 Cámara vertical para 4-2 (o zigzag horizontal si se complica)
+- [ ] PS5 🎨 Niveles 4-1, 4-2 y 4-3 (`levels_world4.py` → `world4.js`) y bot que los termina
+- [ ] PS6 🎨 Historia, datos, escenas y arte (prompts §0h, versiones por código mientras tanto)
+- [ ] PS7 Integración: `WORLD_DATA.psalmos`, quitar `soon`, 🎧 *Psalmos*, Museo (Vitral azul) y publicación
+
 ## Fase 3 — Mundos 2–8 + epílogo (para cada uno: 🧪 enemigos · 🧪 jefe · 🎨 nivel · 🧪 repetición)
 - [~] W2 Noche (v7, pendiente de visto bueno de textos y jefe) · W3 Alba (§3.0f Q, Fase 3a) · W4 Psalmos · W5 Giallo · W6 Aurora · W7 Sarajevo · W8 Querido…
 - [ ] W9 Rueda de Prensa (intermedio) · W10 🧪 Final «MÉXICO VS. JOSÉ MADERO» (barra de público, ritmo) · W★ La Bestia (secreto)
