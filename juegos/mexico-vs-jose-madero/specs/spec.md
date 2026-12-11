@@ -864,6 +864,25 @@ Los datos siguen siendo los aprobados (D1–D20, §3.0e) y en orden cronológico
 - **Final:** las dos figuras se sueltan y se van cada una por su lado. Pepe celebra.
 - **Pieza que se gana:** «Vitral azul», para la exposición del Museo.
 
+**Minijuego «El campanero»** (pedido del usuario, 11 dic 2026; va **dentro del nivel 4-2**, en el campanario, como la feria de *Alba*):
+- **Cómo se entra:** en lo alto del campanario hay una cuerda de campanas (tile `m`). Pepe se para junto a ella y pulsa **B**. Se puede seguir de largo sin jugar.
+- **Cómo se juega:** las **4 campanas** tocan una melodía corta. Luego hay que repetirla en el mismo orden.
+  - Cada ronda acertada suma una nota y acelera un poco: la nota dura de 0,60 s a un mínimo de 0,28 s.
+  - Se gana al completar la **ronda 8**.
+  - Al fallar suena «¡DESAFINASTE!» y el minijuego termina. **No se pierden corazones.**
+- **Controles:** los 4 botones del juego, uno por campana: ◀ ← (1) · ▶ → (2) · B X (3) · A Z (4). En pantalla se ve qué botón toca cada campana. **★ / C** sale del minijuego.
+- **Premios:**
+  - ronda 3 completada: **+1 corazón** (hasta el máximo);
+  - ronda 5: **Ovación llena**;
+  - ronda 8: además, **«¡CAMPANERO MAYOR!»** y la Ovación llena.
+  - Récord propio guardado (`save.data.campanero`).
+- **Música:** las melodías se sortean de una escala de 4 notas (do, mi, sol y do agudo), así que son **originales**, sin canciones de nadie.
+- **Accesibilidad:**
+  - la campana que suena se ilumina, se balancea y muestra su número, así que se juega igual sin sonido;
+  - con **Destellos: NO** se ilumina fija, sin brillo;
+  - no hay tiempo límite para responder.
+- **Pruebas:** melodías deterministas con semilla, aciertos, fallo, aceleración con tope, premios por ronda, salir con ★ y el récord.
+
 **Historia** (ficción, mismo formato que los otros mundos):
 - **Escena de entrada:** Pepe llega a una catedral azul y la luz entra por los vitrales.
 - **Recuerdo recuperado** (2019), título «SOLTAR»:

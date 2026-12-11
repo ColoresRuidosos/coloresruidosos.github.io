@@ -85,6 +85,14 @@ export function createAudio() {
     rebobina: () => tone('triangle', 660, 330, 0.5, 0.08),
     despedida: () => [392, 494, 587, 784].forEach((f, i) => setTimeout(() => tone('triangle', f, f, 0.4, 0.12), i * 220)),
     gameover: () => [392, 330, 262].forEach((f, i) => setTimeout(() => tone('triangle', f, f, 0.25, 0.2), i * 180)),
+    // v12 · Psalmos: el campanero (do, mi, sol, do agudo; timbre de campana: fundamental + armónico)
+    bell0: () => { tone('triangle', 523, 523, 0.7, 0.2); tone('sine', 1308, 1300, 0.5, 0.06); },
+    bell1: () => { tone('triangle', 659, 659, 0.7, 0.2); tone('sine', 1648, 1640, 0.5, 0.06); },
+    bell2: () => { tone('triangle', 784, 784, 0.7, 0.2); tone('sine', 1960, 1950, 0.5, 0.06); },
+    bell3: () => { tone('triangle', 1047, 1047, 0.7, 0.2); tone('sine', 2617, 2600, 0.5, 0.06); },
+    desafina: () => { tone('sawtooth', 300, 220, 0.45, 0.12); tone('sawtooth', 311, 230, 0.45, 0.1); },
+    ronda: () => [784, 1047].forEach((f, i) => setTimeout(() => tone('square', f, f, 0.09, 0.08), 250 + i * 80)),
+    premio: () => [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => tone('square', f, f, 0.1, 0.1), 500 + i * 70)),
   };
   return {
     unlock() {

@@ -353,3 +353,25 @@ for (const [fecha, esperado] of [['2026-12-15T12:00:00', true], ['2027-06-15T12:
     await p.close();
   });
 }
+
+// ── v12 (spec §3.0f S): minijuego «El campanero» ──
+test('v12: el campanero se juega con ← → X Z; 3 rondas dan un corazón; C sale; guarda el récord', async () => {
+  await page.reload(); await page.waitForTimeout(400);
+  await page.evaluate(() => { window.__jmv.goto(0, 'carmesi'); window.__jmv.game.hearts = 1; });
+  await page.waitForTimeout(200);
+  await page.evaluate(() => window.__jmv.campanero(42));
+  assert.equal(await page.evaluate(() => window.__jmv.screen), 'campanero');
+  const KEY = ['ArrowLeft', 'ArrowRight', 'KeyX', 'KeyZ'];
+  for (let r = 0; r < 3; r++) {
+    await page.waitForFunction(() => window.__jmv.campa?.phase === 'play', null, { timeout: 15000 });
+    const seq = await page.evaluate(() => [...window.__jmv.campa.seq]);
+    for (const n of seq) { await page.keyboard.press(KEY[n]); await page.waitForTimeout(60); }
+  }
+  await page.waitForFunction(() => window.__jmv.campa?.phase === 'play', null, { timeout: 15000 });
+  await page.screenshot({ path: 'out/v12-campanero.png' });
+  await page.keyboard.press('KeyC'); await page.waitForTimeout(150);
+  assert.equal(await page.evaluate(() => window.__jmv.screen), 'play');
+  assert.equal(await page.evaluate(() => window.__jmv.game.hearts), 2, '+1 corazón por llegar a la ronda 3');
+  assert.equal(await page.evaluate(() => window.__jmv.save.data.campanero), 3);
+  assert.deepEqual(errors, []);
+});

@@ -1,4 +1,4 @@
-import { W, H, DT } from './game/constants.js';
+import { W, H, DT, OVATION } from './game/constants.js';
 import { createGame, stepGame, hookAhead, hasNotes, skipNotes } from './game/game.js';
 import { createCamera, stepCamera } from './engine/camera.js';
 import { createSave } from './engine/save.js';
@@ -69,6 +69,8 @@ let game, art, run = null, museumDoor = null, toast = null, toastT = 0, endInfo 
 import { guideOf } from './data/guia.js';
 import { albumFor, PLATAFORMAS } from './data/escuchar.js';
 import { navidadOn } from './game/navidad.js';
+import { createCampanero, stepCampanero, campaneroResult } from './game/campanero.js';
+import { drawCampanero } from './render/draw-campanero.js';
 import { drawSnow, drawGarland, drawXmasBanner } from './render/draw-navidad.js';
 import { text as drawText } from './render/draw.js';
 // v11: la fecha del dispositivo; los tests de navegador la fijan con window.__JMV_FECHA.
@@ -146,14 +148,14 @@ const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'righ
 const MENUS = ['options', 'gallery', 'guide'];
 let menuMove = 0, escPressed = false;
 // Pulsaciones «enganchadas»: una tecla que se pulsa y se suelta entre dos pasos del bucle no se pierde.
-const latch = { left: false, right: false, jump: false, mic: false };
+const latch = { left: false, right: false, jump: false, mic: false, special: false };   // v12: ★ también (salir del campanero con un toque rápido)
 addEventListener('keydown', (e) => {
   if (listening) { if (e.code === 'Escape') closeListen(); return; }   // v9.7: con el panel de escuchar abierto, el juego no recibe teclas
   // En los menús, ▲ ▼ mueven el cursor (no saltan) y Escape vuelve.
   if (MENUS.includes(screen) && (e.code === 'ArrowUp' || e.code === 'ArrowDown')) { menuMove += e.code === 'ArrowUp' ? -1 : 1; e.preventDefault(); return; }
   if (KEYS[e.code]) { held[KEYS[e.code]] = true; e.preventDefault(); if (!e.repeat && KEYS[e.code] in latch) latch[KEYS[e.code]] = true; }
   if (e.code === 'Enter') { held.jump = true; if (!e.repeat) latch.jump = true; }
-  if (e.code === 'Escape' && MENUS.includes(screen)) { escPressed = true; return; }
+  if (e.code === 'Escape' && (MENUS.includes(screen) || screen === 'campanero')) { escPressed = true; return; }
   if ((e.code === 'KeyP' || e.code === 'Escape') && screen === 'play') paused = !paused;
   if (e.code === 'KeyM') { setMusic(!opt.music); save.commit(); }
   if (e.code === 'KeyN') { setNotes(!opt.notas); save.commit(); }
@@ -191,6 +193,7 @@ document.getElementById('pause')?.addEventListener('click', () => { if (screen =
 let tapStart = false;
 cv.addEventListener('pointerdown', (e) => {
   audio.unlock();
+  if (screen === 'campanero') return;   // v12: en el campanero, tocar la pantalla no es la campana 4
   // v9.6: un toque sobre una nota la salta (y no hace saltar a Pepe).
   if (canSkip()) {
     const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
@@ -237,6 +240,20 @@ function pad() {
 }
 
 // ── Menús ───────────────────────────────────────────────
+// v12 · Minijuego «El campanero» (spec §3.0f S). Se abre desde el campanario de 4-2 (o __jmv.campanero() para probarlo).
+let campa = null, campaBack = 'title';
+function openCampanero(seed = Math.floor(Math.random() * 1e9)) {
+  campa = createCampanero(seed); campaBack = screen; screen = 'campanero'; screenT = 0; releaseAll();
+}
+function endCampanero() {
+  const r = campaneroResult(campa);
+  save.data.campanero = Math.max(save.data.campanero ?? 0, r.rounds); save.commit();
+  if (campaBack === 'play' && game) {
+    if (r.heart) game.hearts = Math.min(3, game.hearts + 1);
+    if (r.ovacion) game.ovacion = OVATION.max;
+  }
+  screen = campaBack; screenT = 0; campa = null;
+}
 function openOptions(from) { back = from; optSel = 0; screen = 'options'; screenT = 0; }
 // Guía de objetos (spec §3.0f L): la primera vez que se recoge cada cosa (o se llena la Ovación, o se usa un gancho),
 // su explicación abajo durante 3 s. Queda guardado para no repetirla.
@@ -300,10 +317,13 @@ function frame(now) {
   const btn = { left: held.left || gp.left, right: held.right || gp.right, jump: held.jump || gp.jump, mic: held.mic || gp.mic, special: held.special || gp.special };
   while (acc >= DT) {
     acc -= DT; t += DT; screenT += DT;
-    const pr = { left: (btn.left && !prev.left) || latch.left, right: (btn.right && !prev.right) || latch.right, jump: (btn.jump && !prev.jump) || latch.jump || tapStart, mic: (btn.mic && !prev.mic) || latch.mic };
+    const pr = { left: (btn.left && !prev.left) || latch.left, right: (btn.right && !prev.right) || latch.right, jump: (btn.jump && !prev.jump) || latch.jump || tapStart, mic: (btn.mic && !prev.mic) || latch.mic, special: (btn.special && !prev.special) || latch.special };
     prev = { ...btn }; tapStart = false;
     for (const k in latch) latch[k] = false;
-    if (screen === 'title') {
+    if (screen === 'campanero') {   // v12: minijuego «El campanero»
+      audio.play(stepCampanero(campa, { ...pr, special: pr.special || escPressed }, DT));
+      if (campa.phase === 'done') endCampanero();
+    } else if (screen === 'title') {
       if (pr.jump) { audio.unlock(); if (save.data.seenPrologue) enterMuseum('carmesi'); else { prologueIdx = 0; screen = 'prologue'; screenT = 0; } }
       else if (pr.mic) openOptions('title');
     } else if (screen === 'prologue') {
@@ -359,6 +379,7 @@ function frame(now) {
   const xmas = navidadOn(hoy(), opt, where);   // v11
   const vis = { flashes: opt.flashes, shake: opt.shake, navidad: xmas };
   if (screen === 'guide') drawGuide(ctx, guideSel, t); // la guía ocupa toda la pantalla
+  else if (screen === 'campanero') drawCampanero(ctx, campa, t, drawText, { flashes: opt.flashes, touch: matchMedia('(pointer: coarse)').matches, best: save.data.campanero ?? 0 });
   else if (screen === 'prologue') drawPrologue(ctx, PROLOGO[prologueIdx], prologueIdx, screenT, art, opt.flashes);
   else if (screen === 'cutscene') {
     cutArt ??= createArt(createGame(HUB).level, 'museo');
@@ -403,6 +424,8 @@ window.__jmv = {
   get level() { return run ? WORLD_DATA[run.world].levels[run.idx].id : 'museo'; },
   get door() { return museumDoor?.id ?? null; },
   get listening() { return listening; },
+  campanero(seed) { openCampanero(seed); },
+  get campa() { return campa; },
   get navidad() { return navidadOn(hoy(), opt, run?.world ?? 'museo'); },
   start() { tapStart = true; },
   goto(i, world = run?.world ?? 'carmesi') { if (!run || run.world !== world) run = { world, idx: 0, carry: {}, levelStart: {}, time: 0 }; loadLevel(i, run.carry); screen = 'play'; },

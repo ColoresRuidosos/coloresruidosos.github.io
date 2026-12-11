@@ -169,6 +169,8 @@
 - [ ] PS4 🧪 Cámara vertical para 4-2 (o zigzag horizontal si se complica)
 - [ ] PS5 🎨 Niveles 4-1, 4-2 y 4-3 (`levels_world4.py` → `world4.js`) y bot que los termina
 - [ ] PS6 🎨 Historia, datos, escenas y arte (prompts §0h, versiones por código mientras tanto)
+- [x] PS8 🧪 Minijuego «El campanero» (`campanero.js`): melodía con semilla, rondas, fallo, aceleración, premios (♥ en 3, Ovación en 5, gana en 8), salir y récord
+- [~] PS8b 🎨 ✅ pantalla del campanero, campanas en el audio, apertura de prueba (`__jmv.campanero()`) y navegador (teclado y táctil) · ⏳ colocarlo en 4-2 (`m`) al construir el nivel
 - [ ] PS7 Integración: `WORLD_DATA.psalmos`, quitar `soon`, 🎧 *Psalmos*, Museo (Vitral azul) y publicación
 
 ## Fase 3 — Mundos 2–8 + epílogo (para cada uno: 🧪 enemigos · 🧪 jefe · 🎨 nivel · 🧪 repetición)
