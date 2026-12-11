@@ -1,5 +1,42 @@
 [
   {
+    "id": "bunnyland",
+    "nombre": "BunnyLand",
+    "descripcion": "Hanzer × Colores Ruidosos: guía a Hanzer Bunny por 5 escenarios de su gira, come zanahorias y, con la Zanahoria Hyperpop, abraza a los personajes de su universo.",
+    "url": "games/bunnyland/",
+    "boton": "▶ Jugar",
+    "etiqueta": "Nuevo",
+    "desde": "2026-11-23T00:00:00-06:00"
+  },
+  {
+    "id": "arde-la-torre",
+    "nombre": "Arde la Torre",
+    "descripcion": "Beat ’em up de 16 bits para 4 con el móvil como mando: Antonio, Pepe, Dani y Jota suben la Torre Picasso a golpes y acaban en concierto con «La Torre Picasso». Homenaje no oficial.",
+    "url": "games/arde-la-torre/",
+    "boton": "▶ Jugar",
+    "etiqueta": "Nuevo",
+    "desde": "2026-11-15T00:00:00-06:00"
+  },
+  {
+    "id": "yo-contra-mi-corazon",
+    "nombre": "Yo contra mi corazón",
+    "descripcion": "¡Una semana más, hasta el domingo 22 de noviembre! Minijuego de ritmo y box, homenaje no oficial: esquiva y batea a un corazón gigante al ritmo de «Teoremas, etc.». Con ranking.",
+    "url": "games/yo-contra-mi-corazon/",
+    "boton": "▶ Jugar",
+    "etiqueta": "Una semana más",
+    "desde": "2026-11-09T00:00:00-06:00",
+    "hasta": "2026-11-22T23:59:59-06:00"
+  },
+  {
+    "id": "halley-flip",
+    "nombre": "Halley Flip",
+    "descripcion": "Un toque para volar: guía al amante guisante y su listón de «Gracias» entre torres de bocinas por las 6 etapas de Love of Lesbian y recoge notas en el camino.",
+    "url": "games/halley-flip/",
+    "boton": "▶ Jugar",
+    "etiqueta": "Nuevo",
+    "desde": "2026-11-06T00:00:00-06:00"
+  },
+  {
     "id": "mexico-vs-jose-madero",
     "nombre": "México vs. José Madero",
     "descripcion": "Homenaje no oficial de 16 bits. Pepe perdió su identidad y la recupera disco a disco: Carmesí y Noche, rumbo a la Arena Ciudad de México (21 y 22 de mayo de 2027).",

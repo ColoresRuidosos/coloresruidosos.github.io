@@ -1,4 +1,4 @@
-"""PDF de revisión del banco de la Trivia José Madero (F26), para contactos de confianza.
+"""PDF de revisión del banco de la Trivia José Madero (F30), para contactos de confianza.
 Lee docs/trivia-madero.md (la fuente de verdad) y genera una hoja por etapa con casillas para marcar.
 Uso: python3 docs/generar_pdf_revision_madero.py salida.pdf
 """

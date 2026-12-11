@@ -1,0 +1,5 @@
+# Sin canción desde el 17 nov 2026 (spec §3.0b); que no vuelva a entrar ningún MP3
+*.mp3
+node_modules/
+dist/
+reel/out/

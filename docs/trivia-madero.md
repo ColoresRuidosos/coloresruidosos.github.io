@@ -1,6 +1,6 @@
-# trivia-madero.md — banco de la Trivia José Madero: *Carmesí* y *Noche* (F26)
+# trivia-madero.md — banco de la Trivia José Madero: *Carmesí* y *Noche* (F30)
 
-> Anexo de `spec.md` (F26) y `plan.md` (D32). Es la **fuente de verdad que revisan los fans verificadores** antes de que una pregunta pase al juego.
+> Anexo de `spec.md` (F30) y `plan.md` (D37). Es la **fuente de verdad que revisan los fans verificadores** antes de que una pregunta pase al juego.
 > Reglas: las de `docs/trivia.md` §0. En resumen:
 > - **2 fuentes independientes con enlace** = ✅ sólida;
 > - **1 fuente** = 🟡, no entra;
@@ -110,7 +110,7 @@ En el contrarreloj solo se pregunta por estas 26 canciones. *Alba* y *Psalmos* s
 | ¿Quién grabó «Monumental» (deluxe)? | Una lista dice Husky; Zeta Tijuana, «una banda de amigos» | No se pregunta |
 
 ## 5. En espera (🟡 en esta búsqueda solo apareció 1 fuente con enlace)
-Varios de estos datos **salen hoy en el juego**. En su momento se anotaron con fuentes, pero sin enlace (ver `plan.md`, V14). No entran en la trivia hasta tener 2 enlaces:
+Varios de estos datos **salen hoy en el juego**. En su momento se anotaron con fuentes, pero sin enlace (ver `plan.md`, V15). No entran en la trivia hasta tener 2 enlaces:
 
 | Dato | Fuente con enlace encontrada | Falta |
 |---|---|---|
