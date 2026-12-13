@@ -1320,6 +1320,28 @@
       },
       "vista": "2026-12-09T22:55:32.374820-06:00"
     },
+    "https://mondosonoro.com/noticias-actualidad-musical/hologramma": {
+      "c": {
+        "artista": "Hologramma",
+        "categoria": "lanzamiento",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": "Que se acabe el invierno"
+      },
+      "vista": "2026-12-13T02:19:29.766328-06:00"
+    },
+    "https://mondosonoro.com/noticias-actualidad-musical/jonny-greenwood-dudu-tassa": {
+      "c": {
+        "artista": "Jonny Greenwood",
+        "categoria": "anuncio",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-13T02:19:29.766328-06:00"
+    },
     "https://mondosonoro.com/noticias-actualidad-musical/morrina-festival-2027-nombres": {
       "c": null,
       "vista": "2026-12-12T00:56:25.873672-06:00"
@@ -1349,6 +1371,10 @@
         "titulo_lanzamiento": ""
       },
       "vista": "2026-12-11T03:56:27.038552-06:00"
+    },
+    "https://mondosonoro.com/noticias-actualidad-musical/premio-ruido-finalistas": {
+      "c": null,
+      "vista": "2026-12-13T02:19:29.766328-06:00"
     },
     "https://mondosonoro.com/noticias-actualidad-musical/premios-yepes-murcia-2026-decimo-aniversario-m-clan": {
       "c": {
@@ -2256,6 +2282,7 @@
     "haute freddy|gira": "2026-12-02T06:16:43.761474-06:00",
     "helado negro|lanzamiento": "2026-12-03T10:19:41.925512-06:00",
     "hello seahorse|gira": "2026-12-07T21:22:21.080967-06:00",
+    "hologramma|lanzamiento": "2026-12-13T02:19:29.766328-06:00",
     "hot freaks|gira": "2026-11-30T22:28:18.293815-06:00",
     "hot milk|lanzamiento": "2026-12-10T02:40:28.318629-06:00",
     "huggy bear|lanzamiento": "2026-12-06T19:39:55.421442-06:00",
@@ -2537,6 +2564,7 @@
     "https://mondosonoro.com/noticias-actualidad-musical/festin-leon-benavente": "2026-12-01T03:11:05.141321-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/gira-the-last-internationale-portugalete": "2026-12-09T22:55:32.374820-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/harboring-vengeance-interrupters": "2026-12-03T10:19:41.925512-06:00",
+    "https://mondosonoro.com/noticias-actualidad-musical/hologramma": "2026-12-13T02:19:29.766328-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/hologramma-estrellas-de-plasma": "2026-11-14T12:57:22.917805-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/horarios-segunda-ecicion-bolo-bolo-weekend": "2026-11-26T20:33:59.724685-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/iron-wine-vigesimo-aniversario": "2026-12-06T15:38:23.634756-06:00",
