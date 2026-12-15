@@ -1,4 +1,4 @@
-import { TILE, P, MIC, DT, ENEMY, PUA, STAR, DROP_EVERY, HITSTOP, COMBO_WINDOW, POINTS, OVATION, GUITAR, AMP, INTRO } from './constants.js';
+import { TILE, P, MIC, DT, ENEMY, PUA, STAR, DROP_EVERY, HITSTOP, COMBO_WINDOW, POINTS, OVATION, GUITAR, AMP, INTRO, CAPTURA } from './constants.js';
 import { parseLevel } from '../engine/tilemap.js';
 import { createPlayer, stepPlayerMotion } from '../engine/physics.js';
 import { edges } from '../engine/buttons.js';
@@ -38,6 +38,7 @@ export function createGame(levelText, carry = {}, opts = {}) {
     facts: opts.facts ?? QUOTES,
     pua: 0, star: 0, picks: [], defeats: 0, bossHits: 0,
     thoughts: opts.thoughts ?? null, thoughtIdx: carry.thoughtIdx ?? 0, thoughtsShown: [], thought: null,
+    captura: null, // minijuego de escape de la camisa de fuerza
     assist: !!opts.assist, hurts: 0, lantern: opts.lantern ? createLantern() : null, blackout: false, shots: [],
   };
   // v10 · Alba: paseo sin daño (opts.alba = { start: primer pasaje del nivel }).
@@ -288,9 +289,54 @@ export function skipNotes(g) {
   g.hint = null;
 }
 
+// ── Minijuego de escape: la camisa de fuerza te atrapó («Padre Nuestro») ──────
+// Alterna ◀ ▶ (teclado o botones táctiles) para llenar la barra antes de que se
+// acabe el tiempo. Solo cuentan las alternancias (izquierda→derecha→izquierda…);
+// mantener un lado no suma. Siempre resuelve: escape o corazón + checkpoint.
+function stepCaptura(g, btn) {
+  const c = g.captura, p = g.player;
+  g.events = [];
+  g.frame++; g.time += DT;
+  c.t += DT;
+  const left = !!btn.left && !g.prev.left, right = !!btn.right && !g.prev.right;
+  g.prev = { ...btn };
+  const press = left && right ? (c.last === 'left' ? 'right' : 'left') : left ? 'left' : right ? 'right' : null;
+  c.barra = Math.max(0, c.barra - CAPTURA.decay * DT);
+  if (press && press !== c.last) {
+    c.last = press;
+    c.barra = Math.min(CAPTURA.need, c.barra + 1);
+    g.events.push('forcejeo');
+    g.shake = Math.max(g.shake, 0.08);
+  }
+  // Pepe forcejea en el sitio; la camisa lo sostiene (pose de captura).
+  p.vx = 0; p.vy = 0;
+  if (c.barra >= CAPTURA.need) {
+    const e = c.e;
+    g.captura = null;
+    e.stun = CAPTURA.stun; e.state = 'walk'; e.vx = 0;
+    g.invuln = CAPTURA.invuln;
+    p.vx = (p.x + p.w / 2 < e.x + e.w / 2 ? -1 : 1) * 120;
+    g.events.push('escape');
+    g.floats.push({ x: p.x + p.w / 2, y: p.y - 12, text: '¡LIBRE!', t: 1.4 });
+    return g;
+  }
+  if (c.t >= CAPTURA.limit) {
+    const e = c.e;
+    g.captura = null;
+    e.stun = CAPTURA.stun; e.vx = 0;
+    g.invuln = 0;
+    hurt(g, e.x + e.w / 2); // daño de enemigo: corazón (assist lo respeta) y checkpoint
+    if (g.status === 'play') { respawn(g); g.invuln = 0.8; }
+    g.events.push('atrapado');
+    return g;
+  }
+  return g;
+}
+
 export function stepGame(g, btn) {
   g.events = [];
   if (g.status !== 'play') return g;
+  if (g.captura) return stepCaptura(g, btn);
   // Parón de impacto: el mundo se congela unos fotogramas (los flancos de botón se guardan para después).
   if (g.hitstop > 0) { g.hitstop--; return g; }
   if (g.intro) return stepIntro(g, btn);
@@ -331,6 +377,14 @@ export function stepGame(g, btn) {
       defeat(g, e);
       p.vy = -P.stompBounce; p.jumping = false;
       g.events.push('stomp');
+    } else if (e.kind === 'camisa' && g.invuln <= 0 && !(e.stun > 0)) {
+      // ¡Te atrapó la camisa! Arranca el minijuego de escape (sin daño todavía).
+      g.captura = { e, t: 0, barra: 0, last: null };
+      e.vx = 0; e.state = 'grab';
+      p.vx = 0; p.vy = 0; p.hooked = null;
+      g.events.push('captura');
+      g.floats.push({ x: p.x + p.w / 2, y: p.y - 14, text: '¡LA CAMISA TE ATRAPÓ!', t: 1.6 });
+      break;
     } else if (g.invuln <= 0) {
       hurt(g, e.x + e.w / 2);
       if (ENEMY[e.kind].push) p.vx *= ENEMY[e.kind].push; // el empujón del Gigante

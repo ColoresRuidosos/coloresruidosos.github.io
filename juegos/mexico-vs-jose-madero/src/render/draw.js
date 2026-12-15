@@ -18,8 +18,9 @@ import { drawRecuerdo, drawThought } from './draw-historia.js';
 import { drawNocheEnemy, drawMaskBoss, drawMaskEyes, drawDarkness, drawMascara, drawLunaPiece, drawAceite } from './draw-noche.js';
 import { panOffset } from './backdrop.js';
 import { drawAlbaWorld, drawAlbaPepe, drawAlbaOverlay, drawAlbaHud, drawSolPiece, drawLuz } from './draw-alba.js';
-import { drawPsalmosWorld, drawChambelan, drawCodependientes, drawCandelabroHook, drawVidrieraPiece, drawSombraBoss } from './draw-psalmos.js';
+import { drawPsalmosWorld, drawChambelan, drawCodependientes, drawCamisa, drawCaptura, drawCandelabroHook, drawVidrieraPiece, drawSombraBoss } from './draw-psalmos.js';
 import { PSALMOS_META, PSALMOS_PNG } from '../data/psalmos-atlas.js';
+import { CAMISA_META, CAMISA_PNG } from '../data/camisa-atlas.js';
 
 const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 const rect = (g, c, x, y, w, h) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
@@ -76,6 +77,7 @@ function sheets() {
   // v12 fase 2 · Psalmos: atlas nb3 compartido, una vista por personaje/props.
   const psalmosImg = loadImage(PSALMOS_PNG);
   for (const id of ['sombra', 'chambelan', 'codependientes', 'jefe', 'props']) SHEETS[id] = { img: psalmosImg, meta: PSALMOS_META[id] };
+  SHEETS.camisa = mk(CAMISA_PNG, CAMISA_META); // camisa de fuerza (Padre Nuestro)
   // allSettled: un decode fallido (WebView Android) nunca debe congelar el arranque.
   SHEETS.ready = Promise.allSettled(['pepe', 'foes', 'traidor', 'boss', 'rumor', 'costumes', 'murcielago', 'fantasma', 'enmascarado', 'gigante', 'sombra'].map((k) => SHEETS[k].img.decode()));
   return SHEETS;
@@ -401,7 +403,16 @@ export function drawWorld(ctx, g, art, camX, t, levelId = '', opts = {}) {
     if (blink && !flashes) ctx.globalAlpha = 0.55;
     if (p.frozen > 0) ctx.filter = 'brightness(1.7) saturate(0.4)';
     if (!(g.alba && drawAlbaPepe(ctx, g, t, p.x + p.w / 2, p.y + p.h, p.facing < 0))) {
-      drawPepe(ctx, g, art, t, p.x + p.w / 2, p.y + p.h, p.facing < 0);
+      // Atrapado por la camisa: Pepe forcejea de lado a lado dentro de la camisa blanca.
+      const forcejeo = g.captura ? Math.round(Math.sin(t * 26) * 3) : 0;
+      drawPepe(ctx, g, art, t, p.x + p.w / 2 + forcejeo, p.y + p.h, p.facing < 0);
+      if (g.captura) {
+        const cx = p.x + p.w / 2 + forcejeo, feet = p.y + p.h;
+        rect(ctx, '#e8e4da', cx - 11, feet - 34, 22, 24);
+        rect(ctx, '#b9b4a4', cx - 11, feet - 27, 22, 3);
+        rect(ctx, '#b9b4a4', cx - 11, feet - 18, 22, 3);
+        rect(ctx, '#8a8474', cx - 2, feet - 34, 4, 24);
+      }
       if (opts.navidad) drawXmasHat(ctx, p.x + p.w / 2, p.y + p.h, p.facing < 0, { gray: !!th.gray, crouch: p.crouch });   // v11
     }
     ctx.filter = 'none'; ctx.globalAlpha = 1;
@@ -443,6 +454,7 @@ function drawEnemies(ctx, g, art, t, flashes = true) {
     if (NOCHE_KINDS.has(e.kind)) { drawNocheEnemy(ctx, g, e, t, art); continue; }
     if (e.kind === 'chambelan') { drawChambelan(ctx, g, e, t, art); continue; } // v12 fase 2: atlas nb3
     if (e.kind === 'codependientes') { drawCodependientes(ctx, g, e, t, art); continue; }
+    if (e.kind === 'camisa') { drawCamisa(ctx, g, e, t, art); continue; }
     if (!e.alive && e.deadT > 0.8) continue;
     const fx = e.x + e.w / 2, fy = e.y + e.h, flip = e.facing < 0;
     const carm = e.kind === 'rumor' || e.kind === 'traidor';
@@ -599,6 +611,7 @@ export function drawHud(ctx, g, levelName = '', t = 0, art = null, opts = {}) {
     text(ctx, clock(g.time), 124, 5, { color: '#b9c0d0' });
   }
   text(ctx, levelName, W - 6, 5, { align: 'right', color: '#ffcf7a' });
+  if (g.captura) drawCaptura(ctx, g, t); // minijuego de escape de la camisa
   // Ovación: barra que carga el Solo de guitarra (no en el paseo de Alba).
   const full = g.ovacion >= OVATION.max;
   if (!g.alba) {

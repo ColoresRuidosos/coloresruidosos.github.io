@@ -162,6 +162,27 @@ function stepCodependientes(g, e, k) {
   if (r.ledge && !sameFloor) e.vx = e.facing * k.furiaSpeed; // sin Pepe a su altura, sigue de ronda
 }
 
+// Camisa de fuerza («Padre Nuestro»): patrulla a tumbos (la velocidad oscila con su
+// balanceo) y si ve a Pepe a su altura se le acerca tambaleándose para atraparlo.
+// Aturdida tras un escape (e.stun) se queda sentada unos segundos.
+function stepCamisa(g, e, k) {
+  if (e.stun > 0) { e.stun -= DT; e.vx = 0; patrol(g, e); return; }
+  const p = g.player;
+  const dx = p.x + p.w / 2 - (e.x + e.w / 2);
+  const sameFloor = Math.abs((p.y + p.h) - (e.y + e.h)) < 40;
+  const tumbo = 0.55 + 0.45 * Math.sin(e.t * 5.2); // pasos cortos y largos, como mareada
+  if (sameFloor && Math.abs(dx) < k.sight && g.invuln <= 0) {
+    e.state = 'chase';
+    e.vx = Math.sign(dx) * k.chase * tumbo;
+    e.facing = Math.sign(dx) || e.facing;
+    const r = patrol(g, e, Math.abs(e.vx));
+    if (r.ledge) e.vx = 0; // no se tira por el borde persiguiendo
+  } else {
+    e.state = 'walk';
+    patrol(g, e, k.speed * tumbo);
+  }
+}
+
 export function stepEnemy(g, e) {
   if (!e.alive) { e.deadT += DT; return; }
   const k = ENEMY[e.kind];
@@ -179,6 +200,7 @@ export function stepEnemy(g, e) {
   else if (e.kind === 'fantasma') stepFantasma(g, e, k);
   else if (e.kind === 'chambelan') stepChambelan(g, e, k);
   else if (e.kind === 'codependientes') stepCodependientes(g, e, k);
+  else if (e.kind === 'camisa') stepCamisa(g, e, k);
   else patrol(g, e, k.speed);
   if (e.y > g.level.h * TILE + 64) e.alive = false;
 }

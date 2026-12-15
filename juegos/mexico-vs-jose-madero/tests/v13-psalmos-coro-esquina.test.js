@@ -170,7 +170,7 @@ describe('nivel 4-2 «El Coro» (v13)', () => {
     assert.ok(g.level.checkpoints.length >= 5, 'checkpoint por piso');
     assert.ok(g.level.hooks.length >= 1, 'candelabro-gancho para el tramo largo');
     assert.deepEqual(g.enemies.map((e) => e.kind).sort(),
-      ['chambelan', 'chambelan', 'chambelan', 'codependientes', 'codependientes', 'titular']);
+      ['camisa', 'camisa', 'camisa', 'chambelan', 'chambelan', 'chambelan', 'codependientes', 'codependientes', 'titular']);
     assert.equal(g.pieces.length, 4);
     assert.ok(g.items.filter((i) => i.kind === 'carta').length >= 3, 'cartas de ayuda');
     assert.ok(g.items.some((i) => i.kind === 'pua'), 'púa de guitarra');
@@ -343,7 +343,7 @@ describe('registro completo de Psalmos (v13)', () => {
       ...ERA_FACTS_W4.map((f) => f.id),
       ...Object.values(LEVEL_CARDS_W4).flatMap((c) => c.facts.map((f) => f.id)),
     ];
-    assert.deepEqual([...ids].sort(), ['P1', 'P2', 'P3', 'P4', 'P5'], 'cinco datos, ni uno inventado');
+    assert.deepEqual([...ids].sort(), ['P1', 'P2', 'P3', 'P4', 'P5', 'P6'], 'seis datos, ni uno inventado');
     for (const f of [...ERA_FACTS_W4, ...Object.values(LEVEL_CARDS_W4).flatMap((c) => c.facts)]) {
       assert.ok(f.source?.length > 3, f.id);
     }
