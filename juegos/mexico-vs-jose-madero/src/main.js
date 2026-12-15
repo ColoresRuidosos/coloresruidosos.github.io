@@ -182,13 +182,19 @@ addEventListener('keyup', (e) => { if (KEYS[e.code]) held[KEYS[e.code]] = false;
 // Controles táctiles. En iOS, mantener pulsado selecciona texto y abre el menú «Copiar / Traducir»,
 // y el botón se queda pegado: se bloquean esos gestos y cualquier interrupción suelta los botones.
 const touching = new Map(); // pointerId → botón
+// 🐞 Psalmos en teléfono: los bancos del ascenso son peldaños de 3 tiles (48 px) y un toque
+// corto en A (≤0,10 s) solo salta ~37 px por el corte de salto: Pepe se quedaba abajo sin
+// poder subir. En táctil, tocar A cuenta como salto sostenido mínimo de 12 pasos (0,2 s,
+// ~60 px); el teclado conserva el salto variable. De paso, un toque entre dos muestreos
+// del bucle ya no se pierde en partida (el latch solo llegaba a los menús).
+let touchJumpT = 0;
 const release = (k) => { held[k] = false; document.querySelector(`[data-btn="${k}"]`)?.classList.remove('on'); };
 // 🐞 v9.1: al soltar todo por una interrupción también se borran las pulsaciones pendientes (si no, una ▶ «enganchada»
 // abría la guía desde la pausa sin querer).
-const releaseAll = () => { touching.clear(); for (const b of document.querySelectorAll('[data-btn]')) release(b.dataset.btn); for (const k in latch) latch[k] = false; };
+const releaseAll = () => { touching.clear(); touchJumpT = 0; for (const b of document.querySelectorAll('[data-btn]')) release(b.dataset.btn); for (const k in latch) latch[k] = false; };
 for (const btn of document.querySelectorAll('[data-btn]')) {
   const k = btn.dataset.btn;
-  const on = (e) => { e.preventDefault(); touching.set(e.pointerId, k); held[k] = true; if (k in latch) latch[k] = true; btn.classList.add('on'); audio.unlock(); };
+  const on = (e) => { e.preventDefault(); touching.set(e.pointerId, k); held[k] = true; if (k in latch) latch[k] = true; if (k === 'jump') touchJumpT = 12; btn.classList.add('on'); audio.unlock(); };
   const off = (e) => { e.preventDefault(); touching.delete(e.pointerId); release(k); };
   btn.addEventListener('pointerdown', on);
   btn.addEventListener('pointerup', off);
@@ -325,6 +331,10 @@ function frame(now) {
     // Un toque durante la guarda anti-salto de viñetas/tarjetas no se pierde: espera a que pase.
     if (!(['prologue', 'cutscene'].includes(screen) && screenT <= 0.4) && !(screen === 'card' && screenT <= 0.6)) tapStart = false;
     for (const k in latch) latch[k] = false;
+    // Salto táctil mínimo: solo en partida/Museo (un toque en viñetas no salta al entrar).
+    if (!['play', 'museum'].includes(screen)) touchJumpT = 0;
+    const stepBtn = touchJumpT > 0 ? { ...btn, jump: true } : btn;
+    if (touchJumpT > 0) touchJumpT--;
     if (screen === 'title') {
       if (pr.jump) { audio.unlock(); if (save.data.seenPrologue) enterMuseum(SOLO === 'psalmos' ? 'psalmos' : 'carmesi'); else { prologueIdx = 0; screen = 'prologue'; screenT = 0; } }
       else if (pr.mic) openOptions('title');
@@ -348,7 +358,7 @@ function frame(now) {
       if (pr.mic || escPressed) { screen = guideBack; screenT = 0; }
     } else if (screen === 'options') stepOptions(pr);
     else if (screen === 'gallery') stepGallery(pr);
-    else if (screen === 'museum') stepMuseum(btn, pr);
+    else if (screen === 'museum') stepMuseum(stepBtn, pr);
     else if (screen === 'play') {
       if (paused) {
         if (pr.jump) paused = false;
@@ -356,7 +366,7 @@ function frame(now) {
         else if (pr.left) enterMuseum(run.world);
         else if (pr.right) { guideSel = 0; guideBack = 'play'; screen = 'guide'; screenT = 0; }
       } else {
-        stepGame(game, btn);
+        stepGame(game, stepBtn);
         audio.play(game.events);
         explainFirstTime();
         // Jefe vencido: pose de festejo (3 s, A la salta a los 0,5 s) antes de las tarjetas.
