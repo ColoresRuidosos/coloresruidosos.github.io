@@ -134,7 +134,7 @@ export function drawMaskEyes(g, game, t) {
 
 // Oscuridad con el círculo de luz del farol (y, en el apagón, casi negro del todo).
 let DARK = null;
-export function drawDarkness(g, game, camX, art = null) {
+export function drawDarkness(g, game, camX, art = null, camY = 0) {
   if (typeof document === 'undefined') return;
   DARK ??= Object.assign(document.createElement('canvas'), { width: W, height: H });
   const d = DARK.getContext('2d'), p = game.player;
@@ -145,11 +145,11 @@ export function drawDarkness(g, game, camX, art = null) {
   d.fillRect(0, 0, W, H);
   d.globalCompositeOperation = 'destination-out';
   const r = game.blackout ? Math.min(lightRadius(game), 44) : lightRadius(game);
-  const cx = p.x + p.w / 2 - camX, cy = p.y + p.h / 2;
+  const cx = p.x + p.w / 2 - camX, cy = p.y + p.h / 2 - camY;
   const grad = d.createRadialGradient(cx, cy, r * 0.55, cx, cy, r);
   grad.addColorStop(0, 'rgba(0,0,0,1)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
   d.fillStyle = grad; d.beginPath(); d.arc(cx, cy, r, 0, Math.PI * 2); d.fill();
-  g.drawImage(DARK, Math.round(camX), 0);
+  g.drawImage(DARK, Math.round(camX), Math.round(camY));
 }
 
 export function drawMascara(g, x, y) { antifaz(g, x, y - 3, false, 2); }

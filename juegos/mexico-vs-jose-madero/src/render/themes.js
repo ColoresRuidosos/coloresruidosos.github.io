@@ -307,7 +307,51 @@ const albaPueblo = albaTheme('#9ab06a', '#c8d890', '#8a6a4e', '#a8866a', '#5a443
 const albaFeria = albaTheme('#c8a070', '#ecd0a0', '#7a5a48', '#987868', '#4e3a30');
 const albaCerro = albaTheme('#8aa060', '#b8cc88', '#6a5a50', '#8a7a6e', '#443a34');
 
-export const THEMES = { calle, azoteas, teatro, afuera, salon, pista, museo, 'alba-pueblo': albaPueblo, 'alba-feria': albaFeria, 'alba-cerro': albaCerro };
+// ── v12 · Mundo 4 «Psalmos»: catedral azul en penumbra ──
+// Fase 2: el fondo lejano y la capa media son nb3 (draw.js, parallax X e Y);
+// estas capas por código quedan como respaldo mientras carga el atlas.
+function psalmosNave(skyColors = ['#0a1226', '#101c3a', '#16264c', '#1e3464'], top = '#3a6ab8') {
+  const sky = prerender(W, H, (g) => { bands(g, skyColors, 0, H); });
+  const far = prerender(640, H, (g) => {
+    rect(g, '#14224a', 0, 0, 640, H);
+    const panes = ['#2a5aa8', '#d8312b', '#ffcf7a', '#3aa88a', '#7a3b8f'];
+    for (let x = 32; x < 640; x += 128) {
+      // Vidriera alta en arco con cristales de colores.
+      rect(g, '#0a1226', x - 3, 26, 54, 172);
+      for (let j = 0; j < 7; j++) for (let i = 0; i < 4; i++) {
+        rect(g, panes[(i + j * 2 + x) % panes.length], x + i * 12, 44 + j * 22, 11, 21);
+      }
+      g.fillStyle = '#0a1226'; g.beginPath(); g.arc(x + 24, 44, 27, Math.PI, 0); g.fill();
+      g.fillStyle = '#7ad0ff'; g.beginPath(); g.arc(x + 24, 44, 22, Math.PI, 0); g.fill();
+      rect(g, '#0a1226', x + 23, 22, 2, 22);
+      rect(g, 'rgba(255,240,200,0.10)', x - 8, 60, 64, 138); // resplandor
+    }
+    for (let x = 0; x < 640; x += 64) rect(g, '#0e1a38', x, 0, 6, H); // nervios de la bóveda
+  });
+  const mid = prerender(256, H, (g) => {
+    for (const x of [8, 136]) {
+      // Columnas de piedra azul con capitel dorado.
+      rect(g, '#1a2c54', x, 0, 18, H);
+      rect(g, '#243a6e', x + 2, 0, 4, H);
+      rect(g, '#0e1a38', x + 14, 0, 4, H);
+      rect(g, '#c8963c', x - 2, 30, 22, 5);
+      rect(g, '#c8963c', x - 2, 190, 22, 5);
+    }
+    // Cirios encendidos entre columnas.
+    for (const x of [72, 200]) {
+      rect(g, '#efe8d4', x, 168, 3, 22);
+      rect(g, '#ffcf7a', x, 163, 3, 5);
+      g.fillStyle = 'rgba(255,207,122,0.14)'; g.beginPath(); g.arc(x + 1, 165, 16, 0, Math.PI * 2); g.fill();
+    }
+  });
+  return { sky, far, mid, goal: 'LA VIDRIERA', piece: 'vidriera',
+    tiles: { top, topHi: '#7ad0ff', body: '#24365e', bodyHi: '#3d5a94', bodyDk: '#141f3a', semi: '#7a5230', semiHi: '#c89858', stone: true } };
+}
+
+// v13: variantes por nivel — el coro, más alto y frío; la esquina, casi a oscuras hasta que amanece.
+const psalmosCoro = () => psalmosNave(['#081020', '#0e1a36', '#142a56', '#1c3a72'], '#4474c4');
+const psalmosEsquina = () => psalmosNave(['#060b1a', '#0a142c', '#101f42', '#16264c'], '#2f5296');
+export const THEMES = { calle, azoteas, teatro, afuera, salon, pista, museo, 'alba-pueblo': albaPueblo, 'alba-feria': albaFeria, 'alba-cerro': albaCerro, 'psalmos-nave': psalmosNave, 'psalmos-coro': psalmosCoro, 'psalmos-esquina': psalmosEsquina };
 import { BACKDROPS } from '../data/backdrops-w1.js';
 
 // Si hay fondo panorámico importado (Gemini → scripts/import_backdrop.py), sustituye a las capas por código.

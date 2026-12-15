@@ -90,8 +90,8 @@ describe('progreso y trajes (O4)', () => {
     assert.equal(WORLDS[2].costume, 'alba');
   });
 
-  test('9 trajes (v10.4: + chaleco y bufanda de Alba); ninguno con nombre de personaje registrado', () => {
-    assert.equal(COSTUMES.length, 9);
+  test('10 trajes (v12: + azul con pañuelo de Psalmos); ninguno con nombre de personaje registrado', () => {
+    assert.equal(COSTUMES.length, 10);
     for (const c of COSTUMES) { assert.ok(c.name && c.how); assert.doesNotMatch(c.name + c.how, /tinky|teletubbie|foro gnp/i); }
   });
 
@@ -104,16 +104,19 @@ describe('progreso y trajes (O4)', () => {
     assert.deepEqual(s.data.worlds.carmesi.cleared, ['1-1']);
   });
 
-  test('puertas del museo: Carmesí abierta, Noche al terminar Carmesí, el resto próximamente', () => {
+  test('puertas del museo: Carmesí abierta, cada mundo al terminar el anterior, el resto próximamente', () => {
     const s = createSave(memory());
     assert.equal(doorState(s, 'carmesi'), 'open');
     assert.equal(doorState(s, 'noche'), 'locked');
     assert.equal(doorState(s, 'alba'), 'locked');   // v10: Alba existe; se abre al terminar Noche
-    assert.equal(doorState(s, 'psalmos'), 'soon');
+    assert.equal(doorState(s, 'psalmos'), 'locked'); // v12: Psalmos existe (fase 1); se abre al terminar Alba
+    assert.equal(doorState(s, 'giallo'), 'soon');
     s.data.worlds.carmesi = { cleared: ['1-1', '1-2', '1-3'], best: {} };
     assert.equal(doorState(s, 'noche'), 'open');
     s.data.worlds.noche = { cleared: ['2-1', '2-2', '2-3'], best: {} };
     assert.equal(doorState(s, 'alba'), 'open');
+    s.data.worlds.alba = { cleared: ['3-1', '3-2', '3-3'], best: {} };
+    assert.equal(doorState(s, 'psalmos'), 'open');
   });
 
   test('v10 · chaleco y bufanda: terminar Alba; el cuadro 3 se cuelga', () => {

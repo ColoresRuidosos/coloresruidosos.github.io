@@ -43,6 +43,11 @@ export const ENEMY = {
   llorona: { w: 18, h: 36, speed: 22, speed2: 40, sight: 220, cry: 64, slow: 1.0, cool: 2.5, fly: true },
   charro: { w: 18, h: 42, speed: 22, speed2: 34, sight: 140, windup: 0.3, dash: 0.7, dashSpeed: 180, dashSpeed2: 240, rest: 0.7 },
   murcielago: { w: 16, h: 12, sight: 40, swoop: 1.3, depth: 72, speed: 110, rest: 1.0, fly: true },
+  // v12 · Psalmos: Chambelán en solitario, vals predecible (paso-paso-giro; se vence pisando entre giros).
+  chambelan: { w: 16, h: 38, speed: 44, vals: 1.8 },
+  // Codependientes: pareja unida por la cadena (sprite ancho 64×44). Hay que vencer a los
+  // dos: el primer golpe tumba a uno y el otro se enfurece y corre arrastrando la cadena.
+  codependientes: { w: 44, h: 36, speed: 26, furiaSpeed: 98, sight: 230 },
   fantasma: { w: 18, h: 22, speed: 26, sight: 220, fly: true },
 };
 
@@ -85,4 +90,25 @@ export const ALBA = {
     wind: 40, walk: 400,              // fase 3: viento en contra y lo que hay que caminar
     bye: 4, lineT: 3,                 // despedida y frases en pantalla
   },
+};
+
+// v12 · Mundo 4 «Psalmos»: la sombra copia a Pepe con 0,8 s de retraso (48 fotogramas a 60 Hz,
+// búfer determinista), pisa placas que abren rejas (la reja aguanta `linger` s tras soltarse la placa)
+// y se disuelve dentro de los haces de las vidrieras. Caer regresa al checkpoint sin perder corazón.
+// Fase 3 (4-2 «El Coro»): la sombra también copia el micrófono y empuja sin dañar (el peligro es
+// caerse); los haces son el refugio donde se disuelve.
+export const PSALMOS = { delay: 48, linger: 2, push: 235, pushCool: 0.35, micPush: 270 };
+
+// v13 · Jefa «La Sombra» (4-3 «La Esquina», acción suave con final de paseo): no se le pega.
+// Copia los desplazamientos de Pepe a gran escala, ataca en picado y con manos de sombra; si el
+// picado cae en un haz queda expuesta y el micrófono a la campana abre más luz. Con 3 aperturas
+// se encoge y se funde con Pepe. Tiempos en s, velocidades en px/s.
+export const SOMBRA = {
+  w: 56, h: 84, aperturas: 3, hurtT: 0.3,
+  copia: 2.4, copia2: 1.9, copia3: 1.5,      // flota copiando a Pepe antes de atacar
+  aviso: 0.75, aviso3: 0.6,                   // telegrafía el picado (marca en el suelo)
+  picado: 430, suelo: 0.85,                   // velocidad del picado y tiempo en el suelo si falla
+  expuesta: 5.5,                              // en el haz: ventana para tocar la campana
+  manosAviso: 0.65, manos: 0.55, manosCada: 2, // manos de sombra desde el suelo
+  encoge: 3.4,                                // fusión final
 };

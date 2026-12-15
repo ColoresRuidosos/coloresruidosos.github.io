@@ -31,8 +31,56 @@ function renderTheme(sr) {
   return out;
 }
 
+// v13 · Temas propios de Psalmos (originales, como todo el audio del juego): órgano de
+// catedral en La menor a 92 bpm para el ascenso, y arpegio tenso a 132 bpm para La Sombra.
+// El patrón de audio era un solo tema en bucle; `setMood` cambia el bucle sin romper nada
+// (mismo gain, mismo interruptor de música).
+function renderPsalmosTheme(sr, boss = false) {
+  const bpm = boss ? 132 : 92, beat = 60 / bpm, bar = beat * (boss ? 4 : 3), bars = 8;
+  const n = Math.round(bars * bar * sr);
+  const out = new Float32Array(n);
+  // Am | F | C | G (ascenso) · Am | Am | F | E (jefa, con sensible)
+  const chords = boss
+    ? [[45, [57, 60, 64]], [45, [57, 60, 64]], [41, [53, 57, 60]], [40, [52, 56, 59]]]
+    : [[45, [57, 60, 64]], [41, [53, 57, 60]], [48, [60, 64, 67]], [43, [55, 59, 62]]];
+  const arp = boss ? [0, 1, 2, 1, 0, 2, 1, 2] : [0, 1, 2, 1, 2, 0];
+  const phases = [0, 0, 0, 0];
+  let phB = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / sr, b = Math.floor(t / bar) % bars, inBar = t - Math.floor(t / bar) * bar;
+    const [bass, tones] = chords[b % 4];
+    const step = boss ? beat / 2 : beat / 2;
+    const e = Math.floor(inBar / step), tIn = inBar - e * step;
+    // Órgano: acorde sostenido con armónicos suaves y ataque lento.
+    let s = 0;
+    const swell = Math.min(1, inBar / (beat * 0.8)) * Math.min(1, (bar - inBar) / (beat * 0.5) + 0.25);
+    tones.forEach((note, k) => {
+      phases[k] += midi(note) / sr;
+      s += Math.sin(2 * Math.PI * phases[k]) * 0.055 + Math.sin(4 * Math.PI * phases[k]) * 0.018;
+    });
+    phB += midi(bass - 12) / sr;
+    s += Math.sin(2 * Math.PI * phB) * 0.11;
+    s *= swell;
+    // Campanita / arpegio: la vidriera (ascenso) o la sombra que copia (jefa).
+    const idx = arp[e % arp.length];
+    const note = tones[idx] + 12;
+    const bell = Math.sin(2 * Math.PI * midi(note) * tIn) * Math.exp(-tIn * (boss ? 7 : 4));
+    s += bell * (boss ? 0.075 : 0.06);
+    if (boss && e % 4 === 0 && tIn < 0.09) s += Math.sin(2 * Math.PI * (60 + 70 * (1 - tIn / 0.09)) * tIn) * 0.22 * (1 - tIn / 0.09);
+    out[i] = Math.tanh(s * 1.15) * 0.8;
+  }
+  return out;
+}
+
+// Render puro por ambiente (testeable en Node): 'base' | 'psalmos' | 'psalmos-jefe'.
+export function renderMood(mood, sr) {
+  if (mood === 'psalmos') return renderPsalmosTheme(sr, false);
+  if (mood === 'psalmos-jefe') return renderPsalmosTheme(sr, true);
+  return renderTheme(sr);
+}
+
 export function createAudio() {
-  let ctx = null, music = null, musicOn = true, gain = null;
+  let ctx = null, music = null, musicGain = null, musicOn = true, gain = null, mood = 'base', moodWanted = 'base';
   const ensure = () => {
     if (ctx) return ctx;
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -85,18 +133,43 @@ export function createAudio() {
     rebobina: () => tone('triangle', 660, 330, 0.5, 0.08),
     despedida: () => [392, 494, 587, 784].forEach((f, i) => setTimeout(() => tone('triangle', f, f, 0.4, 0.12), i * 220)),
     gameover: () => [392, 330, 262].forEach((f, i) => setTimeout(() => tone('triangle', f, f, 0.25, 0.2), i * 180)),
+    // v12 · Psalmos: la placa que pisa la sombra y la reja que se abre
+    plate: () => tone('triangle', 330, 262, 0.12, 0.14),
+    gate: () => { tone('square', 196, 196, 0.1, 0.1); setTimeout(() => tone('triangle', 523, 784, 0.2, 0.14), 80); },
+    // v13 · Psalmos 4-2/4-3: empujón de la sombra, furia y cadena, campana y fusión
+    empujon: () => tone('triangle', 220, 140, 0.14, 0.12),
+    sombraMic: () => tone('sawtooth', 600, 240, 0.1, 0.05),
+    furia: () => { tone('sawtooth', 392, 392, 0.09, 0.12); setTimeout(() => tone('sawtooth', 587, 587, 0.14, 0.12), 80); },
+    cadena: () => { tone('square', 1568, 1568, 0.05, 0.08); setTimeout(() => tone('square', 1175, 1175, 0.07, 0.08), 50); },
+    aviso: () => tone('triangle', 880, 880, 0.12, 0.08),
+    picado: () => tone('sawtooth', 1400, 300, 0.3, 0.08),
+    manos: () => tone('triangle', 164, 98, 0.4, 0.14),
+    campana: () => { tone('sine', 1319, 1318, 0.7, 0.16); tone('sine', 2637, 2636, 0.4, 0.05); },
+    luz: () => [659, 880, 1319].forEach((f, i) => setTimeout(() => tone('triangle', f, f, 0.3, 0.1), i * 90)),
+    fusion: () => [523, 659, 784, 1046, 1319].forEach((f, i) => setTimeout(() => tone('triangle', f, f, 0.5, 0.11), i * 180)),
+  };
+  const startMusic = () => {
+    const data = renderMood(moodWanted, ctx.sampleRate);
+    const buf = ctx.createBuffer(1, data.length, ctx.sampleRate);
+    buf.copyToChannel(data, 0);
+    if (music) { try { music.stop(); } catch { /* ya parado */ } music.disconnect(); }
+    music = ctx.createBufferSource(); music.buffer = buf; music.loop = true;
+    musicGain ??= ctx.createGain();
+    musicGain.gain.value = 0.55;
+    music.connect(musicGain); musicGain.connect(gain); music.start();
+    mood = moodWanted;
   };
   return {
     unlock() {
       if (!ensure()) return;
       if (ctx.state === 'suspended') ctx.resume();
-      if (!music && musicOn) {
-        const data = renderTheme(ctx.sampleRate);
-        const buf = ctx.createBuffer(1, data.length, ctx.sampleRate);
-        buf.copyToChannel(data, 0);
-        music = ctx.createBufferSource(); music.buffer = buf; music.loop = true;
-        const mg = ctx.createGain(); mg.gain.value = 0.55; music.connect(mg); mg.connect(gain); music.start();
-      }
+      if (!music && musicOn) startMusic();
+    },
+    // Cambia el tema en bucle (Psalmos y su jefa tienen el suyo). Sin contexto aún,
+    // queda anotado y suena al desbloquear el audio.
+    setMood(next) {
+      moodWanted = next;
+      if (ctx && music && musicOn && mood !== next) startMusic();
     },
     toggleMusic() {
       musicOn = !musicOn;

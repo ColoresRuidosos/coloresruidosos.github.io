@@ -7,10 +7,13 @@ import { createEnemy, stepEnemy, bounceOff } from './enemies.js';
 import { createBoss, stepBoss, hitBoss as hitFlashBot } from './boss.js';
 import { createLantern, stepLantern, refill, createMask, stepMask, hitMask, setMicTip } from './noche.js';
 import { createAlba, stepAlba } from './alba.js';
+import { createPsalmos, stepPsalmos, resetShadow, createSombraBoss, stepSombraBoss, hitSombra, ringBell } from './psalmos.js';
 import { ALBA } from './constants.js';
 
-// Jefe según el nivel: 'B' Cámara Flash-Bot (Mundo 1), 'E' El Enmascarado del Lago (Mundo 2).
-export const hitBoss = (g, b, force = false) => (b.kind === 'mask' ? hitMask(g, b, force) : hitFlashBot(g, b, force));
+// Jefe según el nivel: 'B' Cámara Flash-Bot (Mundo 1), 'E' El Enmascarado del Lago (Mundo 2),
+// 's' La Sombra (Mundo 4: no se le pega, solo la luz de las vidrieras).
+export const hitBoss = (g, b, force = false) => (b.kind === 'mask' ? hitMask(g, b, force)
+  : b.kind === 'sombra' ? hitSombra(g, b) : hitFlashBot(g, b, force));
 
 const overlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
@@ -26,7 +29,7 @@ export function createGame(levelText, carry = {}, opts = {}) {
     enemies: level.enemies.map((s, i) => createEnemy(s, i, HEADLINES)),
     pieces: level.pieces.map((s) => ({ ...s, taken: false })),
     items: level.items.map((s) => ({ ...s, taken: false })),
-    boss: !level.boss ? null : level.boss.kind === 'mask' ? createMask(level.boss, level) : createBoss(level.boss), disco: null,
+    boss: !level.boss ? null : level.boss.kind === 'mask' ? createMask(level.boss, level) : level.boss.kind === 'sombra' ? createSombraBoss(level.boss, level) : createBoss(level.boss), disco: null,
     hearts: carry.hearts ?? 3, piezas: 0, time: 0, frame: 0, invuln: 0,
     score: carry.score ?? 0, combo: 0, comboT: 0, ovacion: carry.ovacion ?? 0,
     hitstop: 0, shake: 0, guitarT: 0, amp: 0,
@@ -39,6 +42,9 @@ export function createGame(levelText, carry = {}, opts = {}) {
   };
   // v10 · Alba: paseo sin daño (opts.alba = { start: primer pasaje del nivel }).
   g.alba = opts.alba ? createAlba(level, opts.alba) : null;
+  // v12/v13 · Psalmos: sombra que copia, placas/rejas y haces. opts.psalmos = true (aliada,
+  // 4-1) o el modo del nivel: 'aliada' | 'empuja' (4-2) | 'jefe' (4-3, sin sombra seguidora).
+  g.psalmos = opts.psalmos ? createPsalmos(level, opts.psalmos === true ? 'aliada' : opts.psalmos) : null;
   // Niveles con jefe: empiezan con su cinemática de entrada.
   g.intro = level.boss ? { t: 0, x0: g.player.x, drop: INTRO.dropH, landed: false } : null;
   return g;
@@ -88,6 +94,7 @@ function respawn(g) {
   const p = g.player;
   p.x = g.checkpoint.x - p.w / 2; p.y = g.checkpoint.y - p.h; p.vx = 0; p.vy = 0; p.hooked = null;
   g.mic.phase = 'idle'; g.mic.len = 0;
+  if (g.psalmos) resetShadow(g); // el rastro de la sombra empieza en el checkpoint
 }
 
 // Puntos con combo, Ovación, parón de impacto y temblor leve.
@@ -108,6 +115,17 @@ export function scoreHit(g, x, y) {
 export const COSTUMED = new Set(['gigante', 'invisible', 'anfibio', 'llorona', 'charro']);
 export function defeat(g, e, force = false) {
   if (!e.alive) return;
+  // Codependientes (Psalmos): hay que vencer a los dos. El primer golpe tumba a uno y el
+  // otro se enfurece y corre arrastrando la cadena; el segundo golpe lo vence. El Solo
+  // de guitarra (force) los vence a los dos de una vez, como a cualquier enemigo en pantalla.
+  if (e.kind === 'codependientes' && !e.furia && !force) {
+    e.furia = true; e.stun = 0.45;
+    e.facing = e.x + e.w / 2 < g.player.x + g.player.w / 2 ? 1 : -1;
+    g.events.push('furia');
+    scoreHit(g, e.x + e.w / 2, e.y);
+    g.floats.push({ x: e.x + e.w / 2, y: e.y - 8, text: '¡NO ME DEJES!', t: 1.4 });
+    return;
+  }
   if (COSTUMED.has(e.kind) && !e.unmasked && !force) {
     e.costumeHits = (e.costumeHits ?? 0) + 1;
     if (e.costumeHits >= (ENEMY[e.kind].costumeHits ?? 1)) { e.unmasked = true; e.unmaskT = 0; } else e.hitT = 0.3;
@@ -171,6 +189,16 @@ function stepMic(g, pressed) {
       g.events.push('hook');
       return;
     }
+    // Campana de Psalmos (4-3): el micrófono la toca para abrir más luz.
+    const bell = g.psalmos?.bells.find((bl) => Math.hypot(bl.x - tip.x, bl.y - tip.y) <= 15);
+    if (bell) { ringBell(g, bell); m.phase = 'back'; return; }
+    // La cadena de los Codependientes, tendida entre ellos a la altura de las muñecas,
+    // detiene el micrófono si se lanza a esa altura (p. ej. desde un banco más bajo);
+    // por encima, a la cabeza, sí les da. En furia la cadena va arrastrando detrás.
+    const chain = g.enemies.find((en) => en.alive && en.kind === 'codependientes' && !en.furia
+      && tip.x >= en.x && tip.x <= en.x + en.w
+      && tip.y > en.y + 8 && tip.y < en.y + en.h - 6);
+    if (chain) { g.events.push('cadena'); m.phase = 'back'; return; }
     const e = g.enemies.find((en) => en.alive && tip.x >= en.x - 2 && tip.x <= en.x + en.w + 2 && tip.y >= en.y - 4 && tip.y <= en.y + en.h + 2);
     if (e) { defeat(g, e); m.phase = 'back'; return; }
     const b = g.boss;
@@ -216,7 +244,8 @@ function stepIntro(g, btn) {
   if (!walking && p.onGround) p.vx = 0;
   const k = Math.min(1, Math.max(0, (it.t - INTRO.dropStart) / (INTRO.dropEnd - INTRO.dropStart)));
   it.drop = INTRO.dropH * (1 - k * k);
-  if (!it.landed && it.t >= INTRO.dropEnd) { it.landed = true; g.shake = 0.35; g.events.push('bossland'); }
+  // La Sombra no cae del techo: se separa de la figura fetal y sube (draw-psalmos la interpola).
+  if (!it.landed && it.t >= INTRO.dropEnd) { it.landed = true; if (g.boss.kind !== 'sombra') g.shake = 0.35; g.events.push('bossland'); }
   if (!it.card && it.t >= INTRO.card) { it.card = true; g.events.push('bosscard'); }
   if (it.t >= INTRO.total) {
     it.drop = 0;
@@ -233,6 +262,12 @@ function stepPicks(g) {
     const dx = k.vx * DT;
     k.x += dx; k.dist += Math.abs(dx);
     if (k.dist >= PUA.range || g.level.tileAt(Math.floor((k.x + k.w / 2) / TILE), Math.floor((k.y + k.h / 2) / TILE)) === '#') { k.done = true; continue; }
+    const bell = g.psalmos?.bells.find((bl) => Math.hypot(bl.x - (k.x + k.w / 2), bl.y - (k.y + k.h / 2)) <= 15);
+    if (bell) { ringBell(g, bell); k.done = true; continue; }
+    const chain = g.enemies.find((en) => en.alive && en.kind === 'codependientes' && !en.furia
+      && k.x + k.w / 2 >= en.x && k.x + k.w / 2 <= en.x + en.w
+      && k.y + k.h / 2 > en.y + 8 && k.y + k.h / 2 < en.y + en.h - 6);
+    if (chain) { g.events.push('cadena'); k.done = true; continue; }
     const e = g.enemies.find((en) => en.alive && overlap(k, en));
     if (e) { defeat(g, e); k.done = true; continue; }
     const b = g.boss;
@@ -285,6 +320,7 @@ export function stepGame(g, btn) {
   // Llanto de La Llorona: Pepe va a media velocidad un momento.
   if (p.slowT > 0) { p.slowT = Math.max(0, p.slowT - DT); const m = P.maxRun / 2; p.vx = Math.max(-m, Math.min(m, p.vx)); }
   if (g.alba) stepAlba(g, input, prevBottom, micTip);
+  if (g.psalmos) stepPsalmos(g);
   p.landT = p.onGround && !wasGround ? 0 : (p.landT ?? 1) + DT;
 
   for (const e of g.enemies) {
@@ -301,7 +337,7 @@ export function stepGame(g, btn) {
       bounceOff(g, e);
     }
   }
-  if (g.boss) (g.boss.kind === 'mask' ? stepMask : stepBoss)(g, g.boss, hurt, prevBottom);
+  if (g.boss) (g.boss.kind === 'mask' ? stepMask : g.boss.kind === 'sombra' ? stepSombraBoss : stepBoss)(g, g.boss, hurt, prevBottom);
   stepPicks(g);
   stepLantern(g);
   // Disco de Oro que deja el jefe: tocarlo completa el mundo.
@@ -330,7 +366,9 @@ export function stepGame(g, btn) {
   }
 
   // Foso: pierdes un corazón y vuelves al último checkpoint.
-  if (p.y > g.level.h * TILE + 40 && g.status === 'play' && g.alba) { respawn(g); g.events.push('fall'); }   // v10 · Alba: sin castigo
+  // v10 · Alba y v12 · Psalmos: sin castigo, regresas al checkpoint del piso sin perder corazón
+  // (en Psalmos caer a un piso inferior solo te hace re-subir; el foso es salir de la catedral).
+  if (p.y > g.level.h * TILE + 40 && g.status === 'play' && (g.alba || g.psalmos)) { respawn(g); g.events.push('fall'); }
   if (p.y > g.level.h * TILE + 40 && g.status === 'play') {
     g.invuln = 0;
     hurt(g, p.x);
@@ -339,7 +377,14 @@ export function stepGame(g, btn) {
   }
 
   for (const c of g.level.checkpoints) {
-    if (!(p.x > c.x && c.x > g.checkpoint.x)) continue;
+    // Mundos horizontales: se activan al pasarlos hacia la derecha. Psalmos (ascenso): al tocarlos,
+    // y solo si están más arriba que el checkpoint actual (o a su altura, más a la derecha), para que
+    // caer a un piso anterior no te regrese el checkpoint hacia abajo.
+    const reached = g.psalmos
+      ? Math.abs(c.x - (p.x + p.w / 2)) < 14 && Math.abs(c.y - (p.y + p.h)) < 20
+        && (c.y < g.checkpoint.y || (c.y === g.checkpoint.y && c.x > g.checkpoint.x))
+      : p.x > c.x && c.x > g.checkpoint.x;
+    if (!reached) continue;
     g.checkpoint = { ...c }; g.events.push('checkpoint');
     // Pepe piensa en voz alta (spec §1.1b): un pensamiento por checkpoint, en orden por todo el mundo.
     if (g.thoughts && g.thoughtIdx < g.thoughts.length) {
