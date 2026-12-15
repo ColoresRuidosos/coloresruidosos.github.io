@@ -76,7 +76,8 @@ function sheets() {
   // v12 fase 2 · Psalmos: atlas nb3 compartido, una vista por personaje/props.
   const psalmosImg = loadImage(PSALMOS_PNG);
   for (const id of ['sombra', 'chambelan', 'codependientes', 'jefe', 'props']) SHEETS[id] = { img: psalmosImg, meta: PSALMOS_META[id] };
-  SHEETS.ready = Promise.all(['pepe', 'foes', 'traidor', 'boss', 'rumor', 'costumes', 'murcielago', 'fantasma', 'enmascarado', 'gigante', 'sombra'].map((k) => SHEETS[k].img.decode()));
+  // allSettled: un decode fallido (WebView Android) nunca debe congelar el arranque.
+  SHEETS.ready = Promise.allSettled(['pepe', 'foes', 'traidor', 'boss', 'rumor', 'costumes', 'murcielago', 'fantasma', 'enmascarado', 'gigante', 'sombra'].map((k) => SHEETS[k].img.decode()));
   return SHEETS;
 }
 
