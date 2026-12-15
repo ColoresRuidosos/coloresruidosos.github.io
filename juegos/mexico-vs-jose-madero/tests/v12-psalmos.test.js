@@ -12,6 +12,8 @@ import { PENSAMIENTOS, RECUERDOS } from '../src/data/historia.js';
 import { createSave } from '../src/engine/save.js';
 import { doorState, worldCleared, checkUnlocks, museumExhibits, costumeFor } from '../src/game/progress.js';
 import { makePsalmosBot } from './bot.js';
+import { drawPsalmosWorld } from '../src/render/draw-psalmos.js';
+import { PSALMOS_META } from '../src/data/psalmos-atlas.js';
 
 const idle = { left: false, right: false, jump: false, mic: false, special: false };
 const run = (g, n, btn = idle) => { for (let i = 0; i < n; i++) stepGame(g, btn); return g; };
@@ -224,5 +226,18 @@ describe('registro del mundo (v12)', () => {
     for (const f of [...ERA_FACTS_W4, ...Object.values(LEVEL_CARDS_W4).flatMap((c) => c.facts)]) {
       assert.ok(f.source?.length > 3, f.id);
     }
+  });
+});
+
+describe('dibujo al cargar 4-1 (regresión: bucle congelado sin Pepe)', () => {
+  test('drawPsalmosWorld con el rastro vacío no lanza (tarjeta de capítulo)', () => {
+    const g = createGame(WORLD_4[0].map, {}, { psalmos: 'aliada' });
+    assert.equal(g.psalmos.buffer.length, 0, 'recién cargado, aún sin pasos');
+    const ctx = new Proxy({}, {
+      get: (o, k) => (k in o ? o[k] : () => {}),
+      set: (o, k, v) => { o[k] = v; return true; },
+    });
+    const art = { sombra: { img: { naturalWidth: 10, width: 10 }, meta: PSALMOS_META.sombra }, props: null };
+    assert.doesNotThrow(() => drawPsalmosWorld(ctx, g, 0, '4-1', art));
   });
 });

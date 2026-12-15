@@ -163,8 +163,11 @@ function drawShadow(g, game, t, art) {
   }
   if (!ready(art?.sombra)) return drawShadowCode(g, game, t);
   const buf = game.psalmos.buffer;
+  // 🐞 Al cargar el nivel (tarjeta de capítulo) y tras reaparecer en checkpoint el rastro
+  // está vacío y el mundo ya se dibuja: sin guarda, buf[0].x lanzaba y mataba el bucle
+  // (catedral y letrero visibles, Pepe nunca aparecía y ningún control respondía).
   const a = buf[0], b = buf[Math.min(6, buf.length - 1)] ?? a;
-  const dx = b.x - a.x, dy = b.y - a.y;
+  const dx = a && b ? b.x - a.x : 0, dy = a && b ? b.y - a.y : 0;
   let key;
   if (dy < -3) key = 'jump0';
   else if (dy > 3) key = 'jump1';
