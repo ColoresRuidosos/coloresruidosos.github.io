@@ -34,15 +34,16 @@ export const WORLD_SCENES = {
       { id: 'a4', scene: 'pepe', world: 'alba', kind: 'ficcion', lines: ['PEPE SE TOMA UNA FOTO DEL PRESENTE.', 'TRES DISCOS. FALTAN CINCO.'] },
     ],
   },
-  // v13 · Psalmos: escenas por código (puerta/pepe/disco), ficción del juego.
+  // v13.1 · Psalmos: ilustraciones propias por id (s1–s4, compuestas con el fondo catedral
+  // y los sprites del atlas; scripts/paneles_psalmos.py). Si faltan, escena por código.
   psalmos: {
     intro: [
-      { scene: 'puerta', world: 'psalmos', kind: 'ficcion', lines: ['LA PUERTA AZUL DA A UNA CATEDRAL', 'EN PENUMBRA, CON VIDRIERAS', 'DE COLORES.'] },
-      { scene: 'pepe', world: 'psalmos', kind: 'ficcion', lines: ['AL ENTRAR, SU SOMBRA', 'SE LE DESPEGA DE LOS PIES', 'Y ECHA A CAMINAR CON ÉL.'] },
+      { id: 's1', scene: 'puerta', world: 'psalmos', kind: 'ficcion', lines: ['LA PUERTA AZUL DA A UNA CATEDRAL', 'EN PENUMBRA, CON VIDRIERAS', 'DE COLORES.'] },
+      { id: 's2', scene: 'pepe', world: 'psalmos', kind: 'ficcion', lines: ['AL ENTRAR, SU SOMBRA', 'SE LE DESPEGA DE LOS PIES', 'Y ECHA A CAMINAR CON ÉL.'] },
     ],
     outro: [
-      { scene: 'disco', kind: 'ficcion', lines: ['LA VIDRIERA INUNDA LA ESQUINA', 'DE LUZ. LA SOMBRA SE ENCOGE', 'Y VUELVE A SUS PIES.'] },
-      { scene: 'pepe', world: 'psalmos', kind: 'ficcion', lines: ['NADIE SE QUEDA SOLO', 'EN LA ESQUINA.', 'CUATRO DISCOS. FALTAN CUATRO.'] },
+      { id: 's3', scene: 'disco', kind: 'ficcion', lines: ['LA VIDRIERA INUNDA LA ESQUINA', 'DE LUZ. LA SOMBRA SE ENCOGE', 'Y VUELVE A SUS PIES.'] },
+      { id: 's4', scene: 'pepe', world: 'psalmos', kind: 'ficcion', lines: ['NADIE SE QUEDA SOLO', 'EN LA ESQUINA.', 'CUATRO DISCOS. FALTAN CUATRO.'] },
     ],
   },
 };

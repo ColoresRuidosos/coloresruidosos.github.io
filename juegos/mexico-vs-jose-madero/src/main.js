@@ -28,9 +28,21 @@ ctx.imageSmoothingEnabled = false;
 const audio = createAudio();
 
 // ── Guardado y opciones (spec §3.0f A–B) ────────────────
+// ?solo=psalmos: prueba directa del Mundo 4 con save en memoria (mundos 1–3 completados);
+// nunca toca el localStorage real del jugador. Útil en el teléfono, sin depender de archivos.
+const SOLO = new URLSearchParams(location.search).get('solo');
 let storage = null;
-try { storage = window.localStorage; } catch { /* sin almacenamiento: el juego sigue en memoria */ }
+if (!SOLO) try { storage = window.localStorage; } catch { /* sin almacenamiento: el juego sigue en memoria */ }
 const save = createSave(storage);
+if (SOLO === 'psalmos') {
+  save.data.worlds = {
+    carmesi: { cleared: ['1-1', '1-2', '1-3'], best: {} },
+    noche: { cleared: ['2-1', '2-2', '2-3'], best: {} },
+    alba: { cleared: ['3-1', '3-2', '3-3'], best: {} },
+  };
+  save.data.unlocked = ['clasico', 'vampiro', 'alba', 'psalmos'];
+  save.data.seenPrologue = true;
+}
 const opt = save.data.options;
 const musicBtn = document.getElementById('music');
 function setMusic(on) {
@@ -194,7 +206,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { rel
 musicBtn.addEventListener('click', () => { setMusic(!opt.music); save.commit(); });
 notesBtn?.addEventListener('click', () => { setNotes(!opt.notas); save.commit(); });
 document.getElementById('pause')?.addEventListener('click', () => { if (screen === 'play') paused = !paused; });
-let tapStart = false;
+let tapStart = false, tapMic = false;
 cv.addEventListener('pointerdown', (e) => {
   audio.unlock();
   // v9.6: un toque sobre una nota la salta (y no hace saltar a Pepe).
@@ -202,7 +214,9 @@ cv.addEventListener('pointerdown', (e) => {
     const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
     if (Object.values(noteZones).some((z) => x >= z.x - 6 && x <= z.x + z.w + 6 && y >= z.y - 6 && y <= z.y + z.h + 6)) { e.preventDefault(); skipNote(); return; }
   }
-  tapStart = true;
+  // En el Museo, tocar la pantalla frente a una puerta la abre (equivale a B, sin buscar el botón).
+  if (screen === 'museum' && museumDoor) tapMic = true;
+  else tapStart = true;
 });
 skipBtn?.addEventListener('click', skipNote);
 
@@ -306,11 +320,13 @@ function frame(now) {
   const btn = { left: held.left || gp.left, right: held.right || gp.right, jump: held.jump || gp.jump, mic: held.mic || gp.mic, special: held.special || gp.special };
   while (acc >= DT) {
     acc -= DT; t += DT; screenT += DT;
-    const pr = { left: (btn.left && !prev.left) || latch.left, right: (btn.right && !prev.right) || latch.right, jump: (btn.jump && !prev.jump) || latch.jump || tapStart, mic: (btn.mic && !prev.mic) || latch.mic };
-    prev = { ...btn }; tapStart = false;
+    const pr = { left: (btn.left && !prev.left) || latch.left, right: (btn.right && !prev.right) || latch.right, jump: (btn.jump && !prev.jump) || latch.jump || tapStart, mic: (btn.mic && !prev.mic) || latch.mic || tapMic };
+    prev = { ...btn }; tapMic = false;
+    // Un toque durante la guarda anti-salto de viñetas/tarjetas no se pierde: espera a que pase.
+    if (!(['prologue', 'cutscene'].includes(screen) && screenT <= 0.4) && !(screen === 'card' && screenT <= 0.6)) tapStart = false;
     for (const k in latch) latch[k] = false;
     if (screen === 'title') {
-      if (pr.jump) { audio.unlock(); if (save.data.seenPrologue) enterMuseum('carmesi'); else { prologueIdx = 0; screen = 'prologue'; screenT = 0; } }
+      if (pr.jump) { audio.unlock(); if (save.data.seenPrologue) enterMuseum(SOLO === 'psalmos' ? 'psalmos' : 'carmesi'); else { prologueIdx = 0; screen = 'prologue'; screenT = 0; } }
       else if (pr.mic) openOptions('title');
     } else if (screen === 'prologue') {
       // Prólogo (spec §1.1b): A avanza, B lo salta. Solo la primera vez.
@@ -418,7 +434,7 @@ window.__jmv = {
   goto(i, world = run?.world ?? 'carmesi') { if (!run || run.world !== world) run = { world, idx: 0, carry: {}, levelStart: {}, time: 0 }; loadLevel(i, run.carry); screen = 'play'; },
   museum(door) { enterMuseum(door); },
 };
-enterMuseum('carmesi'); screen = 'title';
+enterMuseum(SOLO === 'psalmos' ? 'psalmos' : 'carmesi'); screen = 'title';
 art.ready.then(() => requestAnimationFrame(frame));
 
 // Escalado: entero cuando cabe (píxeles nítidos); fraccionario en pantallas pequeñas.
