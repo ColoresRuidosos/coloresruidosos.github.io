@@ -1,13 +1,33 @@
-// v11 (spec §3.0f R): especial navideño por código (nieve, guirnalda, gorro, árbol). Ambientación, sin datos.
-import { W } from '../game/constants.js';
+// v11 (spec §3.0f R): especial navideño (nieve y guirnalda por código; árbol y gorro, atlas nb3). Ambientación, sin datos.
+import { W, H } from '../game/constants.js';
 import { snowFlakes, snowCaps } from '../game/navidad.js';
+import { NAVIDAD_META, NAVIDAD_PNG } from '../data/navidad-atlas.js';
+
+// Hoja navideña cargada una vez; la variante gris (Noche) se desatura al vuelo y se cachea,
+// igual que graySheet en draw.js. Si la imagen aún no carga, se dibuja la versión por rectángulos.
+let sheetImg = null, sheetGray = null;
+function navidadSheet(gray) {
+  if (!sheetImg) { sheetImg = new Image(); sheetImg.src = NAVIDAD_PNG; }
+  if (!(sheetImg.naturalWidth || sheetImg.width)) return null;
+  if (!gray) return sheetImg;
+  if (!sheetGray) {
+    const c = Object.assign(document.createElement('canvas'), { width: sheetImg.naturalWidth, height: sheetImg.naturalHeight });
+    const x = c.getContext('2d'); x.drawImage(sheetImg, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height), a = d.data;
+    for (let i = 0; i < a.length; i += 4) { const v = Math.round(a[i] * 0.3 + a[i + 1] * 0.59 + a[i + 2] * 0.11); a[i] = a[i + 1] = a[i + 2] = v; }
+    x.putImageData(d, 0, 0); sheetGray = c;
+  }
+  return sheetGray;
+}
+const frame = (key) => NAVIDAD_META.frames[key];
 
 const R = (g, c, x, y, w, h) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
 
 // Nieve acumulada sobre los bordes (en coordenadas del mundo; solo lo que se ve).
-export function drawSnowCaps(g, level, camX) {
+export function drawSnowCaps(g, level, camX, camY = 0) {
   for (const k of snowCaps(level)) {
     if (k.x + k.w < camX - 4 || k.x > camX + W + 4) continue;
+    if (k.y < camY - 8 || k.y > camY + H + 8) continue; // v12: niveles altos
     R(g, '#f4f6fb', k.x, k.y - 2, k.w, 3);
     R(g, '#c9d3e6', k.x, k.y + 1, k.w, 1);
     if ((k.x / 16) % 3 === 0) R(g, '#f4f6fb', k.x + 5, k.y - 3, 6, 1);   // montoncito
@@ -40,6 +60,18 @@ export function drawGarland(g, t, { gray = false, flashes = true, y0 = 31 } = {}
 
 // Gorro navideño de diseño propio, sobre la cabeza de Pepe (x = centro, y = pies).
 export function drawXmasHat(g, x, y, flip, { gray = false, crouch = false } = {}) {
+  const img = navidadSheet(gray), f = frame('gorro0');
+  if (img) {
+    // Sprite 20×14: el borde asienta en la frente (pies−40) y el cono cae hacia atrás; flip lo espeja.
+    g.save(); g.translate(Math.round(x), Math.round(y - (crouch ? 49 : 54)));
+    if (flip) g.scale(-1, 1);
+    g.drawImage(img, f.x, f.y, f.w, f.h, -f.ax, 0, f.w, f.h);
+    g.restore();
+    return;
+  }
+  drawXmasHatRects(g, x, y, flip, { gray, crouch });
+}
+function drawXmasHatRects(g, x, y, flip, { gray = false, crouch = false } = {}) {
   const red = gray ? '#d8d8d8' : '#d8312b', dark = gray ? '#8a8a8a' : '#8e1426', white = '#f4f6fb', d = flip ? -1 : 1;
   const top = y - (crouch ? 45 : 50);
   // Gorro: cono caído hacia atrás con pompón y borde blanco.
@@ -53,8 +85,18 @@ export function drawXmasHat(g, x, y, flip, { gray = false, crouch = false } = {}
   // Sin bufanda: Pepe ya lleva su pañuelo rojo (arte oficial de CR) y no se tapa.
 }
 
-// Árbol navideño del Museo (x = centro, y = suelo).
+// Árbol navideño del Museo (x = centro, y = suelo). Dos frames: las esferas alternan
+// encendidas al ritmo del parpadeo lento de la guirnalda (≤ 1,5 cambios por segundo).
 export function drawTree(g, x, y, t, flashes = true) {
+  const img = navidadSheet(false);
+  if (img) {
+    const f = frame(flashes && Math.floor(t * 1.5) % 2 ? 'arbol1' : 'arbol0');
+    g.drawImage(img, f.x, f.y, f.w, f.h, Math.round(x) - f.ax, Math.round(y) - f.ay, f.w, f.h);
+    return;
+  }
+  drawTreeRects(g, x, y, t, flashes);
+}
+function drawTreeRects(g, x, y, t, flashes = true) {
   const greens = ['#1d5a28', '#2f8a3e', '#3fa64e'];
   R(g, '#5a3a22', x - 3, y - 8, 6, 8);
   for (let i = 0; i < 4; i++) {

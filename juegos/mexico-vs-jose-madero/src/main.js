@@ -11,6 +11,8 @@ import { HUB, createHub, doorAt } from './game/museum.js';
 import { WORLD_1 } from './data/world1.js';
 import { WORLD_2 } from './data/world2.js';
 import { WORLD_3 } from './data/world3.js';
+import { WORLD_4 } from './data/world4.js';
+import { ERA_FACTS_W4, CHAPTERS_W4, LEVEL_CARDS_W4 } from './data/psalmos-story.js';
 import { ERA_FACTS_W3, CHAPTERS_W3, LEVEL_CARDS_W3, PASAJES_POR_NIVEL } from './data/alba-story.js';
 import { worldById, WORLDS } from './data/worlds.js';
 import { ERA_FACTS_W1, CHAPTERS_W1, LEVEL_CARDS_W1 } from './data/carmesi-story.js';
@@ -51,6 +53,7 @@ const WORLD_DATA = {
   carmesi: { n: 1, levels: WORLD_1, facts: ERA_FACTS_W1, chapters: CHAPTERS_W1, cards: LEVEL_CARDS_W1 },
   noche: { n: 2, levels: WORLD_2, facts: ERA_FACTS_W2, chapters: CHAPTERS_W2, cards: LEVEL_CARDS_W2 },
   alba: { n: 3, levels: WORLD_3, facts: ERA_FACTS_W3, chapters: CHAPTERS_W3, cards: LEVEL_CARDS_W3 },
+  psalmos: { n: 4, levels: WORLD_4, facts: ERA_FACTS_W4, chapters: CHAPTERS_W4, cards: LEVEL_CARDS_W4 }, // v13: 4-1, 4-2 y 4-3
 };
 const piecesIn = (map) => (map.match(/\*/g) || []).length;
 function museumInfo() {
@@ -64,7 +67,7 @@ function museumInfo() {
 
 // ── Estado ──────────────────────────────────────────────
 const hub = createHub();
-let screen = 'title', back = 'title', camX = 0, cam = null, t = 0, paused = false, card = null, screenT = 0;
+let screen = 'title', back = 'title', camX = 0, camY = 0, cam = null, t = 0, paused = false, card = null, screenT = 0;
 let game, art, run = null, museumDoor = null, toast = null, toastT = 0, endInfo = {};
 import { guideOf } from './data/guia.js';
 import { albumFor, PLATAFORMAS } from './data/escuchar.js';
@@ -86,7 +89,8 @@ function enterMuseum(atDoor = null, returning = false) {
   art = createArt(game.level, 'museo', { costume: costumeFor(save, 'carmesi') });
   const d = atDoor && hub.doors.find((x) => x.id === atDoor);
   if (d) { game.player.x = d.x - game.player.w / 2; game.player.facing = 1; }
-  cam = createCamera(game.player.x + game.player.w / 2, game.level.w * 16, game.player.facing);
+  cam = createCamera(game.player.x + game.player.w / 2, game.level.w * 16, game.player.facing,
+    game.player.y + game.player.h / 2, game.level.h * 16);
   screen = 'museum'; screenT = 0;
 }
 
@@ -94,9 +98,11 @@ function loadLevel(i, c = {}) {
   const wd = WORLD_DATA[run.world], L = wd.levels[i];
   run.idx = i; run.carry = c; run.levelStart = { ...c };
   game = createGame(L.map, c, { facts: wd.facts, assist: opt.assist, lantern: L.lantern, thoughts: PENSAMIENTOS[run.world],
-    alba: run.world === 'alba' ? { start: PASAJES_POR_NIVEL[L.id] ?? 0 } : null });
+    alba: run.world === 'alba' ? { start: PASAJES_POR_NIVEL[L.id] ?? 0 } : null,
+    psalmos: run.world === 'psalmos' ? (L.psalmos ?? 'aliada') : null });
   art = createArt(game.level, L.theme, { costume: costumeFor(save, run.world) });
-  cam = createCamera(game.player.x + game.player.w / 2, game.level.w * 16, game.player.facing);
+  cam = createCamera(game.player.x + game.player.w / 2, game.level.w * 16, game.player.facing,
+    game.player.y + game.player.h / 2, game.level.h * 16);
 }
 const showCard = (c) => { card = c; screen = 'card'; screenT = 0; };
 function startLevel(i, c) {
@@ -129,7 +135,7 @@ function finishLevel() {
   const fact = { kind: 'fact', facts: wd.cards[L.id].facts };
   if (next) {
     fact.then = () => startLevel(run.idx + 1, c);
-    showCard({ kind: 'clear', id: L.id, time: game.time, score: game.score, piezas: game.piezas, total: game.pieces.length, next: `${next.id} ${next.name}`, unlocks: nuevos, pieceName: { noche: 'LUNAS', alba: 'SOLES' }[run.world] ?? 'CARMESÍS', pasajes: game.alba ? `PASAJES ${game.alba.leidos.length + game.alba.start}/10` : null, then: () => showCard(fact) });
+    showCard({ kind: 'clear', id: L.id, time: game.time, score: game.score, piezas: game.piezas, total: game.pieces.length, next: `${next.id} ${next.name}`, unlocks: nuevos, pieceName: { noche: 'LUNAS', alba: 'SOLES', psalmos: 'VIDRIERAS' }[run.world] ?? 'CARMESÍS', pasajes: game.alba ? `PASAJES ${game.alba.leidos.length + game.alba.start}/10` : null, then: () => showCard(fact) });
   } else {
     const w = worldById(run.world);
     endInfo = { title: `¡MUNDO ${wd.n} COMPLETADO!`, lines: [...nuevos, run.world === 'carmesi' ? 'SE ABRIÓ LA PUERTA DE NOCHE EN EL MUSEO' : `${w.name} YA ESTÁ EN TU MUSEO`] };
@@ -354,10 +360,14 @@ function frame(now) {
   const p = game.player;
   const duel = game.boss && game.boss.alive;
   const target = duel ? (p.x + p.w / 2 + game.boss.x + game.boss.w / 2) / 2 + W * 0.08 : p.x + p.w / 2;
-  camX = stepCamera(cam, target, game.level.w * 16, duel ? 0 : p.facing);
+  camX = stepCamera(cam, target, game.level.w * 16, duel ? 0 : p.facing, p.y + p.h / 2, game.level.h * 16);
+  camY = cam.y; // v12: 0 en los mundos horizontales (14 tiles de alto)
   const where = screen === 'title' ? 'titulo' : (screen === 'museum' || screen === 'gallery' || (screen === 'options' && back === 'museum')) ? 'museo' : run?.world ?? 'museo';
+  // v13: Psalmos y La Sombra tienen tema chiptune propio (original).
+  audio.setMood(run?.world === 'psalmos' && ['play', 'victory', 'card'].includes(screen)
+    ? (game.boss?.kind === 'sombra' && game.boss.alive ? 'psalmos-jefe' : 'psalmos') : 'base');
   const xmas = navidadOn(hoy(), opt, where);   // v11
-  const vis = { flashes: opt.flashes, shake: opt.shake, navidad: xmas };
+  const vis = { flashes: opt.flashes, shake: opt.shake, navidad: xmas, camY };
   if (screen === 'guide') drawGuide(ctx, guideSel, t); // la guía ocupa toda la pantalla
   else if (screen === 'prologue') drawPrologue(ctx, PROLOGO[prologueIdx], prologueIdx, screenT, art, opt.flashes);
   else if (screen === 'cutscene') {

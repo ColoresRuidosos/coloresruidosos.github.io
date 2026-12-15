@@ -34,4 +34,15 @@ export const WORLD_SCENES = {
       { id: 'a4', scene: 'pepe', world: 'alba', kind: 'ficcion', lines: ['PEPE SE TOMA UNA FOTO DEL PRESENTE.', 'TRES DISCOS. FALTAN CINCO.'] },
     ],
   },
+  // v13 · Psalmos: escenas por código (puerta/pepe/disco), ficción del juego.
+  psalmos: {
+    intro: [
+      { scene: 'puerta', world: 'psalmos', kind: 'ficcion', lines: ['LA PUERTA AZUL DA A UNA CATEDRAL', 'EN PENUMBRA, CON VIDRIERAS', 'DE COLORES.'] },
+      { scene: 'pepe', world: 'psalmos', kind: 'ficcion', lines: ['AL ENTRAR, SU SOMBRA', 'SE LE DESPEGA DE LOS PIES', 'Y ECHA A CAMINAR CON ÉL.'] },
+    ],
+    outro: [
+      { scene: 'disco', kind: 'ficcion', lines: ['LA VIDRIERA INUNDA LA ESQUINA', 'DE LUZ. LA SOMBRA SE ENCOGE', 'Y VUELVE A SUS PIES.'] },
+      { scene: 'pepe', world: 'psalmos', kind: 'ficcion', lines: ['NADIE SE QUEDA SOLO', 'EN LA ESQUINA.', 'CUATRO DISCOS. FALTAN CUATRO.'] },
+    ],
+  },
 };

@@ -18,6 +18,7 @@ export const ESCUCHAR = {
   carmesi: { album: 'Carmesí', year: 2016, links: links('Carmesí') },
   noche: { album: 'Noche', year: 2017, links: links('Noche') },
   alba: { album: 'Alba', year: 2018, links: links('Alba') },
+  psalmos: { album: 'Psalmos', year: 2019, links: links('Psalmos') },
 };
 
 // Qué disco ofrecer: el del mundo en juego, o el de la puerta abierta del Museo. Ninguno en portada ni prólogo.

@@ -150,3 +150,138 @@ export function albaBot(g) {
   }
   return { ...btn, jump };
 }
+
+// v12/v13 · Bot de Psalmos: sigue la ruta de pisos del nivel (puntos sobre cada plataforma),
+// salta los peldaños, dispara el micro a quien se cruce (y se gira si la furia le viene por
+// detrás), se cuelga de los candelabros-gancho y espera en cada reja cerrada a que su sombra
+// llegue a la placa. Si se cae a un piso anterior, retrocede al punto que le toca.
+export const PSALMOS_ROUTES = {
+  '4-1': [
+    [10, 40], [20, 40], [35, 40], [41, 40], [45, 40], [52, 40], [52, 37], [48, 34], [43, 31],
+    [32, 31], [21, 31], [17, 31], [10, 28], [7, 25], [13, 22], [30, 22], [48, 22], [48, 19],
+    [50, 16], [43, 13], [28, 13], [20, 10], [15, 7], [9, 4], [6, 4],
+  ],
+  '4-2': [
+    [10, 54], [19, 54], [25, 54], [35, 51], [32, 48], [27, 45], [18, 45], [6, 45], [3, 42],
+    [7, 39], [12, 36], [19, 36], [27, 36], [35, 33], [32, 30], [27, 27], [20, 27], [16, 27],
+    [12, 27], [6, 27], [3, 24], [7, 21], [12, 18], [19, 18], [27, 18], [35, 15], [23, 9],
+    [16, 9], [11, 6], [5, 4],
+  ],
+};
+export function makePsalmosBot(levelId = '4-1') {
+  const route = PSALMOS_ROUTES[levelId].map(([tx, ty]) => ({ x: tx * TILE + TILE / 2, y: ty * TILE }));
+  let i = 0;
+  return (g) => {
+    const p = g.player, pc = p.x + p.w / 2, feet = p.y + p.h;
+    const btn = { left: false, right: false, jump: false, mic: false, special: false };
+    while (i < route.length - 1 && p.onGround && Math.abs(route[i].x - pc) < 14 && Math.abs(route[i].y - feet) < 18) i++;
+    // Caída a un piso anterior (por debajo del punto anterior de la ruta, no una subida
+    // legítima a un punto alto): volver al primer punto que queda a la altura de Pepe.
+    if (p.onGround && i > 0 && feet > route[i - 1].y + 40 && route[i].y < feet - 64) {
+      let back = -1;
+      for (let k = i; k >= 0; k--) if (Math.abs(route[k].y - feet) < 18) { back = k; break; }
+      if (back >= 0 && back < i) i = back;
+    }
+    const target = route[i], dx = target.x - pc, dy = target.y - feet;
+    // Reja cerrada justo delante: esperar a la sombra (ella viene pisando la placa).
+    const gateAhead = g.psalmos?.gates.some((gate) => !gate.open
+      && gate.tiles.some(({ tx, ty }) => Math.abs(tx * TILE + 8 - pc) < 30 && Math.abs((ty + 1) * TILE - feet) < 20));
+    const hand = { x: pc + p.facing * MIC.handX, y: feet - MIC.handY };
+    const foe = g.enemies.find((e) => e.alive && Math.sign(e.x + e.w / 2 - pc) === p.facing
+      && Math.abs(e.x + e.w / 2 - hand.x) < MIC.range - 8 && hand.y >= e.y - 2 && hand.y <= e.y + e.h);
+    if (foe && g.mic.phase === 'idle') btn.mic = g.frame % 2 === 0;
+    // La furia de los Codependientes viene por detrás: girarse y vencer al que queda.
+    const furia = g.enemies.find((e) => e.alive && e.furia && Math.abs(e.x + e.w / 2 - pc) < 96
+      && Math.abs(e.y + e.h - feet) < 40);
+    if (furia && p.onGround && !foe) {
+      const dir = Math.sign(furia.x + furia.w / 2 - pc) || 1;
+      if (dir !== p.facing) { btn[dir > 0 ? 'right' : 'left'] = true; return btn; }
+      if (Math.abs(furia.x + furia.w / 2 - pc) > 34) btn[dir > 0 ? 'right' : 'left'] = true;
+      if (g.mic.phase === 'idle') btn.mic = g.frame % 2 === 0;
+      return btn;
+    }
+    if (gateAhead && Math.abs(dx) > 14 && p.onGround && !foe) return btn;
+    if (Math.abs(dx) > 6) btn[dx > 0 ? 'right' : 'left'] = true;
+    const tyFeet = Math.floor((feet - 1) / TILE);
+    const aheadTx = Math.floor((pc + Math.sign(dx || 1) * (p.w / 2 + 6)) / TILE);
+    const wall = g.level.tileAt(aheadTx, tyFeet) === '#' || g.level.tileAt(aheadTx, tyFeet - 1) === '#';
+    const gap = p.onGround && Math.abs(dx) > 20
+      && !['#', '='].includes(g.level.tileAt(Math.floor((pc + Math.sign(dx) * 22) / TILE), tyFeet + 1));
+    if (p.onGround && ((dy < -20 && Math.abs(dx) < 72) || wall || gap)) btn.jump = true;
+    if (!p.onGround && p.vy < 0) btn.jump = true;
+    // Candelabro-gancho a tiro en el aire, camino del punto destino: colgarse.
+    if (!p.onGround && g.mic.phase === 'idle' && dy < -10) {
+      const hook = g.level.hooks.find((h) => Math.sign(h.x - pc) === Math.sign(dx || 1)
+        && Math.hypot(h.x - hand.x, h.y - hand.y) < MIC.range - 2 && Math.abs(h.y - hand.y) <= MIC.aimY);
+      if (hook && Math.sign(hook.x - pc) === p.facing) btn.mic = g.frame % 2 === 0;
+    }
+    // Freno en el aire: sobre el banco destino, soltar y corregir para no pasarse de largo.
+    if (!p.onGround && dy < -10 && Math.abs(dx) < 12 && Math.abs(p.vx) > 40) {
+      btn.left = p.vx > 0; btn.right = p.vx < 0;
+    }
+    return btn;
+  };
+}
+
+// v13 · Bot de La Sombra (4-3): se pone en un haz, se aparta cuando el picado está marcado,
+// y con ella expuesta sube a la repisa y toca la campana con el micrófono. Esquiva las manos
+// de sombra y, tras la fusión, recoge la pieza Vidriera.
+export function makeSombraBot() {
+  const beamX = [7.5 * TILE, 21.5 * TILE];       // centros de los haces del suelo
+  const safeX = [11.5 * TILE, 17.5 * TILE];      // fuera del haz, lejos del picado
+  const bellRoute = [
+    [{ x: 9.5 * TILE, y: 24 * TILE }, { x: 5 * TILE, y: 21 * TILE }],
+    [{ x: 20.5 * TILE, y: 24 * TILE }, { x: 25 * TILE, y: 21 * TILE }],
+  ];
+  let side = 0, bellStep = 0, wasExpuesta = false;
+  return (g) => {
+    const p = g.player, pc = p.x + p.w / 2, feet = p.y + p.h;
+    const btn = { left: false, right: false, jump: false, mic: false, special: false };
+    const goTo = (x, y = null) => {
+      const dx = x - pc;
+      if (Math.abs(dx) > 5) btn[dx > 0 ? 'right' : 'left'] = true;
+      const tyFeet = Math.floor((feet - 1) / TILE);
+      const aheadTx = Math.floor((pc + Math.sign(dx || 1) * (p.w / 2 + 6)) / TILE);
+      const wall = g.level.tileAt(aheadTx, tyFeet) === '#' || g.level.tileAt(aheadTx, tyFeet - 1) === '#';
+      if (p.onGround && (wall || (y !== null && y < feet - 20 && Math.abs(dx) < 64))) btn.jump = true;
+      if (!p.onGround && p.vy < 0) btn.jump = true;
+      return Math.abs(dx) <= 8 && (y === null || Math.abs(y - feet) < 18);
+    };
+    if (g.intro) { btn.jump = g.intro.t > 0.6 && g.frame % 2 === 0; return btn; } // saltar la cinemática
+    const b = g.boss;
+    if (!b || !b.alive) {
+      if (g.disco && !g.disco.taken) goTo(g.disco.x);
+      return btn;
+    }
+    if (b.state === 'expuesta') {
+      if (!wasExpuesta) { wasExpuesta = true; bellStep = 0; }
+      const route = bellRoute[side];
+      if (bellStep < route.length) {
+        if (goTo(route[bellStep].x, route[bellStep].y) && p.onGround) bellStep++;
+      } else {
+        // De cara a la campana: micrófono.
+        const bell = g.psalmos.bells[side];
+        const dir = Math.sign(bell.x - pc) || 1;
+        if (dir !== p.facing) btn[dir > 0 ? 'right' : 'left'] = true;
+        else if (g.mic.phase === 'idle') btn.mic = g.frame % 2 === 0;
+      }
+      return btn;
+    }
+    wasExpuesta = false;
+    if (b.state === 'aviso' || b.state === 'picado' || b.state === 'suelo') {
+      goTo(safeX[side]); // apartarse del punto marcado
+      return btn;
+    }
+    if (b.state === 'manos') {
+      const hand = (b.hands ?? []).find((h) => Math.abs(h.x - pc) < 56);
+      if (hand) goTo(pc + (pc < hand.x ? -72 : 72));
+      return btn;
+    }
+    if (b.state === 'encoge') { goTo(b.x + b.w / 2); return btn; }
+    // copia / recupera: bajar al suelo y ponerse en el haz (alternando lado por apertura).
+    side = b.aperturas % 2;
+    if (feet < 26 * TILE - 4) { goTo(15 * TILE); return btn; } // bajar de la repisa al centro
+    goTo(beamX[side]);
+    return btn;
+  };
+}

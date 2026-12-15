@@ -12,10 +12,13 @@ export const COSTUMES = [
   { id: 'rojo', name: 'ROJO Y AMARILLO', how: 'SE GANA EN EL MUNDO 7' },
   { id: 'bandana', name: 'BANDANA NEGRA', how: 'SE GANA EN EL MUNDO 8' },
   { id: 'alba', name: 'CHALECO Y BUFANDA', how: 'TERMINA EL MUNDO 3 «ALBA»' },   // v10.4
+  { id: 'psalmos', name: 'AZUL CON PAÑUELO', how: 'TERMINA EL MUNDO 4 «PSALMOS»' },   // v12 (atlas nb3, fase 2)
 ];
 export const W1_LEVELS = ['1-1', '1-2', '1-3'];
 export const WORLD1_TIME = 240; // s: reto de la chamarra
-const LEVELS = { carmesi: W1_LEVELS, noche: ['2-1', '2-2', '2-3'], alba: ['3-1', '3-2', '3-3'] };
+// v13: Psalmos jugable entero (4-1, 4-2 y 4-3). Quien completó el 4-1 provisional conserva
+// su marca y continúa en 4-2; pieza Vidriera, traje e identidad llegan al completar 4-3.
+const LEVELS = { carmesi: W1_LEVELS, noche: ['2-1', '2-2', '2-3'], alba: ['3-1', '3-2', '3-3'], psalmos: ['4-1', '4-2', '4-3'] };
 
 const worldData = (save, w) => (save.data.worlds[w] ??= { cleared: [], best: {} });
 
@@ -54,6 +57,7 @@ export function checkUnlocks(save, ctx) {
   }
   if (ctx.world === 'noche' && ctx.worldDone) give('vampiro');
   if (ctx.world === 'alba' && ctx.worldDone) give('alba');
+  if (ctx.world === 'psalmos' && ctx.worldDone) give('psalmos');
   return got;
 }
 
@@ -71,6 +75,7 @@ export function museumExhibits(save) {
     { slot: 'cuadro1', kind: 'rosa', unlocked: done('carmesi') },
     { slot: 'cuadro2', kind: 'antifaz', unlocked: done('noche') },
     { slot: 'cuadro3', kind: 'sol', unlocked: done('alba') },
+    { slot: 'cuadro4', kind: 'vidriera', unlocked: done('psalmos') }, // v12: la pieza Vidriera
     { slot: 'vitrina1', kind: 'disco', unlocked: done('carmesi') },
     { slot: 'vitrina2', kind: 'partitura', unlocked: true },
     { slot: 'vitrina3', kind: 'mascara', unlocked: done('noche') },

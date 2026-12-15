@@ -10,7 +10,7 @@ const shown = (s) => museumExhibits(s).filter((e) => e.unlocked).map((e) => e.ki
 test('al empezar solo está la partitura (pieza real del museo); el resto, vacío', () => {
   const s = createSave(mem());
   const ex = museumExhibits(s);
-  assert.equal(ex.filter((e) => e.slot.startsWith('cuadro')).length, 3);
+  assert.equal(ex.filter((e) => e.slot.startsWith('cuadro')).length, 4); // v12: + la Vidriera de Psalmos
   assert.equal(ex.filter((e) => e.slot.startsWith('vitrina')).length, 3);
   assert.deepEqual(shown(s), ['partitura']);
 });

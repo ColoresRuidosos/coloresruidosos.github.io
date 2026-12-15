@@ -6,6 +6,7 @@ import { drawAceite, drawLunaPiece } from './draw-noche.js';
 import { drawPortrait } from './draw-historia.js';
 import { antifaz } from './draw-noche.js';
 import { COSTUMES } from '../game/progress.js';
+import { drawVidrieraPiece } from './draw-psalmos.js';
 import { worldById } from '../data/worlds.js';
 
 const R = (g, c, x, y, w, h) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
@@ -42,6 +43,7 @@ export function drawMuseumDoors(g, hub, info, t, art = null, worldsDone = []) {
     if (inf && inf.total) {
       R(g, '#1b1226', x - 22, y - 96, 44, 16); R(g, '#c9d6e6', x - 21, y - 95, 42, 14); R(g, '#e8f0fa', x - 21, y - 95, 42, 2);
       if (d.id === 'carmesi') drawCarmesi(g, x - 14, y - 88, 0, 4);
+      else if (d.id === 'psalmos') drawVidrieraPiece(g, x - 14, y - 88, 0, 4);
       else { R(g, '#1b1226', x - 18, y - 92, 7, 8); R(g, '#e6e6e6', x - 17, y - 91, 5, 6); }
       text(g, `${inf.piezas}/${inf.total}`, x - 8, y - 92, { color: '#1b1226', shadow: null });
     }
@@ -67,7 +69,7 @@ export function drawMuseumHud(g, door, info, record, toast, t) {
   } else text(g, '◀ ▶ CAMINAR · B DELANTE DE UNA PUERTA', W / 2, H - 12, { align: 'center', color: '#8a7a9a' });
 }
 
-// Galería: 9 vitrinas (AUTOMÁTICO + 8 trajes). sel = índice; save = guardado.
+// Galería: vitrinas AUTOMÁTICO + trajes. sel = índice; save = guardado.
 export function drawGallery(g, art, save, sel, t) {
   R(g, '#1b1226', 0, 0, W, H);
   text(g, 'GALERÍA DE TRAJES', W / 2, 8, { scale: 2, align: 'center', color: '#f0c870' });
@@ -87,13 +89,14 @@ export function drawGallery(g, art, save, sel, t) {
   text(g, cur.name, W / 2, 130, { scale: 2, align: 'center', color: unlocked ? '#ffffff' : '#8a7a9a' });
   text(g, unlocked ? (worn ? '★ PUESTO' : 'A: PONÉRMELO') : `RETO: ${cur.how}`, W / 2, 150, { align: 'center', color: unlocked ? '#ffcf7a' : '#ff9a5a' });
   if (cur.id === 'auto' || unlocked) text(g, cur.id === 'auto' ? cur.how : '', W / 2, 161, { align: 'center', color: '#b9a8d6' });
-  // Fila de vitrinas pequeñas.
+  // Fila de vitrinas pequeñas (se estrecha al crecer el número de trajes).
+  const step = Math.min(33, (W - 44) / Math.max(1, items.length - 1)), box = Math.min(28, step - 4);
   for (let i = 0; i < items.length; i++) {
-    const x = 16 + i * 33, y = 176, it = items[i], on = it.id === 'auto' || save.data.unlocked.includes(it.id);
-    R(g, i === sel ? '#ffcf7a' : '#1b1226', x - 1, y - 1, 30, 30);
-    R(g, on ? '#3a2848' : '#241830', x, y, 28, 28);
-    if (save.data.costume === it.id) R(g, '#d8312b', x, y + 26, 28, 2);
-    text(g, on ? (it.id === 'auto' ? 'A' : '★') : '?', x + 14, y + 10, { align: 'center', color: on ? '#ffffff' : '#6c6577' });
+    const x = 16 + i * step, y = 176, it = items[i], on = it.id === 'auto' || save.data.unlocked.includes(it.id);
+    R(g, i === sel ? '#ffcf7a' : '#1b1226', x - 1, y - 1, box + 2, 30);
+    R(g, on ? '#3a2848' : '#241830', x, y, box, 28);
+    if (save.data.costume === it.id) R(g, '#d8312b', x, y + 26, box, 2);
+    text(g, on ? (it.id === 'auto' ? 'A' : '★') : '?', x + box / 2, y + 10, { align: 'center', color: on ? '#ffffff' : '#6c6577' });
   }
   text(g, '◀ ▶ ELEGIR · A PONER · B SALIR', W / 2, H - 9, { align: 'center', color: '#8a7a9a' });
 }
@@ -140,6 +143,7 @@ export function drawPause(g, t) {
 // Coordenadas medidas en el fondo escalado (336×224): interior de cada cuadro y cristal de cada vitrina.
 const SLOTS = {
   cuadro1: { x: 2, y: 76, w: 32, h: 33 }, cuadro2: { x: 118, y: 76, w: 47, h: 33 }, cuadro3: { x: 247, y: 78, w: 32, h: 30 },
+  cuadro4: { x: 247, y: 34, w: 32, h: 32 }, // v12: la Vidriera, colgada sobre el cuadro del Alba (fondo nuevo en la fase 2)
   vitrina1: { x: 63, y: 88, w: 30, h: 42 }, vitrina2: { x: 192, y: 88, w: 30, h: 42 }, vitrina3: { x: 314, y: 88, w: 22, h: 42 },
 };
 function rose(g, cx, cy) {
@@ -162,6 +166,7 @@ function exhibitArt(g, kind, r, t) {
     for (let k = 0; k < 2; k++) for (let l = 0; l < 4; l++) R(g, '#8a7a6a', x + 2, y + 4 + k * 10 + l * 2, 14, 1);
     for (const [nx, ny] of [[4, 5], [8, 7], [12, 4], [5, 15], [10, 17]]) R(g, '#1b1226', x + nx, y + ny, 2, 2);
   } else if (kind === 'mascara') antifaz(g, cx, r.y + r.h - 18, false, 2);
+  else if (kind === 'vidriera') { R(g, '#10182c', r.x, r.y, r.w, r.h); drawVidrieraPiece(g, cx, cy, 0, 11); }
 }
 export function drawMuseumExhibits(g, ox, exhibits, t) {
   for (const ex of exhibits) {
@@ -179,7 +184,7 @@ function guideIcon(g, kind, x, y, t, s = 1) {
   if (kind === 'carta' || kind === 'amp' || kind === 'antifaz') drawItem(g, { kind, x: 0, y: 0 }, 0);
   else if (kind === 'pua') drawPua(g, 0, 0, 1.2);
   else if (kind === 'aceite') drawAceite(g, { x: 0, y: 0 }, 0);
-  else if (kind === 'piezas') { drawCarmesi(g, -7, 0, t, 6); drawLunaPiece(g, 7, 0, t, 6); }
+  else if (kind === 'piezas') { drawCarmesi(g, -10, 0, t, 5); drawLunaPiece(g, 0, 0, t, 5); drawVidrieraPiece(g, 10, 0, t, 5); }
   else if (kind === 'gancho') drawHook(g, { x: 0, y: 6 }, 0, false);
   else if (kind === 'solo') text(g, '★', 0, -4, { align: 'center', color: '#ffcf7a' });
   g.restore();
