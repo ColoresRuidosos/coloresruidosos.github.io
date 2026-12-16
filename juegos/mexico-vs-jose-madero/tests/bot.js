@@ -172,6 +172,11 @@ export function makePsalmosBot(levelId = '4-1') {
   const route = PSALMOS_ROUTES[levelId].map(([tx, ty]) => ({ x: tx * TILE + TILE / 2, y: ty * TILE }));
   let i = 0;
   return (g) => {
+    // Atrapado por la camisa: alternar ◀ ▶ como un humano (cada 4 frames).
+    if (g.captura) {
+      const left = Math.floor(g.frame / 4) % 2 === 0;
+      return { left, right: !left, jump: false, mic: false, special: false };
+    }
     const p = g.player, pc = p.x + p.w / 2, feet = p.y + p.h;
     const btn = { left: false, right: false, jump: false, mic: false, special: false };
     while (i < route.length - 1 && p.onGround && Math.abs(route[i].x - pc) < 14 && Math.abs(route[i].y - feet) < 18) i++;

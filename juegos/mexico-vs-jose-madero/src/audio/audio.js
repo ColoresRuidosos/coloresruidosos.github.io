@@ -139,6 +139,11 @@ export function createAudio() {
     // v13 · Psalmos 4-2/4-3: empujón de la sombra, furia y cadena, campana y fusión
     empujon: () => tone('triangle', 220, 140, 0.14, 0.12),
     sombraMic: () => tone('sawtooth', 600, 240, 0.1, 0.05),
+    // Camisa de fuerza («Padre Nuestro»): correas que aprietan, forcejeo y escape.
+    captura: () => { tone('sawtooth', 220, 110, 0.25, 0.16); setTimeout(() => tone('square', 147, 147, 0.18, 0.12), 90); },
+    forcejeo: () => tone('square', 500 + Math.random() * 300, 300, 0.05, 0.07),
+    escape: () => [392, 523, 659, 784].forEach((f, i) => setTimeout(() => tone('square', f, f, 0.09, 0.11), i * 55)),
+    atrapado: () => tone('sawtooth', 196, 65, 0.5, 0.18),
     furia: () => { tone('sawtooth', 392, 392, 0.09, 0.12); setTimeout(() => tone('sawtooth', 587, 587, 0.14, 0.12), 80); },
     cadena: () => { tone('square', 1568, 1568, 0.05, 0.08); setTimeout(() => tone('square', 1175, 1175, 0.07, 0.08), 50); },
     aviso: () => tone('triangle', 880, 880, 0.12, 0.08),

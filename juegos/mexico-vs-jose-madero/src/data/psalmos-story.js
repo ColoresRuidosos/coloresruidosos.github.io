@@ -1,13 +1,15 @@
-// Historia del Mundo 4 «Psalmos» (v12/v13). Ficción del juego salvo los datos P1–P5, ya
+// Historia del Mundo 4 «Psalmos» (v12/v13). Ficción del juego salvo los datos P1–P6, ya
 // verificados en spec §3.5 / CONTEXTO.md (Psalmos: 6 sep 2019; adelantado por filtraciones;
 // iba a tratar el lado oscuro de Peter Pan; «Codependientes» con Cami; n.º 1 en México —
 // fuentes: Wikipedia, Intolerancia Diario, El Informador). Sin datos inventados del disco:
 // ni producción ni sencillos más allá de los títulos que ya dan nombre a los enemigos.
-// Cada dato sale una sola vez: P1 y P2 al vencer a los Titulares, P3–P5 en las tarjetas.
+// Cada dato sale una sola vez: P1, P2 y P6 al vencer a los Titulares, P3–P5 en las tarjetas.
+// P6 «Padre Nuestro» (pre-sencillo 17 may 2019, video de paciente de blanco): verificado por Edgar.
 
 export const ERA_FACTS_W4 = [
   { id: 'P1', text: 'PSALMOS SE ADELANTÓ POR FILTRACIONES ANTES DE SU SALIDA OFICIAL.', source: 'WIKIPEDIA ES · INTOLERANCIA DIARIO' },
   { id: 'P2', text: 'PSALMOS FUE NÚMERO 1 EN VENTAS EN MÉXICO.', source: 'WIKIPEDIA ES · WIKIPEDIA EN' },
+  { id: 'P6', text: 'PADRE NUESTRO FUE EL PRE-SENCILLO DE PSALMOS (17 DE MAYO DE 2019); EN EL VIDEO, PEPE VISTE DE BLANCO COMO PACIENTE DE HOSPITAL PSIQUIÁTRICO.', source: 'DATO VERIFICADO DEL DISCO' },
 ];
 
 export const CHAPTERS_W4 = {

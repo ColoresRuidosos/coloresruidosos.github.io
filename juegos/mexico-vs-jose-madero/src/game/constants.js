@@ -48,6 +48,9 @@ export const ENEMY = {
   // Codependientes: pareja unida por la cadena (sprite ancho 64×44). Hay que vencer a los
   // dos: el primer golpe tumba a uno y el otro se enfurece y corre arrastrando la cadena.
   codependientes: { w: 44, h: 36, speed: 26, furiaSpeed: 98, sight: 230 },
+  // Camisa de fuerza («Padre Nuestro»): se acerca a tumbos y si te toca te atrapa;
+  // el minijuego de alternar ◀ ▶ decide si te sueltas (ver CAPTURA en game.js).
+  camisa: { w: 18, h: 42, speed: 24, chase: 58, sight: 150 },
   fantasma: { w: 18, h: 22, speed: 26, sight: 220, fly: true },
 };
 
@@ -98,6 +101,9 @@ export const ALBA = {
 // Fase 3 (4-2 «El Coro»): la sombra también copia el micrófono y empuja sin dañar (el peligro es
 // caerse); los haces son el refugio donde se disuelve.
 export const PSALMOS = { delay: 48, linger: 2, push: 235, pushCool: 0.35, micPush: 270 };
+// Minijuego de escape de la camisa: alternancias para llenar la barra y tiempo límite.
+// Pensado para ritmo humano táctil: 8 alternancias en 4 s (2/s), con decaimiento suave.
+export const CAPTURA = { need: 8, limit: 4, decay: 0.25, stun: 3, invuln: 1.6 };
 
 // v13 · Jefa «La Sombra» (4-3 «La Esquina», acción suave con final de paseo): no se le pega.
 // Copia los desplazamientos de Pepe a gran escala, ataca en picado y con manos de sombra; si el

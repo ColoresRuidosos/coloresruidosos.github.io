@@ -4,7 +4,7 @@
 // Los haces de luz, la campana y las manos de sombra van por código (translúcidos) y
 // cada pieza conserva su dibujo por código como respaldo si el atlas aún no ha cargado.
 // La lógica vive en src/game/psalmos.js.
-import { TILE } from '../game/constants.js';
+import { TILE, W, CAPTURA } from '../game/constants.js';
 import { text, sprite } from './draw.js';
 import { textWidth } from './font.js';
 
@@ -139,6 +139,7 @@ export function drawPsalmosWorld(g, game, t, levelId = '', art = null) {
   if (levelId === '4-1') {
     sign(g, 56, 548, ['TU SOMBRA TE SIGUE', 'CON UN PASO DE RETRASO.', 'PISA LAS PLACAS POR TI.']);
     sign(g, 300, 548, ['LA LUZ DE LA VIDRIERA', 'DETIENE A TU SOMBRA.']);
+    sign(g, 430, 288, ['LA CAMISA DE FUERZA', 'TE QUIERE ATRAPAR.', 'SI TE AGARRA: ALTERNA', 'IZQUIERDA Y DERECHA.']);
   }
   if (levelId === '4-2') {
     sign(g, 40, 796, ['AQUÍ TU SOMBRA EMPUJA', 'Y COPIA TU MICRÓFONO.', 'EN LA LUZ SE DISUELVE.']);
@@ -174,7 +175,15 @@ function drawShadow(g, game, t, art) {
   else if (Math.abs(dx) > 2) key = frameOf(art.sombra, 'run', t, 10);
   else key = frameOf(art.sombra, 'idle', t, 4);
   g.save();
-  g.globalAlpha = 0.92;
+  // Halo de luz de vidriera a sus pies y contorno cian: sin esto la silueta casi
+  // negra se perdía contra la catedral azul y parecía que la sombra no existía.
+  g.globalAlpha = 0.35;
+  g.fillStyle = '#7ad0ff';
+  g.beginPath(); g.ellipse(s.x, s.y - 2, 16, 5, 0, 0, Math.PI * 2); g.fill();
+  g.globalAlpha = 0.95;
+  g.shadowColor = 'rgba(122,208,255,0.95)';
+  g.shadowBlur = 7;
+  sprite(g, art.sombra, key, s.x, s.y, s.facing < 0);
   sprite(g, art.sombra, key, s.x, s.y, s.facing < 0);
   g.restore();
   drawShadowMic(g, game);
@@ -447,4 +456,54 @@ export function drawSombraBoss(g, game, t, art = null) {
   if (b.state === 'expuesta') {
     text(g, '¡EXPUESTA!', cx, b.y - 16, { color: '#ffcf7a', align: 'center' });
   }
+}
+
+// Camisa de fuerza («Padre Nuestro»): paciente de blanco a tumbos; al capturar usa la
+// pose de agarre y aturdida se sienta con estrellitas. Respaldo por código si falta atlas.
+export function drawCamisa(g, game, e, t, art = null) {
+  if (!e.alive && e.deadT > 0.8) return;
+  const cx = e.x + e.w / 2, feet = e.y + e.h, flip = e.facing < 0;
+  const sway = Math.round(Math.sin(e.t * 5.2) * 2); // balanceo del tumbo
+  if (ready(art?.camisa)) {
+    g.save();
+    if (!e.alive) g.globalAlpha = Math.max(0, Math.min(1, 1.6 - e.deadT * 2));
+    const key = !e.alive || e.stun > 0 ? 'ko0'
+      : e.state === 'grab' ? 'grab0'
+      : frameOf(art.camisa, 'walk', t, e.state === 'chase' ? 9 : 6);
+    sprite(g, art.camisa, key, cx + sway, feet, flip);
+    g.restore();
+    return;
+  }
+  // Respaldo: figura de blanco con brazos cruzados y correas.
+  const ink = '#e8e4da', shade = '#b9b4a4';
+  R(g, shade, cx - 7 + sway, feet - 16, 5, 16); R(g, shade, cx + 3 - sway, feet - 16, 5, 16);
+  R(g, ink, cx - 8, feet - 36, 16, 22);
+  R(g, shade, cx - 8, feet - 30, 16, 3); R(g, shade, cx - 8, feet - 22, 16, 3);
+  g.fillStyle = '#e8b48c'; g.beginPath(); g.arc(cx, feet - 42, 7, 0, Math.PI * 2); g.fill();
+  R(g, '#2a2438', cx - 8, feet - 50, 16, 6);
+}
+
+// Minijuego de escape (HUD): barra de forcejeo, tiempo que se acaba y la indicación
+// grande de alternar. Pepe atrapado se dibuja forcejeando en el mundo (drawWorld lo
+// sacude vía shake); aquí va la interfaz, legible en táctil.
+export function drawCaptura(g, game, t) {
+  const c = game.captura;
+  if (!c) return;
+  const bw = 190, bx = (W - bw) / 2, by = 52;
+  R(g, '#141c30', bx - 8, by - 26, bw + 16, 62);
+  R(g, '#efe8d4', bx - 6, by - 24, bw + 12, 58);
+  const blink = Math.floor(t * 5) % 2;
+  text(g, '¡ALTERNÁ ◀ ▶ PARA SOLTARTE!', W / 2, by - 20, { color: blink ? '#d8312b' : '#141c30', align: 'center', shadow: null });
+  // Flechas que marcan el siguiente lado a tocar.
+  const next = c.last === 'left' ? 'right' : 'left';
+  text(g, '◀', bx + 6, by - 4, { scale: 2, color: next === 'left' ? '#d8312b' : '#b9b4a4', shadow: null });
+  text(g, '▶', bx + bw - 18, by - 4, { scale: 2, color: next === 'right' ? '#d8312b' : '#b9b4a4', shadow: null });
+  // Barra de forcejeo.
+  R(g, '#141c30', bx + 24, by - 2, bw - 48, 12);
+  R(g, '#3aa88a', bx + 25, by - 1, Math.round((bw - 50) * Math.min(1, c.barra / CAPTURA.need)), 10);
+  // Tiempo restante: se pone roja al final.
+  const left = Math.max(0, 1 - c.t / CAPTURA.limit);
+  R(g, '#141c30', bx + 24, by + 14, bw - 48, 7);
+  R(g, left < 0.3 ? '#d8312b' : '#ffcf7a', bx + 25, by + 15, Math.round((bw - 50) * left), 5);
+  text(g, 'LA CAMISA APRIETA…', W / 2, by + 24, { color: '#2a5aa8', align: 'center', shadow: null });
 }

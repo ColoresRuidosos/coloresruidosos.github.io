@@ -175,7 +175,7 @@ describe('nivel 4-1 «La Nave» (v12)', () => {
       const gateFeet = (Math.max(...gate.tiles.map((t) => t.ty)) + 1) * TILE;
       assert.equal(gate.plate.y + TILE, gateFeet, 'placa y reja a la misma altura');
     }
-    assert.deepEqual(g.enemies.map((e) => e.kind).sort(), ['chambelan', 'titular', 'titular']);
+    assert.deepEqual(g.enemies.map((e) => e.kind).sort(), ['camisa', 'camisa', 'chambelan', 'titular', 'titular']);
     assert.equal(g.pieces.length, 7);
     assert.ok(g.level.checkpoints.length >= 3);
     assert.ok(g.items.filter((i) => i.kind === 'carta').length >= 3, 'cartas de ayuda');

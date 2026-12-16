@@ -59,6 +59,7 @@ export function parseLevel(text) {
       // v12 · Psalmos: la reja nace cerrada (sólida en la rejilla; psalmos.js la abre y cierra).
       else if (c === 'j') L.enemies.push({ ...feet, kind: 'chambelan' });
       else if (c === 'y') L.enemies.push({ ...feet, kind: 'codependientes' });
+      else if (c === 'k') L.enemies.push({ ...feet, kind: 'camisa' }); // camisa de fuerza (Padre Nuestro)
       else if (c === 'p') L.plates.push({ tx, ty });
       else if (c === 'r') L.gates.push({ tx, ty });
       else if (c === 'v') L.beams.push({ tx, ty });
