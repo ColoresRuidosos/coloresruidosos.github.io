@@ -169,6 +169,10 @@
       "c": null,
       "vista": "2026-12-16T00:54:29.469765-06:00"
     },
+    "https://consequence.net/2026/12/jack-black-heavy-metal-rock-opera-celine-dion": {
+      "c": null,
+      "vista": "2026-12-17T17:17:19.081593-06:00"
+    },
     "https://consequence.net/2026/12/jimmy-kimmel-live-renewed-abc-disney": {
       "c": null,
       "vista": "2026-12-16T16:03:57.536517-06:00"
@@ -216,6 +220,17 @@
         "titulo_lanzamiento": ""
       },
       "vista": "2026-12-16T00:54:29.469765-06:00"
+    },
+    "https://consequence.net/2026/12/kneecap-macklemore-surprise-performance-dublin-ireland": {
+      "c": {
+        "artista": "Kneecap",
+        "categoria": "anuncio",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-17T17:17:19.081593-06:00"
     },
     "https://consequence.net/2026/12/last-minute-christmas-deals-music-instruments-gear-amazon": {
       "c": null,
@@ -316,6 +331,17 @@
       },
       "vista": "2026-12-17T12:50:44.589567-06:00"
     },
+    "https://consequence.net/2026/12/olivia-rodrigo-live-at-third-man-records-vinyl": {
+      "c": {
+        "artista": "Olivia Rodrigo",
+        "categoria": "lanzamiento",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": "Live at Third Man Records"
+      },
+      "vista": "2026-12-17T17:17:19.081593-06:00"
+    },
     "https://consequence.net/2026/12/olivia-rodrigo-sacramento-golden-1-center-arena-ticket-deals-set-times-opener": {
       "c": {
         "artista": "Olivia Rodrigo",
@@ -339,6 +365,17 @@
         "titulo_lanzamiento": ""
       },
       "vista": "2026-12-15T05:12:32.893562-06:00"
+    },
+    "https://consequence.net/2026/12/ozzy-osbourne-funko-pop-back-to-the-beginning-figure": {
+      "c": {
+        "artista": "Ozzy Osbourne",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-17T17:17:19.081593-06:00"
     },
     "https://consequence.net/2026/12/phoebe-bridgers-live-at-electric-lady-watch": {
       "c": {
@@ -542,6 +579,17 @@
     "https://consequence.net/2026/12/you-can-see-everything-oscars-documentary-shortlist": {
       "c": null,
       "vista": "2026-12-16T00:54:29.469765-06:00"
+    },
+    "https://consequence.net/2026/12/zoe-memo-rex-revisitado-review": {
+      "c": {
+        "artista": "Zoé",
+        "categoria": "lanzamiento",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": "Memo Rex Revisitado"
+      },
+      "vista": "2026-12-17T17:17:19.081593-06:00"
     },
     "https://indierocks.mx/agenda/akamba-2027-anuncia-a-rafael-como-su-primer-acto-confirmado": {
       "c": {
@@ -779,6 +827,17 @@
         "titulo_lanzamiento": ""
       },
       "vista": "2026-12-15T08:52:45.946293-06:00"
+    },
+    "https://indierocks.mx/musica/buenas-nuevas/buenas-nuevas-del-4-al-17-de-diciembre": {
+      "c": {
+        "artista": "Cándido Espíritu",
+        "categoria": "lanzamiento",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": "Agorafobia"
+      },
+      "vista": "2026-12-17T17:17:19.081593-06:00"
     },
     "https://indierocks.mx/musica/noticias/aterciopelados-estrena-la-pipa-de-la-paz-30-anos": {
       "c": {
@@ -1429,6 +1488,17 @@
       "c": null,
       "vista": "2026-12-17T12:50:44.589567-06:00"
     },
+    "https://jenesaispop.com/2026/12/17/535508/beyonce-regreso-2027-rumores": {
+      "c": {
+        "artista": "Beyoncé",
+        "categoria": "anuncio",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-17T17:17:19.081593-06:00"
+    },
     "https://mondosonoro.com/blog-musica/10o-aniversario-kutxa-fundazioa-kluba": {
       "c": null,
       "vista": "2026-12-15T05:12:32.893562-06:00"
@@ -2042,6 +2112,17 @@
       },
       "vista": "2026-12-16T16:03:57.536517-06:00"
     },
+    "https://sopitas.com/fm/david-bowie-historia-detras-cancion-lazarus-video": {
+      "c": {
+        "artista": "David Bowie",
+        "categoria": "otro",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-17T17:17:19.081593-06:00"
+    },
     "https://sopitas.com/musica/25-canciones-geniales-2026": {
       "c": {
         "artista": "Fontaines D.C.",
@@ -2056,6 +2137,17 @@
     "https://sopitas.com/musica/agenda-conciertos-2027-boletos-fechas-festivales": {
       "c": null,
       "vista": "2026-12-15T05:12:32.893562-06:00"
+    },
+    "https://sopitas.com/musica/captain-beefheart-trout-mask-replica-mejor-disco": {
+      "c": {
+        "artista": "Captain Beefheart",
+        "categoria": "otro",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-17T17:17:19.081593-06:00"
     },
     "https://sopitas.com/musica/david-bowie-premio-global-limelight-onu": {
       "c": {
@@ -2159,6 +2251,10 @@
         "titulo_lanzamiento": "LUX Tour"
       },
       "vista": "2026-12-15T05:12:32.893562-06:00"
+    },
+    "https://sopitas.com/musica/prendas-ropa-iconica-historia-musica-michael-jackson-liam-gallagher": {
+      "c": null,
+      "vista": "2026-12-17T17:17:19.081593-06:00"
     },
     "https://sopitas.com/musica/scorpions-biopic-wind-of-change-guerra-fria": {
       "c": {
@@ -2743,6 +2839,39 @@
         "titulo_lanzamiento": ""
       },
       "vista": "2026-12-17T12:50:44.589567-06:00"
+    },
+    "https://stereogum.com/2552191/michael-stipe-previews-new-song-im-the-charge-on-new-solo-website/news": {
+      "c": {
+        "artista": "Michael Stipe",
+        "categoria": "lanzamiento",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": "I'm The Charge"
+      },
+      "vista": "2026-12-17T17:17:19.081593-06:00"
+    },
+    "https://stereogum.com/2552805/olivia-rodrigo-announces-third-man-records-live-album-shares-cigarette-smoke-tour-recording-and-the-book-of-love-video/news": {
+      "c": {
+        "artista": "Olivia Rodrigo",
+        "categoria": "lanzamiento",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": "Live at Third Man Records"
+      },
+      "vista": "2026-12-17T17:17:19.081593-06:00"
+    },
+    "https://stereogum.com/2555069/in-unsealed-letter-from-2003-keith-richards-urges-tony-blair-to-invade-iraq/news": {
+      "c": {
+        "artista": "Keith Richards",
+        "categoria": "otro",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-17T17:17:19.081593-06:00"
     }
   },
   "claves_publicadas": {
@@ -2762,6 +2891,7 @@
     "beck|gira": "2026-12-08T22:28:48.615158-06:00",
     "blanco pinata|lanzamiento": "2026-12-08T18:33:03.645775-06:00",
     "blnko|gira": "2026-12-08T00:36:37.924204-06:00",
+    "bonier|lanzamiento": "2026-12-17T17:17:19.081593-06:00",
     "boo radleys|gira": "2026-12-16T03:03:15.462324-06:00",
     "bring me the horizon|lanzamiento": "2026-12-16T00:54:29.469765-06:00",
     "bruce springsteen|anuncio": "2026-12-15T05:12:32.893562-06:00",
@@ -2772,6 +2902,7 @@
     "cage the elephant|anuncio": "2026-12-08T22:28:48.615158-06:00",
     "caifanes|gira": "2026-12-17T12:50:44.589567-06:00",
     "camel power club|lanzamiento": "2026-12-08T00:36:37.924204-06:00",
+    "candido espiritu|lanzamiento": "2026-12-17T17:17:19.081593-06:00",
     "carino|anuncio": "2026-12-17T12:50:44.589567-06:00",
     "carmen lancho|lanzamiento": "2026-12-16T19:13:59.944605-06:00",
     "carolina durante|gira": "2026-12-15T08:52:45.946293-06:00",
@@ -2788,7 +2919,6 @@
     "deftones|anuncio": "2026-12-16T19:13:59.944605-06:00",
     "deryck whibley|lanzamiento": "2026-12-16T19:13:59.944605-06:00",
     "dianka|lanzamiento": "2026-12-04T20:10:35.747986-06:00",
-    "digitalism|gira": "2026-12-03T14:22:38.046951-06:00",
     "diiv|gira": "2026-12-12T04:22:25.953096-06:00",
     "dinosaur jr|lanzamiento": "2026-12-15T08:52:45.946293-06:00",
     "distillers|lanzamiento": "2026-12-04T15:50:22.513880-06:00",
@@ -2798,7 +2928,6 @@
     "dutch uncles|lanzamiento": "2026-12-15T05:12:32.893562-06:00",
     "estrella fugaz|lanzamiento": "2026-12-10T02:40:28.318629-06:00",
     "ethel cain|lanzamiento": "2026-12-08T00:36:37.924204-06:00",
-    "evelyn gray|lanzamiento": "2026-12-03T14:22:38.046951-06:00",
     "everything but the girl|lanzamiento": "2026-12-05T19:22:33.544367-06:00",
     "faith no more|gira": "2026-12-11T03:56:27.038552-06:00",
     "fakemink|lanzamiento": "2026-12-05T19:22:33.544367-06:00",
@@ -2830,9 +2959,9 @@
     "jonny greenwood|anuncio": "2026-12-13T22:51:27.605493-06:00",
     "justice|lanzamiento": "2026-12-08T00:36:37.924204-06:00",
     "killers|anuncio": "2026-12-12T23:30:45.666996-06:00",
-    "king gizzard the lizard wizard|lanzamiento": "2026-12-03T14:22:38.046951-06:00",
     "la linea roja|lanzamiento": "2026-12-04T20:10:35.747986-06:00",
     "la pegatina|gira": "2026-12-04T20:10:35.747986-06:00",
+    "la roux|gira": "2026-12-17T17:17:19.081593-06:00",
     "las petunias|lanzamiento": "2026-12-07T21:22:21.080967-06:00",
     "last internationale|gira": "2026-12-09T22:55:32.374820-06:00",
     "lindsey buckingham|anuncio": "2026-12-11T03:56:27.038552-06:00",
@@ -2840,13 +2969,11 @@
     "los planetas|anuncio": "2026-12-16T00:54:29.469765-06:00",
     "lusillon|lanzamiento": "2026-12-13T22:51:27.605493-06:00",
     "m ward|lanzamiento": "2026-12-05T19:22:33.544367-06:00",
-    "macklemore|gira": "2026-12-03T14:22:38.046951-06:00",
     "mannequin pussy|gira": "2026-12-09T22:55:32.374820-06:00",
     "mar de grises|lanzamiento": "2026-12-16T19:13:59.944605-06:00",
     "marissa nadler|lanzamiento": "2026-12-06T15:38:23.634756-06:00",
     "markfeel|lanzamiento": "2026-12-08T18:33:03.645775-06:00",
     "mastodon|anuncio": "2026-12-16T03:03:15.462324-06:00",
-    "mastodon|lanzamiento": "2026-12-03T14:22:38.046951-06:00",
     "mdou moctar|gira": "2026-12-16T19:13:59.944605-06:00",
     "mei semones|lanzamiento": "2026-12-16T16:03:57.536517-06:00",
     "mike|lanzamiento": "2026-12-12T00:56:25.873672-06:00",
@@ -2855,6 +2982,7 @@
     "mogwai|lanzamiento": "2026-12-11T03:56:27.038552-06:00",
     "monday potions|lanzamiento": "2026-12-14T02:50:28.072563-06:00",
     "nick cave|gira": "2026-12-04T15:50:22.513880-06:00",
+    "o son do camino|gira": "2026-12-17T17:17:19.081593-06:00",
     "osees|lanzamiento": "2026-12-05T19:22:33.544367-06:00",
     "page mcconnell|lanzamiento": "2026-12-08T22:28:48.615158-06:00",
     "parquet courts|gira": "2026-12-15T05:12:32.893562-06:00",
@@ -2873,12 +3001,12 @@
     "roberto c meyer|lanzamiento": "2026-12-11T00:58:56.193960-06:00",
     "ruben pozo|gira": "2026-12-11T03:56:27.038552-06:00",
     "samurai|gira": "2026-12-16T19:13:59.944605-06:00",
+    "sex pistols|anuncio": "2026-12-17T17:17:19.081593-06:00",
     "shelter|gira": "2026-12-15T08:52:45.946293-06:00",
     "shudder to think|lanzamiento": "2026-12-08T22:28:48.615158-06:00",
     "shygirl|anuncio": "2026-12-15T05:12:32.893562-06:00",
     "sick of it all|anuncio": "2026-12-08T22:28:48.615158-06:00",
     "siglas|lanzamiento": "2026-12-16T16:03:57.536517-06:00",
-    "silitia|lanzamiento": "2026-12-03T14:22:38.046951-06:00",
     "siloe|gira": "2026-12-16T16:03:57.536517-06:00",
     "slash|anuncio": "2026-12-15T05:12:32.893562-06:00",
     "socunbohemio|gira": "2026-12-07T21:22:21.080967-06:00",
@@ -2886,7 +3014,7 @@
     "soziedad alkoholika|lanzamiento": "2026-12-04T20:10:35.747986-06:00",
     "squirrel flower|lanzamiento": "2026-12-12T00:56:25.873672-06:00",
     "standstill|lanzamiento": "2026-12-04T20:10:35.747986-06:00",
-    "supercremalleras|anuncio": "2026-12-03T14:22:38.046951-06:00",
+    "supersubmarina|anuncio": "2026-12-17T17:17:19.081593-06:00",
     "supersubmarina|lanzamiento": "2026-12-12T04:22:25.953096-06:00",
     "sussie 4|lanzamiento": "2026-12-11T00:58:56.193960-06:00",
     "swervedriver|gira": "2026-12-15T05:12:32.893562-06:00",
@@ -2953,11 +3081,9 @@
     "https://consequence.net/2026/12/underscores-2027-north-american-tour-charli-xcx-rescheduled-dates": "2026-12-07T21:22:21.080967-06:00",
     "https://consequence.net/2026/12/vive-latino-spain-2027-lineup-fobia-caifanes": "2026-12-17T12:50:44.589567-06:00",
     "https://indierocks.mx/agenda/akamba-2027-anuncia-a-rafael-como-su-primer-acto-confirmado": "2026-12-17T12:50:44.589567-06:00",
-    "https://indierocks.mx/agenda/beth-gibbons-llegara-al-teatro-metropolitan": "2026-11-17T16:03:22.294138-06:00",
     "https://indierocks.mx/agenda/blnko-llegara-al-pabellon-oeste": "2026-12-08T00:36:37.924204-06:00",
     "https://indierocks.mx/agenda/chelsea-wolfe-se-presentara-en-el-auditorio-bb": "2026-12-04T15:50:22.513880-06:00",
     "https://indierocks.mx/agenda/dia-libre-2027-anuncia-lineup": "2026-11-19T15:58:47.599546-06:00",
-    "https://indierocks.mx/agenda/el-mato-a-un-policia-motorizado-se-presentara-en-el-auditorio-nacional": "2026-11-17T16:03:22.294138-06:00",
     "https://indierocks.mx/agenda/hello-seahorse-dara-un-show-en-el-teatro-metropolitan": "2026-12-07T21:22:21.080967-06:00",
     "https://indierocks.mx/agenda/house-of-kong-de-gorillaz-llegara-a-la-cdmx": "2026-11-23T14:16:22.446245-06:00",
     "https://indierocks.mx/agenda/julia-wolf-se-presentara-en-el-foro-puebla": "2026-11-23T14:16:22.446245-06:00",
@@ -2969,6 +3095,7 @@
     "https://indierocks.mx/agenda/precios-digitalism-se-presentara-en-el-foro-indie-rocks": "2026-12-03T14:22:38.046951-06:00",
     "https://indierocks.mx/agenda/precios-holy-wave-dara-un-show-en-el-fuck-off-room": "2026-12-15T08:52:45.946293-06:00",
     "https://indierocks.mx/agenda/precios-hot-freaks-se-presentara-en-el-foro-indie-rocks": "2026-11-30T22:28:18.293815-06:00",
+    "https://indierocks.mx/agenda/precios-la-roux-llegara-al-pabellon-oeste": "2026-12-17T17:17:19.081593-06:00",
     "https://indierocks.mx/agenda/precios-mannequin-pussy-wednesday-se-presentaran-en-el-foro-indie-rocks": "2026-12-09T22:55:32.374820-06:00",
     "https://indierocks.mx/agenda/precios-poppy-se-presentara-en-el-pabellon-oeste": "2026-12-11T00:58:56.193960-06:00",
     "https://indierocks.mx/agenda/precios-siloe-se-presentara-en-el-foro-indie-rocks": "2026-12-16T16:03:57.536517-06:00",
@@ -2976,13 +3103,13 @@
     "https://indierocks.mx/agenda/precios-the-shelter-llegara-a-house-of-vans": "2026-12-15T08:52:45.946293-06:00",
     "https://indierocks.mx/agenda/precios-thrice-dara-un-show-en-el-circo-volador": "2026-12-16T03:03:15.462324-06:00",
     "https://indierocks.mx/agenda/precios-wild-nothing-dara-un-show-en-el-foro-niebla": "2026-12-03T10:19:41.925512-06:00",
-    "https://indierocks.mx/agenda/save-the-date-vans-warped-tour-mexico-2027": "2026-11-17T16:03:22.294138-06:00",
     "https://indierocks.mx/agenda/semana-ir-2026-listening-session-de-blanco-facil-con-chetes": "2026-11-18T15:43:09.989076-06:00",
     "https://indierocks.mx/agenda/sold-out-haute-freddy-se-presentara-en-el-foro-indie-rocks": "2026-12-02T06:16:43.761474-06:00",
     "https://indierocks.mx/agenda/sold-out-nsqk-invadira-el-estadio-gnp-seguros": "2026-11-18T15:43:09.989076-06:00",
     "https://indierocks.mx/agenda/underscores-se-presentara-en-el-foro-puebla": "2026-12-07T21:22:21.080967-06:00",
     "https://indierocks.mx/agenda/vive-latino-espana-2027-anuncia-lineup": "2026-12-17T12:50:44.589567-06:00",
     "https://indierocks.mx/agenda/when-we-were-young-2027-anuncia-lineup": "2026-11-17T19:58:31.332954-06:00",
+    "https://indierocks.mx/musica/buenas-nuevas/buenas-nuevas-del-4-al-17-de-diciembre": "2026-12-17T17:17:19.081593-06:00",
     "https://indierocks.mx/musica/entrevistas/entrevista-con-caroline-rose": "2026-12-07T21:22:21.080967-06:00",
     "https://indierocks.mx/musica/entrevistas/entrevista-con-john-maus-2": "2026-12-11T00:58:56.193960-06:00",
     "https://indierocks.mx/musica/entrevistas/entrevista-con-las-ligas-menores": "2026-11-18T15:43:09.989076-06:00",
@@ -2997,7 +3124,6 @@
     "https://indierocks.mx/musica/noticias/clairo-rinde-homenaje-a-mf-doom-con-lavender-buds": "2026-11-25T16:57:38.801443-06:00",
     "https://indierocks.mx/musica/noticias/cloud-nothings-presenta-thats-life-su-nuevo-sencillo": "2026-12-03T10:19:41.925512-06:00",
     "https://indierocks.mx/musica/noticias/con-ojitos-budaya-hace-vibrar-la-pista-de-baile": "2026-12-12T00:56:25.873672-06:00",
-    "https://indierocks.mx/musica/noticias/conexiones-lo-nuevo-de-peces-raros": "2026-11-17T16:03:22.294138-06:00",
     "https://indierocks.mx/musica/noticias/cuento-lo-nuevo-de-rosas": "2026-11-30T22:28:18.293815-06:00",
     "https://indierocks.mx/musica/noticias/death-from-above-1979-llega-con-escape-from-steeltown": "2026-12-08T18:33:03.645775-06:00",
     "https://indierocks.mx/musica/noticias/declan-mckenna-se-pone-emotivo-con-no-time-for-christmas": "2026-12-15T08:52:45.946293-06:00",
@@ -3043,7 +3169,6 @@
     "https://indierocks.mx/musica/noticias/valgur-revive-el-pop-ochentero-en-corazon-de-cristal": "2026-11-18T15:43:09.989076-06:00",
     "https://indierocks.mx/musica/noticias/wargasm-anuncia-disco-con-violence": "2026-12-11T03:56:27.038552-06:00",
     "https://indierocks.mx/musica/noticias/zwan-anuncia-reedicion-de-su-album-mary-star-of-the-sea": "2026-11-25T16:57:38.801443-06:00",
-    "https://jenesaispop.com/2026/11/17/534064/vega-appel-du-vide": "2026-11-17T16:03:22.294138-06:00",
     "https://jenesaispop.com/2026/11/18/533926/los-punsetes-entrevista": "2026-11-18T19:35:12.428287-06:00",
     "https://jenesaispop.com/2026/11/18/534106/la-oreja-de-van-gogh-leire-amaia": "2026-11-18T15:43:09.989076-06:00",
     "https://jenesaispop.com/2026/11/18/534136/guillem-gisbert-detector-mentides-critica": "2026-11-18T15:43:09.989076-06:00",
@@ -3094,13 +3219,14 @@
     "https://mondosonoro.com/entrevistas/nothing-but-thieves-entrevista-stray": "2026-11-23T14:16:22.446245-06:00",
     "https://mondosonoro.com/entrevistas/rapants-palco": "2026-12-10T02:40:28.318629-06:00",
     "https://mondosonoro.com/entrevistas/sr-chinarro-entrevista-las-fuerzas": "2026-11-25T20:34:11.356807-06:00",
+    "https://mondosonoro.com/entrevistas/supersubmarina-entrevista": "2026-12-17T17:17:19.081593-06:00",
     "https://mondosonoro.com/entrevistas/zea-mays-egarria": "2026-11-26T20:33:59.724685-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/adria-salas-ano-vendra": "2026-12-16T19:13:59.944605-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/alcala-norte-ruth-y-la-m-o-d-a-festial": "2026-12-04T15:50:22.513880-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/amon-amarth-z-live": "2026-12-02T06:16:43.761474-06:00",
-    "https://mondosonoro.com/noticias-actualidad-musical/anni-b-sweet-premio": "2026-11-17T16:03:22.294138-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/benjamine-clementine-ferrol": "2026-11-25T16:57:38.801443-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/blanco-pinata-victor-cabezuelo": "2026-12-08T18:33:03.645775-06:00",
+    "https://mondosonoro.com/noticias-actualidad-musical/bonier-estreno-videoclip-a-medias": "2026-12-17T17:17:19.081593-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/buck-meek-under-the-bridge": "2026-12-02T06:16:43.761474-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/camel-power-club-the-passion": "2026-12-08T00:36:37.924204-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/cartel-2027-mad-cool": "2026-11-27T20:25:06.902613-06:00",
@@ -3133,6 +3259,7 @@
     "https://mondosonoro.com/noticias-actualidad-musical/nick-cave-colin-greenwood": "2026-12-04T15:50:22.513880-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/noites-do-porto-recomenda-vigo": "2026-12-01T03:11:05.141321-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/nuevas-fechas-confirmados-muwi-2027": "2026-12-16T00:54:29.469765-06:00",
+    "https://mondosonoro.com/noticias-actualidad-musical/o-son-do-camino-2027-artistas": "2026-12-17T17:17:19.081593-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/portamerica-nuevas-xv-aniversario": "2026-12-15T08:52:45.946293-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/rata-tour-2027": "2026-12-10T02:40:28.318629-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/rosendo-mercado-memorias": "2026-11-24T17:23:44.531869-06:00",
@@ -3206,6 +3333,7 @@
     "https://sopitas.com/musica/manic-street-preachers-corona-capital-2026-setlist": "2026-11-23T22:32:02.791427-06:00",
     "https://sopitas.com/musica/portishead-boicot-israel-genocidio-gaza-palestina": "2026-11-25T16:57:38.801443-06:00",
     "https://sopitas.com/musica/santa-pirata-arcade-fire-tecate-pal-norte": "2026-11-25T20:34:11.356807-06:00",
+    "https://sopitas.com/musica/steve-jones-sex-pistols-gira-frank-carter": "2026-12-17T17:17:19.081593-06:00",
     "https://sopitas.com/musica/tame-impala-conciertos-mexico-2027": "2026-12-16T00:54:29.469765-06:00",
     "https://sopitas.com/musica/tecate-pal-norte-2027-lineup-boletos": "2026-11-25T20:34:11.356807-06:00",
     "https://sopitas.com/musica/the-mars-volta-mexico-pepsi-center-2026": "2026-12-02T06:16:43.761474-06:00",
