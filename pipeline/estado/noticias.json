@@ -1302,6 +1302,17 @@
       "c": null,
       "vista": "2026-12-19T12:07:54.651748-06:00"
     },
+    "https://jenesaispop.com/2026/12/19/535616/marta-sango-impacto-frontal-critica": {
+      "c": {
+        "artista": "Marta Sango",
+        "categoria": "lanzamiento",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": "IMPACTO FRONTAL"
+      },
+      "vista": "2026-12-19T16:40:22.441068-06:00"
+    },
     "https://mondosonoro.com/criticas/cine-series/doomsday": {
       "c": null,
       "vista": "2026-12-17T12:50:44.589567-06:00"
@@ -2548,6 +2559,39 @@
         "titulo_lanzamiento": ""
       },
       "vista": "2026-12-19T12:07:54.651748-06:00"
+    },
+    "https://stereogum.com/2572852/parquet-courts-play-first-show-in-over-four-years/news": {
+      "c": {
+        "artista": "Parquet Courts",
+        "categoria": "anuncio",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-19T16:40:22.441068-06:00"
+    },
+    "https://stereogum.com/2572859/kendrick-lamar-dave-free-exit-long-delayed-film-from-south-park-creators/news": {
+      "c": {
+        "artista": "Kendrick Lamar",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-19T16:40:22.441068-06:00"
+    },
+    "https://stereogum.com/2572910/lou-reed-will-be-inducted-into-songwriters-hall-of-fame/news": {
+      "c": {
+        "artista": "Lou Reed",
+        "categoria": "anuncio",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-19T16:40:22.441068-06:00"
     }
   },
   "claves_publicadas": {
@@ -2556,11 +2600,11 @@
     "ambulance ltd|lanzamiento": "2026-12-12T04:22:25.953096-06:00",
     "angela huette|lanzamiento": "2026-12-09T22:55:32.374820-06:00",
     "angine de poitrine|gira": "2026-12-12T04:22:25.953096-06:00",
+    "aphex twin|anuncio": "2026-12-19T16:40:22.441068-06:00",
     "ashleys|lanzamiento": "2026-12-18T12:39:43.761882-06:00",
     "asobi seksu|anuncio": "2026-12-08T22:28:48.615158-06:00",
     "aterciopelados|lanzamiento": "2026-12-16T16:03:57.536517-06:00",
     "august burns red|gira": "2026-12-16T03:03:15.462324-06:00",
-    "avalanches|lanzamiento": "2026-12-05T15:44:12.720122-06:00",
     "barry b|anuncio": "2026-12-09T22:55:32.374820-06:00",
     "baskiat|lanzamiento": "2026-12-08T18:33:03.645775-06:00",
     "bat for lashes|lanzamiento": "2026-12-12T04:22:25.953096-06:00",
@@ -2572,7 +2616,6 @@
     "bring me the horizon|lanzamiento": "2026-12-16T00:54:29.469765-06:00",
     "bruce springsteen|anuncio": "2026-12-15T05:12:32.893562-06:00",
     "budaya|anuncio": "2026-12-12T00:56:25.873672-06:00",
-    "burial|lanzamiento": "2026-12-05T15:44:12.720122-06:00",
     "bye bye|gira": "2026-12-15T08:52:45.946293-06:00",
     "cacomixtle|gira": "2026-12-09T22:55:32.374820-06:00",
     "cage the elephant|anuncio": "2026-12-08T22:28:48.615158-06:00",
@@ -2586,7 +2629,6 @@
     "cmat|lanzamiento": "2026-12-16T00:54:29.469765-06:00",
     "dakidarria|lanzamiento": "2026-12-11T00:58:56.193960-06:00",
     "damien jurado|gira": "2026-12-11T03:56:27.038552-06:00",
-    "damon albarn|lanzamiento": "2026-12-05T15:44:12.720122-06:00",
     "daniele luppi|lanzamiento": "2026-12-06T19:39:55.421442-06:00",
     "david byrne|lanzamiento": "2026-12-18T12:39:43.761882-06:00",
     "dead man s bones|anuncio": "2026-12-19T12:07:54.651748-06:00",
@@ -2636,7 +2678,6 @@
     "joan jett and the blackhearts|gira": "2026-12-15T05:12:32.893562-06:00",
     "john maus|anuncio": "2026-12-11T00:58:56.193960-06:00",
     "john maus|lanzamiento": "2026-12-18T17:15:13.109662-06:00",
-    "joji|gira": "2026-12-05T15:44:12.720122-06:00",
     "jonny greenwood|anuncio": "2026-12-13T22:51:27.605493-06:00",
     "justice|lanzamiento": "2026-12-08T00:36:37.924204-06:00",
     "killers|anuncio": "2026-12-12T23:30:45.666996-06:00",
@@ -2658,6 +2699,7 @@
     "mastodon|anuncio": "2026-12-16T03:03:15.462324-06:00",
     "mdou moctar|gira": "2026-12-16T19:13:59.944605-06:00",
     "mei semones|lanzamiento": "2026-12-16T16:03:57.536517-06:00",
+    "michael stipe|lanzamiento": "2026-12-19T16:40:22.441068-06:00",
     "mike|lanzamiento": "2026-12-12T00:56:25.873672-06:00",
     "mj lenderman|lanzamiento": "2026-12-12T00:56:25.873672-06:00",
     "modern baseball|lanzamiento": "2026-12-10T02:40:28.318629-06:00",
@@ -2669,6 +2711,7 @@
     "olivia rodrigo|lanzamiento": "2026-12-19T12:07:54.651748-06:00",
     "osees|lanzamiento": "2026-12-05T19:22:33.544367-06:00",
     "page mcconnell|lanzamiento": "2026-12-08T22:28:48.615158-06:00",
+    "parquet courts|anuncio": "2026-12-19T16:40:22.441068-06:00",
     "parquet courts|gira": "2026-12-15T05:12:32.893562-06:00",
     "petra|lanzamiento": "2026-12-18T17:15:13.109662-06:00",
     "phoebe bridgers|anuncio": "2026-12-05T19:22:33.544367-06:00",
@@ -2714,19 +2757,15 @@
     "vetusta morla|gira": "2026-12-16T00:54:29.469765-06:00",
     "viva suecia|lanzamiento": "2026-12-19T12:07:54.651748-06:00",
     "vive latino espana|gira": "2026-12-17T12:50:44.589567-06:00",
-    "vive latino|gira": "2026-12-05T15:44:12.720122-06:00",
     "vivians|lanzamiento": "2026-12-16T03:03:15.462324-06:00",
     "wargasm|lanzamiento": "2026-12-11T03:56:27.038552-06:00",
-    "waxahatchee|lanzamiento": "2026-12-05T15:44:12.720122-06:00",
     "why|anuncio": "2026-12-12T23:30:45.666996-06:00",
     "winona fighter|lanzamiento": "2026-12-08T18:33:03.645775-06:00",
-    "yo la tengo|gira": "2026-12-12T00:56:25.873672-06:00",
-    "zurdok|gira": "2026-12-05T15:44:12.720122-06:00"
+    "yo la tengo|gira": "2026-12-12T00:56:25.873672-06:00"
   },
   "urls_publicadas": {
     "https://brooklynvegan.com/shudder-to-think-the-whole-listen": "2026-12-08T22:28:48.615158-06:00",
     "https://brooklynvegan.com/tour-news-swervedriver-a-perfect-circle-foo-fighters-piss-snail-mail-movements-and-more": "2026-12-15T05:12:32.893562-06:00",
-    "https://consequence.net/2026/11/beabadoobee-bananas-4-cats-new-album-no-punctuation-stream": "2026-11-19T15:58:47.599546-06:00",
     "https://consequence.net/2026/11/ed-maverick-sin-agua-es-ruta-yerma-interview": "2026-11-27T20:25:06.902613-06:00",
     "https://consequence.net/2026/11/lambrini-girls-dont-talk-to-me-until-ive-had-my-abortion": "2026-11-24T21:16:17.415498-06:00",
     "https://consequence.net/2026/11/letter-supporting-macklemore": "2026-11-28T15:35:05.510597-06:00",
@@ -2766,7 +2805,6 @@
     "https://indierocks.mx/agenda/akamba-2027-anuncia-a-rafael-como-su-primer-acto-confirmado": "2026-12-17T12:50:44.589567-06:00",
     "https://indierocks.mx/agenda/blnko-llegara-al-pabellon-oeste": "2026-12-08T00:36:37.924204-06:00",
     "https://indierocks.mx/agenda/chelsea-wolfe-se-presentara-en-el-auditorio-bb": "2026-12-04T15:50:22.513880-06:00",
-    "https://indierocks.mx/agenda/dia-libre-2027-anuncia-lineup": "2026-11-19T15:58:47.599546-06:00",
     "https://indierocks.mx/agenda/hello-seahorse-dara-un-show-en-el-teatro-metropolitan": "2026-12-07T21:22:21.080967-06:00",
     "https://indierocks.mx/agenda/house-of-kong-de-gorillaz-llegara-a-la-cdmx": "2026-11-23T14:16:22.446245-06:00",
     "https://indierocks.mx/agenda/julia-wolf-se-presentara-en-el-foro-puebla": "2026-11-23T14:16:22.446245-06:00",
@@ -2797,7 +2835,6 @@
     "https://indierocks.mx/musica/entrevistas/entrevista-con-unkle-2": "2026-11-26T16:50:15.419311-06:00",
     "https://indierocks.mx/musica/noticias/ambrose-kenny-smith-y-o-r-b-presentan-orbrose": "2026-11-23T14:16:22.446245-06:00",
     "https://indierocks.mx/musica/noticias/aterciopelados-estrena-la-pipa-de-la-paz-30-anos": "2026-12-16T16:03:57.536517-06:00",
-    "https://indierocks.mx/musica/noticias/beabadoobee-anuncia-disco-con-no-punctuation": "2026-11-19T15:58:47.599546-06:00",
     "https://indierocks.mx/musica/noticias/bring-me-the-horizon-presenta-prototype-para-sonic-the-hedgehog-4": "2026-12-16T00:54:29.469765-06:00",
     "https://indierocks.mx/musica/noticias/carrion-kids-y-silverio-presentan-ebria": "2026-11-26T16:50:15.419311-06:00",
     "https://indierocks.mx/musica/noticias/clairo-rinde-homenaje-a-mf-doom-con-lavender-buds": "2026-11-25T16:57:38.801443-06:00",
@@ -2836,7 +2873,6 @@
     "https://indierocks.mx/musica/noticias/panchiko-presenta-day-one-con-billy-woods": "2026-11-25T16:57:38.801443-06:00",
     "https://indierocks.mx/musica/noticias/paul-smith-anuncia-remnants-su-primer-disco-en-nueve-anos": "2026-12-02T09:52:52.441909-06:00",
     "https://indierocks.mx/musica/noticias/peaches-estrena-remix-de-klouds-will-carry-me-to-sleep": "2026-12-04T15:50:22.513880-06:00",
-    "https://indierocks.mx/musica/noticias/pelota-vasca-comparte-regional-de-autopencil-su-ep-debut": "2026-11-19T15:58:47.599546-06:00",
     "https://indierocks.mx/musica/noticias/policias-y-ladrones-inicia-una-nueva-etapa-con-tu-voz": "2026-11-30T22:28:18.293815-06:00",
     "https://indierocks.mx/musica/noticias/seal-presenta-su-version-de-new-person-same-old-mistakes": "2026-11-27T16:30:20.207632-06:00",
     "https://indierocks.mx/musica/noticias/self-affirmations-lo-nuevo-de-winona-fighter": "2026-12-08T18:33:03.645775-06:00",
@@ -2893,7 +2929,6 @@
     "https://mondosonoro.com/criticas/discos-musica/tnt-directo-a-nadsat": "2026-12-16T16:03:57.536517-06:00",
     "https://mondosonoro.com/criticas/libros-novedades/david-y-claudia-isaac-predouzo": "2026-12-18T12:39:43.761882-06:00",
     "https://mondosonoro.com/entrevistas/audience-periferia": "2026-12-04T20:10:35.747986-06:00",
-    "https://mondosonoro.com/entrevistas/jabi-elortegi-gatibu-agur-esan-barik": "2026-11-19T15:58:47.599546-06:00",
     "https://mondosonoro.com/entrevistas/madee-entrevista-bury": "2026-11-29T15:35:08.850144-06:00",
     "https://mondosonoro.com/entrevistas/monday-potions": "2026-12-14T02:50:28.072563-06:00",
     "https://mondosonoro.com/entrevistas/nothing-but-thieves-entrevista-stray": "2026-11-23T14:16:22.446245-06:00",
@@ -2962,8 +2997,8 @@
     "https://mondosonoro.com/noticias-actualidad-musical/ultraligera-sold-out-en-barcelona": "2026-12-04T15:50:22.513880-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/vetusta-morla-se-suman-al-cartel-del-sansan-como-cabezas": "2026-11-23T19:29:47.946559-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/viva-suecia-hecho-tiempos-guerra": "2026-12-19T12:07:54.651748-06:00",
+    "https://pitchfork.com/story/aphex-twins-authorized-biography-coming-next-year": "2026-12-19T16:40:22.441068-06:00",
     "https://pitchfork.com/story/asobi-seksu-announces-20th-anniversary-edition-of-citrus": "2026-12-08T22:28:48.615158-06:00",
-    "https://pitchfork.com/story/beabadoobee-goes-bananas-4-cats-on-new-album-and-song": "2026-11-19T15:58:47.599546-06:00",
     "https://pitchfork.com/story/beck-lines-up-2027-tour": "2026-12-08T22:28:48.615158-06:00",
     "https://pitchfork.com/story/bradford-cox-reveals-autism-diagnosis": "2026-11-26T20:33:59.724685-06:00",
     "https://pitchfork.com/story/chuquimamani-condori-shares-new-song-sartayana-salay": "2026-12-01T03:11:05.141321-06:00",
@@ -2982,7 +3017,6 @@
     "https://pitchfork.com/story/modern-baseball-announce-10th-anniversary-reissue-of-holy-ghost": "2026-12-10T02:40:28.318629-06:00",
     "https://pitchfork.com/story/modest-mouses-isaac-brock-announces-solo-tour-with-kevin-morby": "2026-12-16T00:54:29.469765-06:00",
     "https://pitchfork.com/story/ninajirachi-drops-i-love-my-computer-remix-album": "2026-11-24T21:16:17.415498-06:00",
-    "https://pitchfork.com/story/phoebe-bridgers-covers-adrianne-lenkers-anything-for-the-holidays": "2026-11-19T15:58:47.599546-06:00",
     "https://pitchfork.com/story/portishead-reportedly-pull-music-from-israeli-streaming-services": "2026-11-25T16:57:38.801443-06:00",
     "https://pitchfork.com/story/pup-compose-new-music-for-sample-pack-benefitting-kids-in-toronto": "2026-11-26T20:33:59.724685-06:00",
     "https://pitchfork.com/story/shudder-to-think-reveal-first-album-since-1997": "2026-12-08T22:28:48.615158-06:00",
@@ -3018,10 +3052,6 @@
     "https://sopitas.com/musica/vive-latino-2027-lineup-boletos-fechas-horarios": "2026-12-05T15:44:12.720122-06:00",
     "https://sopitas.com/musica/vive-latino-espana-2027-cartel-caifanes-fobia": "2026-12-17T12:50:44.589567-06:00",
     "https://sopitas.com/musica/zurdok-tour-2027-fecha-boletos-vive-latino": "2026-12-05T15:44:12.720122-06:00",
-    "https://stereogum.com/2518664/phoebe-bridgers-anything-adrianne-lenker-cover/music": "2026-11-19T15:58:47.599546-06:00",
-    "https://stereogum.com/2518677/soak-transmitter-park/music": "2026-11-19T15:58:47.599546-06:00",
-    "https://stereogum.com/2518721/beabadoobee-announces-new-album-bananas-4-cats-hear-no-punctuation/music": "2026-11-19T15:58:47.599546-06:00",
-    "https://stereogum.com/2518759/bloom-and-ruin-efrim-manuel-menuck-tashi-dorji-announce-new-album-two-liberations-2/music": "2026-11-19T15:58:47.599546-06:00",
     "https://stereogum.com/2520237/maximum-sound-a-new-immersive-music-festival-has-godspeed-you-black-emperor-merzbows-us-return-sunn-os-stephen-omalley-more/news": "2026-12-06T15:38:23.634756-06:00",
     "https://stereogum.com/2521215/lambrini-girls-dont-talk-to-me-until-ive-had-my-abortion/music": "2026-11-24T21:16:17.415498-06:00",
     "https://stereogum.com/2521558/anna-meredith-mink/music": "2026-11-26T20:33:59.724685-06:00",
@@ -3072,6 +3102,7 @@
     "https://stereogum.com/2541615/vivians-cmon-believe/music": "2026-12-16T03:03:15.462324-06:00",
     "https://stereogum.com/2541626/dj-seinfeld-u-i/music": "2026-12-16T03:03:15.462324-06:00",
     "https://stereogum.com/2541648/cmat-makes-hot-100-debut-thanks-to-elton-johns-step-into-christmas-remake/music": "2026-12-16T00:54:29.469765-06:00",
+    "https://stereogum.com/2552191/michael-stipe-previews-new-song-im-the-charge-on-new-solo-website/news": "2026-12-19T16:40:22.441068-06:00",
     "https://stereogum.com/2552805/olivia-rodrigo-announces-third-man-records-live-album-shares-cigarette-smoke-tour-recording-and-the-book-of-love-video/news": "2026-12-19T12:07:54.651748-06:00",
     "https://stereogum.com/2571387/petra-1750/music": "2026-12-18T17:15:13.109662-06:00",
     "https://stereogum.com/2571464/ryan-gosling-zach-shields-share-first-dead-mans-bones-live-performance-in-16-years/news": "2026-12-19T12:07:54.651748-06:00",
@@ -3079,6 +3110,7 @@
     "https://stereogum.com/2571527/moontype-santa-baby-2-lover-like-the-corn/music": "2026-12-19T12:07:54.651748-06:00",
     "https://stereogum.com/2571531/immersion-calling-time-on-old-religions/music": "2026-12-18T17:15:13.109662-06:00",
     "https://stereogum.com/2571595/john-maus-releases-first-part-of-mausoleum-compilation/music": "2026-12-18T17:15:13.109662-06:00",
-    "https://stereogum.com/2572738/faith-no-more-reunite-for-first-show-in-more-than-a-decade/news": "2026-12-19T12:07:54.651748-06:00"
+    "https://stereogum.com/2572738/faith-no-more-reunite-for-first-show-in-more-than-a-decade/news": "2026-12-19T12:07:54.651748-06:00",
+    "https://stereogum.com/2572852/parquet-courts-play-first-show-in-over-four-years/news": "2026-12-19T16:40:22.441068-06:00"
   }
 }
