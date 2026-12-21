@@ -1,16 +1,34 @@
 {
   "clasificaciones": {
+    "https://brooklynvegan.com/25-indie-rock-tours-were-excited-for-in-2027": {
+      "c": {
+        "artista": "Clap Your Hands Say Year",
+        "categoria": "otro",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
     "https://consequence.net/2026/12/airpods-max-2-christmas-deal-2026": {
       "c": null,
       "vista": "2026-12-18T12:39:43.761882-06:00"
     },
+    "https://consequence.net/2026/12/angine-de-poitrine-rush-interview": {
+      "c": {
+        "artista": "Rush",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
     "https://consequence.net/2026/12/anitta-los-tigres-del-norte-campeon-gabacho": {
       "c": null,
       "vista": "2026-12-18T17:15:13.109662-06:00"
-    },
-    "https://consequence.net/2026/12/avengers-doomsday-explained-what-to-watch": {
-      "c": null,
-      "vista": "2026-12-17T12:50:44.589567-06:00"
     },
     "https://consequence.net/2026/12/big-freedia-sues-lizzo": {
       "c": null,
@@ -38,6 +56,17 @@
       },
       "vista": "2026-12-18T17:15:13.109662-06:00"
     },
+    "https://consequence.net/2026/12/dream-theater-new-album-september-2027": {
+      "c": {
+        "artista": "Dream Theater",
+        "categoria": "lanzamiento",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": "New Dream Theater Album"
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
     "https://consequence.net/2026/12/dune-3-4k-limited-edition-steelbook": {
       "c": null,
       "vista": "2026-12-18T17:15:13.109662-06:00"
@@ -50,6 +79,17 @@
       "c": null,
       "vista": "2026-12-20T12:10:33.993874-06:00"
     },
+    "https://consequence.net/2026/12/faith-no-more-first-show-more-than-a-decade-setlist": {
+      "c": {
+        "artista": "Faith No More",
+        "categoria": "anuncio",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
     "https://consequence.net/2026/12/fcukers-release-deluxe-album-o-2-stream": {
       "c": {
         "artista": "Fcukers",
@@ -60,6 +100,28 @@
         "titulo_lanzamiento": "Ö.2"
       },
       "vista": "2026-12-18T12:39:43.761882-06:00"
+    },
+    "https://consequence.net/2026/12/frankie-valli-dead-at-92": {
+      "c": {
+        "artista": "Frankie Valli",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://consequence.net/2026/12/gallows-reunite-frank-carter": {
+      "c": {
+        "artista": "Gallows",
+        "categoria": "anuncio",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://consequence.net/2026/12/how-beavis-and-butt-head-slacked-their-way-to-the-white-house-in-do-america": {
       "c": null,
@@ -79,6 +141,28 @@
     "https://consequence.net/2026/12/jack-black-heavy-metal-rock-opera-celine-dion": {
       "c": null,
       "vista": "2026-12-17T17:17:19.081593-06:00"
+    },
+    "https://consequence.net/2026/12/jack-black-the-rock-final-countdown-flashmob-jumanji-premiere": {
+      "c": {
+        "artista": "Julien Cohen",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://consequence.net/2026/12/jason-momoa-back-to-the-beginning-greatest-moment": {
+      "c": {
+        "artista": "Ozzy Osbourne",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://consequence.net/2026/12/kneecap-macklemore-surprise-performance-dublin-ireland": {
       "c": {
@@ -106,33 +190,20 @@
       },
       "vista": "2026-12-18T17:15:13.109662-06:00"
     },
-    "https://consequence.net/2026/12/morgan-wallen-concert-urinate-guilty": {
-      "c": null,
-      "vista": "2026-12-18T17:15:13.109662-06:00"
-    },
-    "https://consequence.net/2026/12/olivia-rodrigo-las-vegas-t-mobile-arena-last-minute-tickets-set-times-opener": {
+    "https://consequence.net/2026/12/mike-patton-mourns-former-nhl-goalie-antti-niemi": {
       "c": {
-        "artista": "Olivia Rodrigo",
-        "categoria": "gira",
-        "es_indie_rock": false,
-        "fechas_evento": [
-          {
-            "ciudad": "Las Vegas",
-            "fecha": "2026-12-19",
-            "pais": "US",
-            "recinto": ""
-          },
-          {
-            "ciudad": "Las Vegas",
-            "fecha": "2026-12-20",
-            "pais": "US",
-            "recinto": ""
-          }
-        ],
+        "artista": "Mike Patton",
+        "categoria": "otro",
+        "es_indie_rock": true,
+        "fechas_evento": [],
         "relevancia": "general",
         "titulo_lanzamiento": ""
       },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://consequence.net/2026/12/morgan-wallen-concert-urinate-guilty": {
+      "c": null,
+      "vista": "2026-12-18T17:15:13.109662-06:00"
     },
     "https://consequence.net/2026/12/olivia-rodrigo-live-at-third-man-records-vinyl": {
       "c": {
@@ -156,28 +227,6 @@
       },
       "vista": "2026-12-17T17:17:19.081593-06:00"
     },
-    "https://consequence.net/2026/12/phoebe-bridgers-live-at-electric-lady-watch": {
-      "c": {
-        "artista": "Phoebe Bridgers",
-        "categoria": "lanzamiento",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": "Live at Electric Lady"
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
-    "https://consequence.net/2026/12/queens-of-the-stone-age-o-son-do-camino-lineup": {
-      "c": {
-        "artista": "Queens of the Stone Age",
-        "categoria": "gira",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
     "https://consequence.net/2026/12/rammstein-christoph-schneider-shinedown-drumeo": {
       "c": {
         "artista": "Rammstein",
@@ -193,6 +242,17 @@
       "c": null,
       "vista": "2026-12-18T12:39:43.761882-06:00"
     },
+    "https://consequence.net/2026/12/rosalia-lux-concert-film-review": {
+      "c": {
+        "artista": "Rosalía",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
     "https://consequence.net/2026/12/sex-pistols-featuring-frank-carter-cancel-final-shows": {
       "c": {
         "artista": "Sex Pistols",
@@ -204,20 +264,20 @@
       },
       "vista": "2026-12-18T12:39:43.761882-06:00"
     },
-    "https://consequence.net/2026/12/shakira-brazil-tour-dates-promoter-dispute": {
+    "https://consequence.net/2026/12/shakira-warren-g-buffett-colombia-earthquakes": {
+      "c": null,
+      "vista": "2026-12-18T12:39:43.761882-06:00"
+    },
+    "https://consequence.net/2026/12/sierra-hull-sg-goodman-interview-podcast": {
       "c": {
-        "artista": "Shakira",
-        "categoria": "gira",
+        "artista": "Sierra Hull",
+        "categoria": "otro",
         "es_indie_rock": false,
         "fechas_evento": [],
         "relevancia": "general",
         "titulo_lanzamiento": ""
       },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
-    "https://consequence.net/2026/12/shakira-warren-g-buffett-colombia-earthquakes": {
-      "c": null,
-      "vista": "2026-12-18T12:39:43.761882-06:00"
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://consequence.net/2026/12/six-sex-buenos-aires-homecoming-review": {
       "c": {
@@ -230,6 +290,17 @@
       },
       "vista": "2026-12-20T16:58:52.900282-06:00"
     },
+    "https://consequence.net/2026/12/smashing-pumpkins-dick-clarks-new-years-rockin-eve-mcr": {
+      "c": {
+        "artista": "Smashing Pumpkins",
+        "categoria": "gira",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
     "https://consequence.net/2026/12/soulfly-spring-2027-us-tour": {
       "c": {
         "artista": "Soulfly",
@@ -241,31 +312,20 @@
       },
       "vista": "2026-12-18T12:39:43.761882-06:00"
     },
-    "https://consequence.net/2026/12/steve-jones-final-two-sex-pistols-frank-carter-shows": {
-      "c": {
-        "artista": "Sex Pistols",
-        "categoria": "gira",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
     "https://consequence.net/2026/12/stream-on-coyote-vs-acme-traitors-ray-gunn": {
       "c": null,
       "vista": "2026-12-18T12:39:43.761882-06:00"
     },
-    "https://consequence.net/2026/12/testament-chuck-billy-memoir-interview": {
+    "https://consequence.net/2026/12/taskmaster-live-tour-dates-north-america": {
       "c": {
-        "artista": "Testament",
-        "categoria": "anuncio",
+        "artista": "Taskmaster",
+        "categoria": "otro",
         "es_indie_rock": false,
         "fechas_evento": [],
         "relevancia": "general",
         "titulo_lanzamiento": ""
       },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://consequence.net/2026/12/the-chainsmokers-guy-hit-by-drone": {
       "c": {
@@ -278,35 +338,21 @@
       },
       "vista": "2026-12-20T12:10:33.993874-06:00"
     },
+    "https://consequence.net/2026/12/ticketmaster-holiday-ticket-deal-2026": {
+      "c": null,
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
     "https://consequence.net/2026/12/timothee-chalamet-snl-ai-safety": {
       "c": null,
       "vista": "2026-12-20T12:10:33.993874-06:00"
     },
-    "https://consequence.net/2026/12/vive-latino-spain-2027-lineup-fobia-caifanes": {
-      "c": {
-        "artista": "Caifanes",
-        "categoria": "gira",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
+    "https://consequence.net/2026/12/track-star-jonah": {
+      "c": null,
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://consequence.net/2026/12/will-smith-ai-future-of-humanity": {
       "c": null,
       "vista": "2026-12-18T12:39:43.761882-06:00"
-    },
-    "https://consequence.net/2026/12/wind-of-change-trailer-scorpions-biopic": {
-      "c": {
-        "artista": "Scorpions",
-        "categoria": "otro",
-        "es_indie_rock": false,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
     },
     "https://consequence.net/2026/12/zoe-memo-rex-revisitado-review": {
       "c": {
@@ -318,24 +364,6 @@
         "titulo_lanzamiento": "Memo Rex Revisitado"
       },
       "vista": "2026-12-17T17:17:19.081593-06:00"
-    },
-    "https://indierocks.mx/agenda/akamba-2027-anuncia-a-rafael-como-su-primer-acto-confirmado": {
-      "c": {
-        "artista": "Rafael",
-        "categoria": "gira",
-        "es_indie_rock": true,
-        "fechas_evento": [
-          {
-            "ciudad": "Tequila",
-            "fecha": "2027-04-24",
-            "pais": "MX",
-            "recinto": "Campos de agave"
-          }
-        ],
-        "relevancia": "mx",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
     },
     "https://indierocks.mx/agenda/precios-diamond-cafe-se-presentara-en-el-foro-indie-rocks": {
       "c": {
@@ -354,42 +382,6 @@
         "titulo_lanzamiento": ""
       },
       "vista": "2026-12-18T12:39:43.761882-06:00"
-    },
-    "https://indierocks.mx/agenda/precios-la-roux-llegara-al-pabellon-oeste": {
-      "c": {
-        "artista": "La Roux",
-        "categoria": "gira",
-        "es_indie_rock": true,
-        "fechas_evento": [
-          {
-            "ciudad": "",
-            "fecha": "2027-02-25",
-            "pais": "ES",
-            "recinto": "Pabellón Oeste"
-          }
-        ],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
-    "https://indierocks.mx/agenda/vive-latino-espana-2027-anuncia-lineup": {
-      "c": {
-        "artista": "Vive Latino España",
-        "categoria": "gira",
-        "es_indie_rock": true,
-        "fechas_evento": [
-          {
-            "ciudad": "Zaragoza",
-            "fecha": "2027-09-03",
-            "pais": "ES",
-            "recinto": "Espacio Expo"
-          }
-        ],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
     },
     "https://indierocks.mx/musica/buenas-nuevas/buenas-nuevas-del-4-al-17-de-diciembre": {
       "c": {
@@ -413,17 +405,6 @@
       },
       "vista": "2026-12-18T12:39:43.761882-06:00"
     },
-    "https://indierocks.mx/musica/noticias/david-byrne-comparte-la-playlist-personas-que-odian-la-musica-navidena": {
-      "c": {
-        "artista": "David Byrne",
-        "categoria": "lanzamiento",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": "David Byrne Radio Presents: Christmas Music for People Who Hate Christmas Music"
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
     "https://indierocks.mx/musica/noticias/lost-demos-de-phoebe-bridgers-ahora-en-streaming": {
       "c": {
         "artista": "Phoebe Bridgers",
@@ -434,17 +415,6 @@
         "titulo_lanzamiento": "lost demos"
       },
       "vista": "2026-12-18T12:39:43.761882-06:00"
-    },
-    "https://indierocks.mx/musica/noticias/mj-lenderman-se-pone-navideno-con-j-christmas": {
-      "c": {
-        "artista": "MJ Lenderman",
-        "categoria": "lanzamiento",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": "J. Christmas"
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
     },
     "https://indierocks.mx/musica/noticias/nuevos-discos-del-12-al-18-de-diciembre": {
       "c": null,
@@ -460,28 +430,6 @@
         "titulo_lanzamiento": "Palabras en un Bar"
       },
       "vista": "2026-12-18T12:39:43.761882-06:00"
-    },
-    "https://indierocks.mx/musica/noticias/peaches-estrena-fuck-how-you-wanna-fuck-marie-davidson-remix": {
-      "c": {
-        "artista": "Peaches",
-        "categoria": "lanzamiento",
-        "es_indie_rock": false,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": "Fuck How You Wanna Fuck (Marie Davidson Remix)"
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
-    "https://indierocks.mx/musica/noticias/sorry-llega-con-ass-su-nueva-mixtape": {
-      "c": {
-        "artista": "Sorry",
-        "categoria": "lanzamiento",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": "Ass"
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
     },
     "https://indierocks.mx/musica/noticias/the-obsessed-anuncia-disco-con-abominations-wings": {
       "c": {
@@ -500,94 +448,6 @@
         "titulo_lanzamiento": "Live Fast, Love Hard, Die Free"
       },
       "vista": "2026-12-18T12:39:43.761882-06:00"
-    },
-    "https://jenesaispop.com/2026/12/17/535401/carino-entrevista-alicia-paola": {
-      "c": {
-        "artista": "Cariño",
-        "categoria": "anuncio",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
-    "https://jenesaispop.com/2026/12/17/535449/vv-aa-de-las-canciones-infinitas": {
-      "c": {
-        "artista": "Supersubmarina",
-        "categoria": "otro",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
-    "https://jenesaispop.com/2026/12/17/535467/metrika-terror-disco": {
-      "c": {
-        "artista": "Metrika",
-        "categoria": "anuncio",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
-    "https://jenesaispop.com/2026/12/17/535470/tricoderma-concierto-vibra-mahou": {
-      "c": {
-        "artista": "Tricoderma",
-        "categoria": "otro",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
-    "https://jenesaispop.com/2026/12/17/535484/o-son-do-camino-cartel-2027": {
-      "c": {
-        "artista": "Queens of the Stone Age",
-        "categoria": "gira",
-        "es_indie_rock": true,
-        "fechas_evento": [
-          {
-            "ciudad": "Santiago de Compostela",
-            "fecha": "2027-06-17",
-            "pais": "ES",
-            "recinto": "Monte do Gozo"
-          }
-        ],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
-    "https://jenesaispop.com/2026/12/17/535487/temper-trap-albanese-altman-ia": {
-      "c": {
-        "artista": "The Temper Trap",
-        "categoria": "anuncio",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
-    "https://jenesaispop.com/2026/12/17/535491/dellafuente-movistar-arena-fechas-2027": {
-      "c": {
-        "artista": "Dellafuente",
-        "categoria": "anuncio",
-        "es_indie_rock": false,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
-    "https://jenesaispop.com/2026/12/17/535497/ya-disponibles-las-18-canciones-de-benidorm-fest-2027": {
-      "c": null,
-      "vista": "2026-12-17T12:50:44.589567-06:00"
     },
     "https://jenesaispop.com/2026/12/17/535508/beyonce-regreso-2027-rumores": {
       "c": {
@@ -760,13 +620,97 @@
       },
       "vista": "2026-12-20T12:10:33.993874-06:00"
     },
-    "https://mondosonoro.com/criticas/cine-series/doomsday": {
-      "c": null,
-      "vista": "2026-12-17T12:50:44.589567-06:00"
+    "https://jenesaispop.com/2026/12/21/535637/amaia-cronica-fin-gira-barcelona": {
+      "c": {
+        "artista": "Amaia",
+        "categoria": "anuncio",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://jenesaispop.com/2026/12/21/535644/dleesa-artista-atlanta-critica": {
+      "c": {
+        "artista": "D'Leesa",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://jenesaispop.com/2026/12/21/535650/fallece-frankie-valli": {
+      "c": {
+        "artista": "Frankie Valli",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://jenesaispop.com/2026/12/21/535660/sara-abad-european-girl-critica": {
+      "c": {
+        "artista": "Sara Abad",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://jenesaispop.com/2026/12/21/535669/rihanna-avion-comercial-solidario": {
+      "c": {
+        "artista": "Rihanna",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://jenesaispop.com/2026/12/21/535674/supersubmarina-disco-lista-espana": {
+      "c": {
+        "artista": "Supersubmarina",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://jenesaispop.com/2026/12/21/535680/mvrk-quevedo-singles-espana": {
+      "c": {
+        "artista": "MVRK",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://mondosonoro.com/criticas/cine-series/dune-parte-tres": {
       "c": null,
       "vista": "2026-12-18T12:39:43.761882-06:00"
+    },
+    "https://mondosonoro.com/criticas/conciertos-musica/amaia-concierto-barcelona-palau-sant-jordi": {
+      "c": {
+        "artista": "Amaia",
+        "categoria": "anuncio",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://mondosonoro.com/criticas/conciertos-musica/carino-concierto-barcelona": {
       "c": {
@@ -820,17 +764,6 @@
       },
       "vista": "2026-12-18T12:39:43.761882-06:00"
     },
-    "https://mondosonoro.com/criticas/discos-musica/ultraligera-lapsus": {
-      "c": {
-        "artista": "Ultraligera",
-        "categoria": "otro",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
     "https://mondosonoro.com/criticas/libros-novedades/david-y-claudia-isaac-predouzo": {
       "c": {
         "artista": "Isaac Predouzo",
@@ -846,6 +779,10 @@
       "c": null,
       "vista": "2026-12-19T12:07:54.651748-06:00"
     },
+    "https://mondosonoro.com/entrevistas/la-paloma-entrevista-un-lugar": {
+      "c": null,
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
     "https://mondosonoro.com/entrevistas/non-servium-entrevista": {
       "c": {
         "artista": "Non Servium",
@@ -857,27 +794,16 @@
       },
       "vista": "2026-12-18T12:39:43.761882-06:00"
     },
-    "https://mondosonoro.com/entrevistas/supersubmarina-entrevista": {
+    "https://mondosonoro.com/entrevistas/txopet-galduta": {
       "c": {
-        "artista": "Supersubmarina",
+        "artista": "Txopet",
         "categoria": "anuncio",
         "es_indie_rock": true,
         "fechas_evento": [],
         "relevancia": "general",
         "titulo_lanzamiento": ""
       },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
-    "https://mondosonoro.com/noticias-actualidad-musical/bonier-estreno-videoclip-a-medias": {
-      "c": {
-        "artista": "Bonier",
-        "categoria": "lanzamiento",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": "A Medias"
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://mondosonoro.com/noticias-actualidad-musical/bunbury-sesenta-cumpleanos": {
       "c": {
@@ -890,38 +816,27 @@
       },
       "vista": "2026-12-20T12:10:33.993874-06:00"
     },
-    "https://mondosonoro.com/noticias-actualidad-musical/carolina-durante-festival-barcelona-y-madrid": {
+    "https://mondosonoro.com/noticias-actualidad-musical/declive": {
       "c": {
-        "artista": "Carolina Durante",
+        "artista": "Declive",
         "categoria": "gira",
         "es_indie_rock": true,
         "fechas_evento": [],
         "relevancia": "general",
         "titulo_lanzamiento": ""
       },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
-    "https://mondosonoro.com/noticias-actualidad-musical/estrella-morente-deacon-intermodal": {
+    "https://mondosonoro.com/noticias-actualidad-musical/dropkick-murphys-barcelona": {
       "c": {
-        "artista": "Deacon Blue",
+        "artista": "Dropkick Murphys",
         "categoria": "gira",
         "es_indie_rock": true,
         "fechas_evento": [],
         "relevancia": "general",
         "titulo_lanzamiento": ""
       },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
-    "https://mondosonoro.com/noticias-actualidad-musical/estrenamos-naix-el-dia-de-auc": {
-      "c": {
-        "artista": "Aüc",
-        "categoria": "lanzamiento",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": "Naix el dia"
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://mondosonoro.com/noticias-actualidad-musical/exeria-en-orbita": {
       "c": {
@@ -933,24 +848,6 @@
         "titulo_lanzamiento": "En órbita"
       },
       "vista": "2026-12-20T12:10:33.993874-06:00"
-    },
-    "https://mondosonoro.com/noticias-actualidad-musical/fetus-sala-apolo": {
-      "c": {
-        "artista": "Fetus",
-        "categoria": "gira",
-        "es_indie_rock": true,
-        "fechas_evento": [
-          {
-            "ciudad": "Barcelona",
-            "fecha": "2026-12-17",
-            "pais": "ES",
-            "recinto": "Sala Apolo"
-          }
-        ],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
     },
     "https://mondosonoro.com/noticias-actualidad-musical/inscripciones-premios-independiente": {
       "c": null,
@@ -1008,24 +905,6 @@
       },
       "vista": "2026-12-20T12:10:33.993874-06:00"
     },
-    "https://mondosonoro.com/noticias-actualidad-musical/o-son-do-camino-2027-artistas": {
-      "c": {
-        "artista": "O Son do Camiño",
-        "categoria": "gira",
-        "es_indie_rock": true,
-        "fechas_evento": [
-          {
-            "ciudad": "Santiago de Compostela",
-            "fecha": "2027-06-17",
-            "pais": "ES",
-            "recinto": "Monte do Gozo"
-          }
-        ],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
     "https://mondosonoro.com/noticias-actualidad-musical/sofia-gabanna-barcelona": {
       "c": {
         "artista": "Sofía Gabanna",
@@ -1044,16 +923,16 @@
       },
       "vista": "2026-12-20T12:10:33.993874-06:00"
     },
-    "https://mondosonoro.com/noticias-actualidad-musical/tiburona-ha-llegado-dia": {
+    "https://mondosonoro.com/noticias-actualidad-musical/square-programa-de-conferencias": {
       "c": {
-        "artista": "Tiburona",
-        "categoria": "lanzamiento",
-        "es_indie_rock": true,
+        "artista": "Square",
+        "categoria": "anuncio",
+        "es_indie_rock": false,
         "fechas_evento": [],
         "relevancia": "general",
-        "titulo_lanzamiento": "Ha llegado el día"
+        "titulo_lanzamiento": ""
       },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://mondosonoro.com/noticias-actualidad-musical/tom-morello-bbk-legends-bilbao": {
       "c": {
@@ -1065,6 +944,41 @@
         "titulo_lanzamiento": ""
       },
       "vista": "2026-12-18T12:39:43.761882-06:00"
+    },
+    "https://mondosonoro.com/noticias-actualidad-musical/trentemoller-presentara-su-nuevo-disco-en-barcelona-y-madrid": {
+      "c": {
+        "artista": "Trentemøller",
+        "categoria": "gira",
+        "es_indie_rock": true,
+        "fechas_evento": [
+          {
+            "ciudad": "Barcelona",
+            "fecha": "2027-05-12",
+            "pais": "ES",
+            "recinto": "Apolo"
+          },
+          {
+            "ciudad": "Madrid",
+            "fecha": "2027-05-13",
+            "pais": "ES",
+            "recinto": "Lab / Wagon"
+          }
+        ],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://mondosonoro.com/noticias-actualidad-musical/twisted-teens": {
+      "c": {
+        "artista": "Twisted Teens",
+        "categoria": "gira",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://mondosonoro.com/noticias-actualidad-musical/vecinos-una-escena": {
       "c": {
@@ -1088,27 +1002,38 @@
       },
       "vista": "2026-12-19T12:07:54.651748-06:00"
     },
-    "https://pitchfork.com/story/aphex-twins-authorized-biography-coming-next-year": {
+    "https://pitchfork.com/story/faye-wong-a-phoebe-bridgers-remix-and-more-this-weeks-pitchfork-selects-playlist": {
       "c": {
-        "artista": "Aphex Twin",
-        "categoria": "anuncio",
+        "artista": "Phoebe Bridgers",
+        "categoria": "otro",
         "es_indie_rock": true,
         "fechas_evento": [],
         "relevancia": "general",
         "titulo_lanzamiento": ""
       },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
-    "https://pitchfork.com/story/did-busta-rhymes-really-find-a-secret-j-dilla-and-dangelo-song": {
+    "https://pitchfork.com/story/fievel-is-glauque-break-up": {
       "c": {
-        "artista": "Busta Rhymes",
+        "artista": "Fievel Is Glauque",
+        "categoria": "anuncio",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://pitchfork.com/story/frankie-valli-dies-at-92": {
+      "c": {
+        "artista": "Frankie Valli",
         "categoria": "otro",
         "es_indie_rock": false,
         "fechas_evento": [],
         "relevancia": "general",
         "titulo_lanzamiento": ""
       },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://pitchfork.com/story/justin-timberlake-alleges-childhood-sexual-abuse-by-daycare-worker": {
       "c": null,
@@ -1157,6 +1082,17 @@
         "titulo_lanzamiento": ""
       },
       "vista": "2026-12-18T12:39:43.761882-06:00"
+    },
+    "https://pitchfork.com/story/the-waitresses-chris-butler-gwen-stefani-ripped-off-christmas-wrapping": {
+      "c": {
+        "artista": "The Waitresses",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://pitchfork.com/story/watch-charli-xcx-play-the-last-snl-of-the-year": {
       "c": {
@@ -1232,9 +1168,31 @@
       },
       "vista": "2026-12-20T12:10:33.993874-06:00"
     },
+    "https://sopitas.com/musica/entrevista-prayers-leafar-seyer-nuevo-ep-oraciones": {
+      "c": {
+        "artista": "Prayers",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
     "https://sopitas.com/musica/estudio-la-maldicion-del-baterista-this-is-spinal-tap": {
       "c": null,
       "vista": "2026-12-18T17:15:13.109662-06:00"
+    },
+    "https://sopitas.com/musica/frankie-valli-grandes-momentos-four-seasons": {
+      "c": {
+        "artista": "Frankie Valli",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://sopitas.com/musica/lizzo-demanda-big-freedia-uso-musica-sin-autorizacion": {
       "c": {
@@ -1247,71 +1205,42 @@
       },
       "vista": "2026-12-18T12:39:43.761882-06:00"
     },
-    "https://sopitas.com/musica/madra-salach-rock-folk-irlanda-the-pogues-gurriers": {
+    "https://sopitas.com/musica/michael-bolton-estado-de-salud-cancer": {
       "c": {
-        "artista": "Madra Salach",
-        "categoria": "otro",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
-    "https://sopitas.com/musica/nirvana-mtv-unplugged-kurt-cobain": {
-      "c": {
-        "artista": "Nirvana",
-        "categoria": "otro",
-        "es_indie_rock": true,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-16T19:13:59.944605-06:00"
-    },
-    "https://sopitas.com/musica/prendas-ropa-iconica-historia-musica-michael-jackson-liam-gallagher": {
-      "c": null,
-      "vista": "2026-12-17T17:17:19.081593-06:00"
-    },
-    "https://sopitas.com/musica/scorpions-biopic-wind-of-change-guerra-fria": {
-      "c": {
-        "artista": "Scorpions",
+        "artista": "Michael Bolton",
         "categoria": "otro",
         "es_indie_rock": false,
         "fechas_evento": [],
         "relevancia": "general",
         "titulo_lanzamiento": ""
       },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
-    "https://sopitas.com/musica/steve-jones-sex-pistols-gira-frank-carter": {
+    "https://sopitas.com/musica/muere-frankie-valli-four-seasons": {
       "c": {
-        "artista": "Sex Pistols",
-        "categoria": "anuncio",
-        "es_indie_rock": true,
+        "artista": "Frankie Valli",
+        "categoria": "otro",
+        "es_indie_rock": false,
         "fechas_evento": [],
         "relevancia": "general",
         "titulo_lanzamiento": ""
       },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
-    "https://sopitas.com/musica/vive-latino-espana-2027-cartel-caifanes-fobia": {
+    "https://sopitas.com/musica/prendas-ropa-iconica-historia-musica-michael-jackson-liam-gallagher": {
+      "c": null,
+      "vista": "2026-12-17T17:17:19.081593-06:00"
+    },
+    "https://stereogum.com/2534832/the-number-ones-nicki-minajs-super-freaky-girl/columns/the-number-ones": {
       "c": {
-        "artista": "Caifanes",
-        "categoria": "gira",
-        "es_indie_rock": true,
-        "fechas_evento": [
-          {
-            "ciudad": "Zaragoza",
-            "fecha": "2027-09-03",
-            "pais": "ES",
-            "recinto": "Espacio Expo"
-          }
-        ],
+        "artista": "Nicki Minaj",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
         "relevancia": "general",
         "titulo_lanzamiento": ""
       },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://stereogum.com/2541628/mike-announces-new-album-hang-in-there-it-gets-worse-hear-a-little-more-feat-max-b/music": {
       "c": {
@@ -1323,28 +1252,6 @@
         "titulo_lanzamiento": "hang in there, it gets worse"
       },
       "vista": "2026-12-18T12:39:43.761882-06:00"
-    },
-    "https://stereogum.com/2549459/kelsey-lu-who-knows-where-the-time-goes-sandy-denny-cover/music": {
-      "c": {
-        "artista": "Kelsey Lu",
-        "categoria": "lanzamiento",
-        "es_indie_rock": false,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": "Who Knows Where The Time Goes?"
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
-    },
-    "https://stereogum.com/2549815/disfear-to-return-at-roadburn-2027/news": {
-      "c": {
-        "artista": "Disfear",
-        "categoria": "gira",
-        "es_indie_rock": false,
-        "fechas_evento": [],
-        "relevancia": "general",
-        "titulo_lanzamiento": ""
-      },
-      "vista": "2026-12-17T12:50:44.589567-06:00"
     },
     "https://stereogum.com/2552191/michael-stipe-previews-new-song-im-the-charge-on-new-solo-website/news": {
       "c": {
@@ -1398,6 +1305,17 @@
     "https://stereogum.com/2571311/big-freedia-sues-lizzo-for-copyright-infringement/news": {
       "c": null,
       "vista": "2026-12-18T12:39:43.761882-06:00"
+    },
+    "https://stereogum.com/2571379/the-waitresses-chris-butler-on-christmas-wrapping-copycats-loving-olivia-rodrigo-and-the-royalties-that-bought-jeffrey-dahmers-childhood-home/interviews/qa": {
+      "c": {
+        "artista": "The Waitresses",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     },
     "https://stereogum.com/2571387/petra-1750/music": {
       "c": {
@@ -1579,10 +1497,88 @@
         "titulo_lanzamiento": ""
       },
       "vista": "2026-12-20T16:58:52.900282-06:00"
+    },
+    "https://stereogum.com/2575413/frankie-valli-dead-at-92/news": {
+      "c": {
+        "artista": "Frankie Valli",
+        "categoria": "otro",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://stereogum.com/2575508/how-much-art-announce-debut-ep-public-relations-hear-how-much-art-ii/music": {
+      "c": {
+        "artista": "How Much Art",
+        "categoria": "lanzamiento",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": "Public Relations"
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://stereogum.com/2575515/frank-carter-reunites-with-gallows-following-abbreviated-sex-pistols-farewell/music": {
+      "c": {
+        "artista": "Frank Carter",
+        "categoria": "anuncio",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://stereogum.com/2575573/knifeplay-update-christmas-ep-with-cover-of-theres-always-tomorrow-from-rudolph-the-red-nosed-reindeer/music": {
+      "c": {
+        "artista": "Knifeplay",
+        "categoria": "lanzamiento",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": "Christmas EP"
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://stereogum.com/2575593/petals-of-carrion-announce-debut-album-if-only-once-more-make-it-last-forever-hear-if-only-once-more/music": {
+      "c": {
+        "artista": "Petals Of Carrion",
+        "categoria": "lanzamiento",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": "If Only Once More, Make It Last Forever"
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://stereogum.com/2575640/bask-in-the-low-key-splendor-of-danny-paul-grodys-furniture-music-iii/music": {
+      "c": {
+        "artista": "Danny Paul Grody",
+        "categoria": "lanzamiento",
+        "es_indie_rock": false,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": "Furniture Music III"
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
+    },
+    "https://stereogum.com/2575644/os-mutantes-sergio-dias-announces-retirement-from-performing/news": {
+      "c": {
+        "artista": "Sérgio Dias",
+        "categoria": "anuncio",
+        "es_indie_rock": true,
+        "fechas_evento": [],
+        "relevancia": "general",
+        "titulo_lanzamiento": ""
+      },
+      "vista": "2026-12-21T15:57:29.155140-06:00"
     }
   },
   "claves_publicadas": {
     "adria salas|lanzamiento": "2026-12-16T19:13:59.944605-06:00",
+    "amaia|anuncio": "2026-12-21T15:57:29.155140-06:00",
     "ambulance ltd|lanzamiento": "2026-12-12T04:22:25.953096-06:00",
     "angela huette|lanzamiento": "2026-12-09T22:55:32.374820-06:00",
     "angine de poitrine|gira": "2026-12-12T04:22:25.953096-06:00",
@@ -1615,18 +1611,19 @@
     "cmat|lanzamiento": "2026-12-16T00:54:29.469765-06:00",
     "dakidarria|lanzamiento": "2026-12-11T00:58:56.193960-06:00",
     "damien jurado|gira": "2026-12-11T03:56:27.038552-06:00",
-    "daniele luppi|lanzamiento": "2026-12-06T19:39:55.421442-06:00",
     "david byrne|lanzamiento": "2026-12-18T12:39:43.761882-06:00",
     "dead man s bones|anuncio": "2026-12-19T12:07:54.651748-06:00",
     "dead man s bones|lanzamiento": "2026-12-12T04:22:25.953096-06:00",
     "death from above 1979|lanzamiento": "2026-12-08T18:33:03.645775-06:00",
     "declan mckenna|lanzamiento": "2026-12-15T08:52:45.946293-06:00",
+    "declive|gira": "2026-12-21T15:57:29.155140-06:00",
     "deftones|anuncio": "2026-12-16T19:13:59.944605-06:00",
     "deryck whibley|lanzamiento": "2026-12-16T19:13:59.944605-06:00",
     "diiv|gira": "2026-12-12T04:22:25.953096-06:00",
     "dinosaur jr|lanzamiento": "2026-12-15T08:52:45.946293-06:00",
     "dj seinfeld|lanzamiento": "2026-12-16T03:03:15.462324-06:00",
     "dolder|anuncio": "2026-12-09T22:55:32.374820-06:00",
+    "dropkick murphys|gira": "2026-12-21T15:57:29.155140-06:00",
     "dry cleaning|lanzamiento": "2026-12-16T16:03:57.536517-06:00",
     "dutch uncles|lanzamiento": "2026-12-15T05:12:32.893562-06:00",
     "earthsignchels|lanzamiento": "2026-12-19T12:07:54.651748-06:00",
@@ -1649,7 +1646,6 @@
     "hologramma|lanzamiento": "2026-12-13T02:19:29.766328-06:00",
     "holy wave|gira": "2026-12-15T08:52:45.946293-06:00",
     "hot milk|lanzamiento": "2026-12-10T02:40:28.318629-06:00",
-    "huggy bear|lanzamiento": "2026-12-06T19:39:55.421442-06:00",
     "immersion|lanzamiento": "2026-12-18T17:15:13.109662-06:00",
     "interpol|gira": "2026-12-18T17:15:13.109662-06:00",
     "isaac brock|gira": "2026-12-16T00:54:29.469765-06:00",
@@ -1709,6 +1705,7 @@
     "roberto c meyer|lanzamiento": "2026-12-11T00:58:56.193960-06:00",
     "ruben pozo|gira": "2026-12-11T03:56:27.038552-06:00",
     "samurai|gira": "2026-12-16T19:13:59.944605-06:00",
+    "sergio dias|anuncio": "2026-12-21T15:57:29.155140-06:00",
     "sex pistols|anuncio": "2026-12-17T17:17:19.081593-06:00",
     "shelter|gira": "2026-12-15T08:52:45.946293-06:00",
     "shudder to think|lanzamiento": "2026-12-08T22:28:48.615158-06:00",
@@ -1732,6 +1729,9 @@
     "tnt|lanzamiento": "2026-12-16T16:03:57.536517-06:00",
     "tom morello|gira": "2026-12-18T17:15:13.109662-06:00",
     "tom rasmussen|lanzamiento": "2026-12-10T02:40:28.318629-06:00",
+    "trentemøller|gira": "2026-12-21T15:57:29.155140-06:00",
+    "twisted teens|gira": "2026-12-21T15:57:29.155140-06:00",
+    "txopet|anuncio": "2026-12-21T15:57:29.155140-06:00",
     "underscores|gira": "2026-12-07T21:22:21.080967-06:00",
     "vecinos|lanzamiento": "2026-12-20T12:10:33.993874-06:00",
     "vetusta morla|gira": "2026-12-16T00:54:29.469765-06:00",
@@ -1900,7 +1900,9 @@
     "https://jenesaispop.com/2026/12/18/535565/protomartyr-hotel-usona-critica": "2026-12-18T12:39:43.761882-06:00",
     "https://jenesaispop.com/2026/12/19/535586/la-falta-es-la-rareza-pop-con-la-que-pipiolas-dan-la-sorpresa": "2026-12-19T12:07:54.651748-06:00",
     "https://jenesaispop.com/2026/12/20/535632/rebe-ya-basta-critica": "2026-12-20T12:10:33.993874-06:00",
+    "https://jenesaispop.com/2026/12/21/535637/amaia-cronica-fin-gira-barcelona": "2026-12-21T15:57:29.155140-06:00",
     "https://mondosonoro.com/blog-musica/roberto-c-meyer-antologia": "2026-12-11T00:58:56.193960-06:00",
+    "https://mondosonoro.com/criticas/conciertos-musica/amaia-concierto-barcelona-palau-sant-jordi": "2026-12-21T15:57:29.155140-06:00",
     "https://mondosonoro.com/criticas/conciertos-musica/nine-below-zero-zamora": "2026-11-28T15:35:05.510597-06:00",
     "https://mondosonoro.com/criticas/conciertos-musica/oslo-ovnies-logrono": "2026-11-24T17:23:44.531869-06:00",
     "https://mondosonoro.com/criticas/discos-musica/ashleys-en-el-club": "2026-12-18T12:39:43.761882-06:00",
@@ -1916,6 +1918,7 @@
     "https://mondosonoro.com/entrevistas/rapants-palco": "2026-12-10T02:40:28.318629-06:00",
     "https://mondosonoro.com/entrevistas/sr-chinarro-entrevista-las-fuerzas": "2026-11-25T20:34:11.356807-06:00",
     "https://mondosonoro.com/entrevistas/supersubmarina-entrevista": "2026-12-17T17:17:19.081593-06:00",
+    "https://mondosonoro.com/entrevistas/txopet-galduta": "2026-12-21T15:57:29.155140-06:00",
     "https://mondosonoro.com/entrevistas/zea-mays-egarria": "2026-11-26T20:33:59.724685-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/adria-salas-ano-vendra": "2026-12-16T19:13:59.944605-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/alcala-norte-ruth-y-la-m-o-d-a-festial": "2026-12-04T15:50:22.513880-06:00",
@@ -1929,7 +1932,9 @@
     "https://mondosonoro.com/noticias-actualidad-musical/cartel-2027-mad-cool": "2026-11-27T20:25:06.902613-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/dakidarria-baixo-control": "2026-12-11T00:58:56.193960-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/damien-jurado-alela-diane-gira": "2026-12-11T03:56:27.038552-06:00",
+    "https://mondosonoro.com/noticias-actualidad-musical/declive": "2026-12-21T15:57:29.155140-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/diiv-gira": "2026-12-12T04:22:25.953096-06:00",
+    "https://mondosonoro.com/noticias-actualidad-musical/dropkick-murphys-barcelona": "2026-12-21T15:57:29.155140-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/el-actual-intelligence-tour-de-public-image-ltd-tendra-dos-fechas-espanolas": "2026-11-23T22:32:02.791427-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/estrella-fugaz-mixtape-nirvana": "2026-12-10T02:40:28.318629-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/exeria-en-orbita": "2026-12-20T12:10:33.993874-06:00",
@@ -1977,6 +1982,8 @@
     "https://mondosonoro.com/noticias-actualidad-musical/the-reytons-fechas": "2026-12-07T21:22:21.080967-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/the-sadies-bilbao-logrono-donostia": "2026-12-03T10:19:41.925512-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/tom-morello-bbk-legends-bilbao": "2026-12-18T17:15:13.109662-06:00",
+    "https://mondosonoro.com/noticias-actualidad-musical/trentemoller-presentara-su-nuevo-disco-en-barcelona-y-madrid": "2026-12-21T15:57:29.155140-06:00",
+    "https://mondosonoro.com/noticias-actualidad-musical/twisted-teens": "2026-12-21T15:57:29.155140-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/two-door-cinema-club-itaca": "2026-12-04T20:10:35.747986-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/ultraligera-amplian-gira": "2026-11-25T16:57:38.801443-06:00",
     "https://mondosonoro.com/noticias-actualidad-musical/ultraligera-sold-out-en-barcelona": "2026-12-04T15:50:22.513880-06:00",
@@ -2097,6 +2104,7 @@
     "https://stereogum.com/2571531/immersion-calling-time-on-old-religions/music": "2026-12-18T17:15:13.109662-06:00",
     "https://stereogum.com/2571595/john-maus-releases-first-part-of-mausoleum-compilation/music": "2026-12-18T17:15:13.109662-06:00",
     "https://stereogum.com/2572738/faith-no-more-reunite-for-first-show-in-more-than-a-decade/news": "2026-12-19T12:07:54.651748-06:00",
-    "https://stereogum.com/2572852/parquet-courts-play-first-show-in-over-four-years/news": "2026-12-19T16:40:22.441068-06:00"
+    "https://stereogum.com/2572852/parquet-courts-play-first-show-in-over-four-years/news": "2026-12-19T16:40:22.441068-06:00",
+    "https://stereogum.com/2575644/os-mutantes-sergio-dias-announces-retirement-from-performing/news": "2026-12-21T15:57:29.155140-06:00"
   }
 }
