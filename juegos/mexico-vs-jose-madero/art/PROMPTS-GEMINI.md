@@ -332,7 +332,8 @@ FORMATO: imagen horizontal 3:2, panorámica, que se pueda recorrer de izquierda 
 
 ---
 
-## 0h. ⭐ PRIORIDAD v12 · Mundo 4 «Psalmos», la catedral de vidrieras (23 dic 2026)
+## 0h. ❌ DESCARTADO · Mundo 4 «Psalmos», la catedral de vidrieras (23 dic 2026): no generar
+> *Psalmos* ya se publicó con otro diseño (spec §3.0f T). Estos prompts no se usan.
 
 Mientras no lleguen, el juego usa sprites hechos por código. Diseño aprobado por el usuario: spec §3.0f S. Mundo de acción, color azul.
 
@@ -591,7 +592,7 @@ Las referencias salen de canciones, portadas y conceptos verificados (ver `specs
 - `w3-recuerdo.png` — **Recuerdo**: foto polaroid viva con una imagen borrosa de un atardecer, mirada triste, bracitos. ATAQUE: abraza (te arrastra). Tamaño 75 %.
 - `w3-maldita-rueda.png` — **Maldita Rueda**: rueda de madera vieja con cara enfadada. RODAR ×4 en lugar de CAMINAR. Tamaño 70 %.
 
-### Mundo 4 · PSALMOS (azul, 2019) — **los prompts vigentes están en §0h**
+### Mundo 4 · PSALMOS (azul, 2019): ya publicado (spec §3.0f T); §0h está descartado
 - `w4-codependientes.png` — **Codependientes**: pareja de figuritas chibi genéricas (chico y chica, ropa azul) unidas por una cadena dorada en las muñecas. Todas las poses son de los dos juntos. Tamaño 90 %.
 - `w4-chambelan.png` — **Chambelán**: joven con traje de chambelán (chaqueta con charreteras, guantes blancos). CAMINAR = paso de vals ×4. Tamaño 95 %.
 - `w4-sombra.png` — **Sombra suelta**: silueta negra de una persona con ojos blancos brillantes. Mismas poses que Pepe (correr y saltar) para imitarle. Tamaño 100 %.

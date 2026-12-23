@@ -18,9 +18,8 @@ import { drawRecuerdo, drawThought } from './draw-historia.js';
 import { drawNocheEnemy, drawMaskBoss, drawMaskEyes, drawDarkness, drawMascara, drawLunaPiece, drawAceite } from './draw-noche.js';
 import { panOffset } from './backdrop.js';
 import { drawAlbaWorld, drawAlbaPepe, drawAlbaOverlay, drawAlbaHud, drawSolPiece, drawLuz } from './draw-alba.js';
-import { drawPsalmosWorld, drawChambelan, drawCodependientes, drawCamisa, drawCaptura, drawCandelabroHook, drawVidrieraPiece, drawSombraBoss } from './draw-psalmos.js';
+import { drawPsalmosWorld, drawChambelan, drawCodependientes, drawCamisa, drawCaptura, drawCorreasPepe, drawCandelabroHook, drawVidrieraPiece, drawSombraBoss } from './draw-psalmos.js';
 import { PSALMOS_META, PSALMOS_PNG } from '../data/psalmos-atlas.js';
-import { CAMISA_META, CAMISA_PNG } from '../data/camisa-atlas.js';
 
 const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 const rect = (g, c, x, y, w, h) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
@@ -77,7 +76,6 @@ function sheets() {
   // v12 fase 2 · Psalmos: atlas nb3 compartido, una vista por personaje/props.
   const psalmosImg = loadImage(PSALMOS_PNG);
   for (const id of ['sombra', 'chambelan', 'codependientes', 'jefe', 'props']) SHEETS[id] = { img: psalmosImg, meta: PSALMOS_META[id] };
-  SHEETS.camisa = mk(CAMISA_PNG, CAMISA_META); // camisa de fuerza (Padre Nuestro)
   // allSettled: un decode fallido (WebView Android) nunca debe congelar el arranque.
   SHEETS.ready = Promise.allSettled(['pepe', 'foes', 'traidor', 'boss', 'rumor', 'costumes', 'murcielago', 'fantasma', 'enmascarado', 'gigante', 'sombra'].map((k) => SHEETS[k].img.decode()));
   return SHEETS;
@@ -403,15 +401,12 @@ export function drawWorld(ctx, g, art, camX, t, levelId = '', opts = {}) {
     if (blink && !flashes) ctx.globalAlpha = 0.55;
     if (p.frozen > 0) ctx.filter = 'brightness(1.7) saturate(0.4)';
     if (!(g.alba && drawAlbaPepe(ctx, g, t, p.x + p.w / 2, p.y + p.h, p.facing < 0))) {
-      // Atrapado por la camisa: Pepe forcejea de lado a lado dentro de la camisa blanca.
+      // Atrapado por las correas (v13.1): Pepe forcejea de lado a lado, envuelto en correas de sombra.
       const forcejeo = g.captura ? Math.round(Math.sin(t * 26) * 3) : 0;
       drawPepe(ctx, g, art, t, p.x + p.w / 2 + forcejeo, p.y + p.h, p.facing < 0);
       if (g.captura) {
         const cx = p.x + p.w / 2 + forcejeo, feet = p.y + p.h;
-        rect(ctx, '#e8e4da', cx - 11, feet - 34, 22, 24);
-        rect(ctx, '#b9b4a4', cx - 11, feet - 27, 22, 3);
-        rect(ctx, '#b9b4a4', cx - 11, feet - 18, 22, 3);
-        rect(ctx, '#8a8474', cx - 2, feet - 34, 4, 24);
+        drawCorreasPepe(ctx, cx, feet, t);
       }
       if (opts.navidad) drawXmasHat(ctx, p.x + p.w / 2, p.y + p.h, p.facing < 0, { gray: !!th.gray, crouch: p.crouch });   // v11
     }
@@ -611,7 +606,7 @@ export function drawHud(ctx, g, levelName = '', t = 0, art = null, opts = {}) {
     text(ctx, clock(g.time), 124, 5, { color: '#b9c0d0' });
   }
   text(ctx, levelName, W - 6, 5, { align: 'right', color: '#ffcf7a' });
-  if (g.captura) drawCaptura(ctx, g, t); // minijuego de escape de la camisa
+  if (g.captura) drawCaptura(ctx, g, t, { camY: opts.camY, flashes: opts.flashes }); // minijuego de escape de las correas
   // Ovación: barra que carga el Solo de guitarra (no en el paseo de Alba).
   const full = g.ovacion >= OVATION.max;
   if (!g.alba) {
@@ -730,6 +725,11 @@ export function drawCard(ctx, card, art, t) {
   if (Math.floor(t * 2) % 2 === 0) text(ctx, 'PULSA A PARA SEGUIR', W / 2, 190, { align: 'center' });
 }
 
+// Texto del game over según el mundo (v13.1: Psalmos tiene el suyo; no hay Titulares ahí).
+export function gameOverLines(g) {
+  return g.psalmos ? ['LA OSCURIDAD', 'GANÓ ESTA VEZ…'] : ['LOS TITULARES', 'GANARON ESTA VEZ…'];
+}
+
 export function drawEnd(ctx, g, best, art, t = 0, info = {}) {
   ctx.fillStyle = 'rgba(18,4,10,0.85)'; ctx.fillRect(0, 0, W, H);
   if (g.status === 'won') {
@@ -740,8 +740,7 @@ export function drawEnd(ctx, g, best, art, t = 0, info = {}) {
     (info.lines ?? []).forEach((l, i) => text(ctx, l, W / 2, 140 + i * 11, { align: 'center', color: '#ff9a5a' }));
   } else {
     if (art) sprite(ctx, art.pepe, 'ko1', W / 2, 70);
-    text(ctx, 'LOS TITULARES', W / 2, 84, { scale: 2, align: 'center', color: '#ff5a4f' });
-    text(ctx, 'GANARON ESTA VEZ…', W / 2, 106, { scale: 2, align: 'center', color: '#ff5a4f' });
+    gameOverLines(g).forEach((l, i) => text(ctx, l, W / 2, 84 + i * 22, { scale: 2, align: 'center', color: '#ff5a4f' }));
     text(ctx, 'A: REPETIR EL NIVEL · B: AL MUSEO', W / 2, 134, { align: 'center', color: '#b9c0d0' });
   }
   text(ctx, g.status === 'won' ? 'PULSA A PARA VOLVER AL MUSEO' : '', W / 2, 180, { align: 'center' });

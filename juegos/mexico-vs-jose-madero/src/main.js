@@ -436,7 +436,7 @@ function frame(now) {
     drawWorld(ctx, game, art, camX, t, L.id, vis);
     if (game.intro) drawIntro(ctx, game, camX, t, vis);
     else {
-      noteZones = drawHud(ctx, game, `${L.id} ${L.name}`, t, art, { notas: opt.notas }) || {};
+      noteZones = drawHud(ctx, game, `${L.id} ${L.name}`, t, art, { notas: opt.notas, camY, flashes: opt.flashes }) || {};
       if (xmas) drawGarland(ctx, t, { gray: !!art.theme?.gray, flashes: opt.flashes });   // v11
     }
     if (screen === 'victory') drawVictory(ctx, game, camX, screenT, opt.flashes);

@@ -160,7 +160,7 @@
 - [x] NV3 🎨 Nieve, guirnalda (con color y gris; sin parpadeo sin destellos), gorro (sin bufanda, para no tapar el pañuelo oficial), árbol del Museo y rótulo de portada
 - [x] NV4 🧪 Navegador: activo en diciembre y apagado en junio; con la opción en NO no se dibuja; sin errores
 
-## Fase 3b — v12 · Mundo 4 «Psalmos», catedral de vidrieras (§3.0f S; 🧪 primero)
+## Fase 3b-bis — ❌ borrador descartado de *Psalmos* «catedral de vidrieras» (§3.0f S): no se implementó; solo queda «El campanero», sin colocar
 - [x] PS0 Spec (borrador) con datos verificados (PS1–PS6), descartados y 🟡
 - [x] PS0b El usuario aprueba el borrador (23 dic 2026); 4-2 en zigzag
 - [ ] PS1 🧪 `psalmos.js`: rayos `w` (ciclo de 6 s), puentes `v` sólidos solo en la luz (aviso de 0,5 s), sombras golpeables solo en la luz
@@ -172,6 +172,15 @@
 - [x] PS8 🧪 Minijuego «El campanero» (`campanero.js`): melodía con semilla, rondas, fallo, aceleración, premios (♥ en 3, Ovación en 5, gana en 8), salir y récord
 - [~] PS8b 🎨 ✅ pantalla del campanero, campanas en el audio, apertura de prueba (`__jmv.campanero()`) y navegador (teclado y táctil) · ⏳ colocarlo en 4-2 (`m`) al construir el nivel
 - [ ] PS7 Integración: `WORLD_DATA.psalmos`, quitar `soon`, 🎧 *Psalmos*, Museo (Vitral azul) y publicación
+
+## Fase 3c — v13.1 · Arreglos de la camisa / «Las correas» del 4-2 (§3.0f T; 🧪 primero)
+- [x] CF0 Revisión en navegador (compu y celular) con capturas, y spec
+- [x] CF1 🧪 Escape: 5 s, desgaste 0,12/s; libre a 2 alternancias/s, atrapado sin alternar
+- [x] CF2 🧪 4-2: Codependientes lejos del inicio (quieto 8 s = 3 corazones)
+- [x] CF3 🧪 Textos sin voseo; game over de Psalmos «LA OSCURIDAD GANÓ ESTA VEZ…»
+- [x] CF4 🎨 Correas de sombra por código (enemigo, aturdidas y envolviendo a Pepe); sin atlas `camisa`
+- [x] CF5 🎨 Panel compacto fuera de la zona de Pepe; título sin parpadeo sin destellos (≤ 3/s con destellos)
+- [ ] CF6 Capturas de antes y después, compilar y publicar con PR
 
 ## Fase 3 — Mundos 2–8 + epílogo (para cada uno: 🧪 enemigos · 🧪 jefe · 🎨 nivel · 🧪 repetición)
 - [~] W2 Noche (v7, pendiente de visto bueno de textos y jefe) · W3 Alba (§3.0f Q, Fase 3a) · W4 Psalmos ✅ jugable entero (v12/v13, ver Fase 3b) · W5 Giallo · W6 Aurora · W7 Sarajevo · W8 Querido…

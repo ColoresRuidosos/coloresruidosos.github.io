@@ -825,7 +825,9 @@ Los datos siguen siendo los aprobados (D1–D20, §3.0e) y en orden cronológico
   - la opción, y los navegadores en diciembre y en junio.
   - En los tests de navegador antiguos se fija la fecha en junio con `window.__JMV_FECHA`, para que no cambien según el mes en que se corran.
 
-#### S. v12 · Mundo 4 «Psalmos»: la catedral de vidrieras (W4; decisiones del usuario, 11 dic 2026) ✅ aprobado el 23 dic 2026
+#### S. ~~v12 · Mundo 4 «Psalmos»: la catedral de vidrieras~~ ❌ DESCARTADO (23 dic 2026)
+> Este borrador se escribió en otra sesión mientras *Psalmos* ya se construía y publicaba con otro diseño (§T). No se implementó. Se conserva solo como referencia. Del borrador queda el **minijuego «El campanero»** (`src/game/campanero.js`, con sus tests): está disponible, pero no se ha colocado en ningún nivel.
+
 **Decidido por el usuario:** mundo de **acción** (vuelven el daño, los corazones y el jefe) con la idea **«Catedral y vidrieras»**. Color del mundo: **azul** (§3.0, fila 4).
 
 **Visión.**
@@ -925,6 +927,38 @@ Los datos siguen siendo los aprobados (D1–D20, §3.0e) y en orden cronológico
 **Riesgos.**
 - **4-2 en zigzag** (decidido): sin cambios en el motor. La subida se siente con plataformas escalonadas, vigas y el fondo del campanario.
 - **Pocos datos sólidos (6):** se reparten entre Titulares y tarjetas sin repetir. Los contactos de confianza pueden ayudar con los 🟡.
+
+#### T. Mundo 4 «Psalmos» tal como está publicado (v12/v13, 15 dic 2026) y arreglos v13.1 (23 dic 2026)
+**Lo publicado** (detalle en `tasks.md`, Fase 3b, y en `CONTEXTO.md` §0.2):
+- Ascenso vertical por una catedral azul (cámara Y), con la sombra de Pepe copiándolo con 0,8 s de retraso.
+- **4-1 «La Nave»:** la sombra aliada pisa placas y abre rejas.
+- **4-2 «El Coro»:** la sombra empuja y copia el micrófono. Enemigos Chambelán y Codependientes, y la camisa de fuerza con su minijuego de escape (v14 en el código).
+- **4-3 «La Esquina»:** jefa La Sombra, de acción suave. Se la guía a la luz y la campana abre los haces; al final se funde con Pepe y da la pieza Vidriera.
+
+**Arreglos v13.1** (revisión del 23 dic 2026, aprobados por el usuario):
+1. **El enemigo deja de ser una persona.** La «camisa de fuerza» (figura humana despeinada, con un recorte suelto del atlas) se leía como un paciente psiquiátrico, contra la regla «no convertir trastornos mentales en enemigos» (CONTEXTO §1).
+   - Pasa a ser **«LAS CORREAS»**: un nudo de correas de sombra azul oscuro con hebillas de metal, sin cara ni cuerpo humano. Avanza a tumbos y, al atraparte, sus correas envuelven a Pepe.
+   - Se dibuja por código; el atlas `camisa` deja de usarse.
+   - En el código sigue llamándose `camisa` (tile `k`) para no romper niveles ni guardados.
+2. **El panel de escape ya no tapa a Pepe.** Es más pequeño (unos 170 × 42 px) y se coloca en la mitad de la pantalla donde **no** está Pepe: abajo si Pepe está arriba, y arriba (bajo el marcador) si está abajo.
+3. **Pepe atrapado:** las correas se dibujan alrededor de su pecho y sus brazos (bandas oscuras con contorno y hebillas), no rectángulos planos.
+4. **Textos en español de México:**
+   - el panel dice «¡ALTERNA ◀ ▶ PARA SOLTARTE!» y «LAS CORREAS APRIETAN…»;
+   - al atraparte: «¡LAS CORREAS TE ATRAPARON!»;
+   - cartel del nivel: «LAS CORREAS DE SOMBRA / TE QUIEREN ATRAPAR. / SI TE AGARRAN: ALTERNA / IZQUIERDA Y DERECHA.»
+5. **Parpadeo:** con **Destellos: NO**, el título del panel no parpadea. Con SÍ, cambia como mucho 3 veces por segundo (antes, 5).
+6. **Game over propio de *Psalmos*:** «LA OSCURIDAD / GANÓ ESTA VEZ…», en lugar del texto de *Carmesí* («LOS TITULARES GANARON…»).
+7. **Inicio del 4-2 más justo:** los Codependientes ya no llegan al punto de inicio. Quieto 8 s al empezar, Pepe conserva sus 3 corazones.
+8. **Escape afinado al ritmo previsto:** 8 alternancias, con **5 s** de límite y una barra que baja más despacio (0,12 por segundo). A 2 alternancias por segundo te sueltas; sin alternar, no.
+
+**Pruebas:** `tests/v14-camisa.test.js`, actualizado:
+- escape a 2 por segundo y fallo sin alternar;
+- el 4-2 quieto 8 s sin perder corazones;
+- textos sin voseo;
+- panel fuera de la zona de Pepe;
+- el título no parpadea sin destellos;
+- el game over de *Psalmos*;
+- las correas se dibujan por código, sin atlas.
 
 ### 3.1b Jugabilidad: mismos controles, un giro por mundo
 Controles comunes: **correr, saltar, micrófono** (lanzar y recoger; en el aire sirve para engancharse a ganchos). Cada mundo añade **una** mecánica:
