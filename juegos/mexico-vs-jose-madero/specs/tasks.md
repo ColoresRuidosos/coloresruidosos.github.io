@@ -162,13 +162,13 @@
 
 ## Fase 3b — v12 · Mundo 4 «Psalmos», catedral de vidrieras (§3.0f S; 🧪 primero)
 - [x] PS0 Spec (borrador) con datos verificados (PS1–PS6), descartados y 🟡
-- [ ] PS0b ⏳ El usuario aprueba el borrador (niveles, enemigos, jefe y recuerdo)
+- [x] PS0b El usuario aprueba el borrador (23 dic 2026); 4-2 en zigzag
 - [ ] PS1 🧪 `psalmos.js`: rayos `w` (ciclo de 6 s), puentes `v` sólidos solo en la luz (aviso de 0,5 s), sombras golpeables solo en la luz
 - [ ] PS2 🧪 Enemigos: feligrés de sombra `Y`, gárgola `g`, campana `c`, cirio `y`
 - [ ] PS3 🧪 Jefe «Codependientes» `k` (3 fases, 8 golpes, se sueltan) y bot que lo vence
-- [ ] PS4 🧪 Cámara vertical para 4-2 (o zigzag horizontal si se complica)
+- [x] PS4 ~~Cámara vertical~~ → 4-2 en zigzag con la cámara de siempre (decisión del usuario)
 - [ ] PS5 🎨 Niveles 4-1, 4-2 y 4-3 (`levels_world4.py` → `world4.js`) y bot que los termina
-- [ ] PS6 🎨 Historia, datos, escenas y arte (prompts §0h, versiones por código mientras tanto)
+- [~] PS6 🎨 ✅ prompts §0h · ⏳ historia, datos, escenas y arte (versiones por código mientras tanto)
 - [x] PS8 🧪 Minijuego «El campanero» (`campanero.js`): melodía con semilla, rondas, fallo, aceleración, premios (♥ en 3, Ovación en 5, gana en 8), salir y récord
 - [~] PS8b 🎨 ✅ pantalla del campanero, campanas en el audio, apertura de prueba (`__jmv.campanero()`) y navegador (teclado y táctil) · ⏳ colocarlo en 4-2 (`m`) al construir el nivel
 - [ ] PS7 Integración: `WORLD_DATA.psalmos`, quitar `soon`, 🎧 *Psalmos*, Museo (Vitral azul) y publicación

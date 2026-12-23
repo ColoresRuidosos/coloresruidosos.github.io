@@ -825,7 +825,7 @@ Los datos siguen siendo los aprobados (D1–D20, §3.0e) y en orden cronológico
   - la opción, y los navegadores en diciembre y en junio.
   - En los tests de navegador antiguos se fija la fecha en junio con `window.__JMV_FECHA`, para que no cambien según el mes en que se corran.
 
-#### S. v12 · Mundo 4 «Psalmos»: la catedral de vidrieras (W4; decisiones del usuario, 11 dic 2026) ⏳ borrador para aprobar
+#### S. v12 · Mundo 4 «Psalmos»: la catedral de vidrieras (W4; decisiones del usuario, 11 dic 2026) ✅ aprobado el 23 dic 2026
 **Decidido por el usuario:** mundo de **acción** (vuelven el daño, los corazones y el jefe) con la idea **«Catedral y vidrieras»**. Color del mundo: **azul** (§3.0, fila 4).
 
 **Visión.**
@@ -838,7 +838,7 @@ Los datos siguen siendo los aprobados (D1–D20, §3.0e) y en orden cronológico
 | Nivel | Nombre | Escenario | Lo nuevo |
 |---|---|---|---|
 | 4-1 | LAMENTABLE | La nave central, horizontal | Rayos de luz que barren despacio; puentes de cristal `v` que solo son sólidos dentro de un rayo |
-| 4-2 | PADRE NUESTRO | El campanario, **vertical**: se sube | Cámara vertical (trabajo nuevo del motor, §S.riesgos); campanas que lanzan ondas |
+| 4-2 | PADRE NUESTRO | El campanario: se sube **en zigzag** (decisión del usuario, 23 dic 2026) | Escaleras y vigas que suben de izquierda a derecha con la cámara horizontal de siempre; campanas que lanzan ondas; arriba, «El campanero» |
 | 4-3 | IMPOSIBLE | El rosetón, arena del jefe | Jefe «Codependientes» |
 
 **Mecánicas.**
@@ -913,7 +913,7 @@ Los datos siguen siendo los aprobados (D1–D20, §3.0e) y en orden cronológico
 - jefe (2 figuras de vitral y la cadena);
 - 4 enemigos;
 - 4 viñetas de escena.
-- Prompts en `art/PROMPTS-GEMINI.md` §0h (en la siguiente vuelta).
+- Prompts en `art/PROMPTS-GEMINI.md` §0h.
 - Mientras llegan, se ven versiones por código.
 
 **Otros.**
@@ -923,7 +923,7 @@ Los datos siguen siendo los aprobados (D1–D20, §3.0e) y en orden cronológico
 - **Ritmo de salida:** «un disco cada 2 semanas» (lo que anunció el reel).
 
 **Riesgos.**
-- **Cámara vertical en 4-2:** es un cambio del motor (`camera.js`, el dibujo con `camY`, el fondo vertical y la oscuridad no aplica). Si se complica, 4-2 se hace en zigzag horizontal ascendente.
+- **4-2 en zigzag** (decidido): sin cambios en el motor. La subida se siente con plataformas escalonadas, vigas y el fondo del campanario.
 - **Pocos datos sólidos (6):** se reparten entre Titulares y tarjetas sin repetir. Los contactos de confianza pueden ayudar con los 🟡.
 
 ### 3.1b Jugabilidad: mismos controles, un giro por mundo
