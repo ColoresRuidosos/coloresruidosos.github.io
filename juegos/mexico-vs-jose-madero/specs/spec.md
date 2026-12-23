@@ -825,6 +825,141 @@ Los datos siguen siendo los aprobados (D1–D20, §3.0e) y en orden cronológico
   - la opción, y los navegadores en diciembre y en junio.
   - En los tests de navegador antiguos se fija la fecha en junio con `window.__JMV_FECHA`, para que no cambien según el mes en que se corran.
 
+#### S. ~~v12 · Mundo 4 «Psalmos»: la catedral de vidrieras~~ ❌ DESCARTADO (23 dic 2026)
+> Este borrador se escribió en otra sesión mientras *Psalmos* ya se construía y publicaba con otro diseño (§T). No se implementó. Se conserva solo como referencia. Del borrador queda el **minijuego «El campanero»** (`src/game/campanero.js`, con sus tests): está disponible, pero no se ha colocado en ningún nivel.
+
+**Decidido por el usuario:** mundo de **acción** (vuelven el daño, los corazones y el jefe) con la idea **«Catedral y vidrieras»**. Color del mundo: **azul** (§3.0, fila 4).
+
+**Visión.**
+- Pepe entra en una catedral de vidrieras azules.
+- La luz que atraviesa los vitrales es la que abre el camino: **en la luz aparecen los puentes de cristal y las sombras se pueden vencer; fuera de ella, no**.
+- El jefe, «Codependientes», son dos figuras de vitral unidas por una cadena. Lo inspira el título de la canción, no las personas que la cantan. Para vencerlas hay que separarlas, y al final **se sueltan**: no mueren.
+- Es ficción del juego. Los datos reales van aparte, con su fuente.
+
+**Niveles** (nombres tomados de títulos de canciones verificados del disco; §S.datos):
+| Nivel | Nombre | Escenario | Lo nuevo |
+|---|---|---|---|
+| 4-1 | LAMENTABLE | La nave central, horizontal | Rayos de luz que barren despacio; puentes de cristal `v` que solo son sólidos dentro de un rayo |
+| 4-2 | PADRE NUESTRO | El campanario: se sube **en zigzag** (decisión del usuario, 23 dic 2026) | Escaleras y vigas que suben de izquierda a derecha con la cámara horizontal de siempre; campanas que lanzan ondas; arriba, «El campanero» |
+| 4-3 | IMPOSIBLE | El rosetón, arena del jefe | Jefe «Codependientes» |
+
+**Mecánicas.**
+- **Rayos de luz `w`:**
+  - cada ventana marcada con `w` proyecta un rayo de unos 32 px de ancho que se mueve de lado a lado en un ciclo de 6 s;
+  - el rayo es claro y se distingue bien (no depende del color) y no parpadea;
+  - con **Destellos: NO**, el rayo se dibuja sin brillo animado.
+- **Puentes de cristal `v`:** son sólidos solo mientras un rayo los toca. Cuando la luz se va, avisan 0,5 s antes de desaparecer (se agrietan).
+- **Sombras:** los enemigos de sombra solo reciben golpes dentro de la luz. Fuera de ella, el micrófono los atraviesa.
+
+**Enemigos** (originales; nada de marcas ni personajes de terceros):
+| Tile | Enemigo | Comportamiento |
+|---|---|---|
+| `Y` | **Feligrés de sombra** | Camina y te sigue; solo se le golpea dentro de un rayo |
+| `g` | **Gárgola** | Estatua quieta que despierta al acercarte y planea en picada |
+| `c` | **Campana** | Colgada; toca cada 3 s y lanza una onda que empuja (no hace daño en asistido) |
+| `y` | **Cirio** | Llama que salta de vela en vela |
+
+**Jefe «Codependientes»** (tile `k`; 8 golpes en total):
+1. Las dos figuras se mueven juntas y una protege a la otra. Solo recibe golpes la que queda dentro del rayo.
+2. La cadena se tensa: tirones que arrastran a Pepe. Se salta la cadena cuando avisa.
+3. La cadena se rompe con el último golpe de la fase 2. Cada figura va por su lado, más lenta y sin protegerse.
+- **Final:** las dos figuras se sueltan y se van cada una por su lado. Pepe celebra.
+- **Pieza que se gana:** «Vitral azul», para la exposición del Museo.
+
+**Minijuego «El campanero»** (pedido del usuario, 11 dic 2026; va **dentro del nivel 4-2**, en el campanario, como la feria de *Alba*):
+- **Cómo se entra:** en lo alto del campanario hay una cuerda de campanas (tile `m`). Pepe se para junto a ella y pulsa **B**. Se puede seguir de largo sin jugar.
+- **Cómo se juega:** las **4 campanas** tocan una melodía corta. Luego hay que repetirla en el mismo orden.
+  - Cada ronda acertada suma una nota y acelera un poco: la nota dura de 0,60 s a un mínimo de 0,28 s.
+  - Se gana al completar la **ronda 8**.
+  - Al fallar suena «¡DESAFINASTE!» y el minijuego termina. **No se pierden corazones.**
+- **Controles:** los 4 botones del juego, uno por campana: ◀ ← (1) · ▶ → (2) · B X (3) · A Z (4). En pantalla se ve qué botón toca cada campana. **★ / C** sale del minijuego.
+- **Premios:**
+  - ronda 3 completada: **+1 corazón** (hasta el máximo);
+  - ronda 5: **Ovación llena**;
+  - ronda 8: además, **«¡CAMPANERO MAYOR!»** y la Ovación llena.
+  - Récord propio guardado (`save.data.campanero`).
+- **Música:** las melodías se sortean de una escala de 4 notas (do, mi, sol y do agudo), así que son **originales**, sin canciones de nadie.
+- **Accesibilidad:**
+  - la campana que suena se ilumina, se balancea y muestra su número, así que se juega igual sin sonido;
+  - con **Destellos: NO** se ilumina fija, sin brillo;
+  - no hay tiempo límite para responder.
+- **Pruebas:** melodías deterministas con semilla, aciertos, fallo, aceleración con tope, premios por ronda, salir con ★ y el récord.
+
+**Historia** (ficción, mismo formato que los otros mundos):
+- **Escena de entrada:** Pepe llega a una catedral azul y la luz entra por los vitrales.
+- **Recuerdo recuperado** (2019), título «SOLTAR»:
+  > «PSALMOS, 2019. / ME ACUERDO: HAY QUE SABER SOLTAR / PARA SEGUIR CANTANDO.»
+- ⏳ Los carteles de cada nivel, los pensamientos y los textos de las escenas se escriben para tu aprobación en la siguiente vuelta.
+
+**Datos verificados (✅ 2 fuentes con enlace, 11 dic 2026)** para los Titulares y el «¿Sabías que…?»:
+| ID | Dato | Fuentes |
+|---|---|---|
+| PS1 | *Psalmos* (2019) es el cuarto disco de estudio de José Madero | https://zetatijuana.com/2019/09/psalmos-es-una-fusion-de-espiritualidad-y-desamor-jose-madero/ · https://www.sanborns.com.mx/producto/310413/undefined |
+| PS2 | «Codependientes» es un dueto con la cantante chilena Cami | https://zetatijuana.com/2019/09/psalmos-es-una-fusion-de-espiritualidad-y-desamor-jose-madero/ · https://acordes.lacuerda.net/jose_madero/codependientes.shtml |
+| PS3 | *Psalmos* tiene 12 canciones | https://music.apple.com/ca/album/psalmos/1478927921 · https://www.walmart.com.mx/ip/musical/00060250822875 · https://www.discogs.com/release/14829324-Jos%C3%A9-Madero-Psalmos- |
+| PS4 | Abre con «Lamentable» y cierra con «Imposible» | https://music.apple.com/ca/album/psalmos/1478927921 · https://www.cifraclub.com/jose-madero/discografia/psalmos-2019/ |
+| PS5 | Salió con EMI / Universal Music México | https://music.apple.com/ca/album/psalmos/1478927921 · https://www.qobuz.com/be-fr/interpreter/jose-madero/435696 |
+| PS6 | Se le describe como uno de sus discos más personales | https://www.milenio.com/cultura/laberinto/jose-madero-dara-concierto-instagram-live · https://www.sopitas.com/?p=1256250 |
+
+- **❌ Descartado:** el día exacto de salida. Apple Music, Qobuz y Sanborns dicen 6 de septiembre de 2019; AllMusic, 16 de septiembre. En pantalla, solo «2019».
+- **🟡 En espera** (1 fuente; no sale en pantalla):
+  - «Fusión de espiritualidad y desamor» y que el título remite a los Salmos (Zeta Tijuana);
+  - adelantó la salida por amenazas de filtración (El Universal);
+  - la idea original sobre Peter Pan;
+  - cuatro sencillos (La Jornada);
+  - n.º 1 en México;
+  - la descripción de la portada (figura en posición fetal en una esquina): no se encontró ninguna fuente, así que **el mundo no evoca esa portada** hasta confirmarla.
+
+**Arte** (como en *Noche* y *Alba*: fondos e ilustraciones de ChatGPT o Gemini que pide el usuario, y sprites por código de respaldo):
+- 3 fondos panorámicos de 224 px de alto: nave, campanario (vertical) y rosetón;
+- jefe (2 figuras de vitral y la cadena);
+- 4 enemigos;
+- 4 viñetas de escena.
+- Prompts en `art/PROMPTS-GEMINI.md` §0h.
+- Mientras llegan, se ven versiones por código.
+
+**Otros.**
+- **Traje automático del mundo:** clásico, salvo que el usuario quiera uno nuevo.
+- **Escuchar el disco:** el botón 🎧 suma *Psalmos* (§3.0f P).
+- **Música:** original y por código.
+- **Ritmo de salida:** «un disco cada 2 semanas» (lo que anunció el reel).
+
+**Riesgos.**
+- **4-2 en zigzag** (decidido): sin cambios en el motor. La subida se siente con plataformas escalonadas, vigas y el fondo del campanario.
+- **Pocos datos sólidos (6):** se reparten entre Titulares y tarjetas sin repetir. Los contactos de confianza pueden ayudar con los 🟡.
+
+#### T. Mundo 4 «Psalmos» tal como está publicado (v12/v13, 15 dic 2026) y arreglos v13.1 (23 dic 2026)
+**Lo publicado** (detalle en `tasks.md`, Fase 3b, y en `CONTEXTO.md` §0.2):
+- Ascenso vertical por una catedral azul (cámara Y), con la sombra de Pepe copiándolo con 0,8 s de retraso.
+- **4-1 «La Nave»:** la sombra aliada pisa placas y abre rejas.
+- **4-2 «El Coro»:** la sombra empuja y copia el micrófono. Enemigos Chambelán y Codependientes, y la camisa de fuerza con su minijuego de escape (v14 en el código).
+- **4-3 «La Esquina»:** jefa La Sombra, de acción suave. Se la guía a la luz y la campana abre los haces; al final se funde con Pepe y da la pieza Vidriera.
+
+**Arreglos v13.1** (revisión del 23 dic 2026, aprobados por el usuario):
+1. **El enemigo deja de ser una persona.** La «camisa de fuerza» (figura humana despeinada, con un recorte suelto del atlas) se leía como un paciente psiquiátrico, contra la regla «no convertir trastornos mentales en enemigos» (CONTEXTO §1).
+   - Pasa a ser **«LAS CORREAS»**: un nudo de correas de sombra azul oscuro con hebillas de metal, sin cara ni cuerpo humano. Avanza a tumbos y, al atraparte, sus correas envuelven a Pepe.
+   - Se dibuja por código; el atlas `camisa` deja de usarse.
+   - En el código sigue llamándose `camisa` (tile `k`) para no romper niveles ni guardados.
+2. **El panel de escape ya no tapa a Pepe.** Es más pequeño (unos 170 × 42 px) y se coloca en la mitad de la pantalla donde **no** está Pepe: abajo si Pepe está arriba, y arriba (bajo el marcador) si está abajo.
+3. **Pepe atrapado:** las correas se dibujan alrededor de su pecho y sus brazos (bandas oscuras con contorno y hebillas), no rectángulos planos.
+4. **Textos en español de México:**
+   - el panel dice «¡ALTERNA ◀ ▶ PARA SOLTARTE!» y «LAS CORREAS APRIETAN…»;
+   - al atraparte: «¡LAS CORREAS TE ATRAPARON!»;
+   - cartel del nivel: «LAS CORREAS DE SOMBRA / TE QUIEREN ATRAPAR. / SI TE AGARRAN: ALTERNA / IZQUIERDA Y DERECHA.»
+5. **Parpadeo:** con **Destellos: NO**, el título del panel no parpadea. Con SÍ, cambia como mucho 3 veces por segundo (antes, 5).
+6. **Game over propio de *Psalmos*:** «LA OSCURIDAD / GANÓ ESTA VEZ…», en lugar del texto de *Carmesí* («LOS TITULARES GANARON…»).
+7. **Inicio del 4-2 más justo:** los Codependientes ya no llegan al punto de inicio. Quieto 8 s al empezar, Pepe conserva sus 3 corazones.
+8. **Escape afinado al ritmo previsto:** 8 alternancias, con **5 s** de límite y una barra que baja más despacio (0,12 por segundo). A 2 alternancias por segundo te sueltas; sin alternar, no.
+
+**Pruebas:** `tests/v14-camisa.test.js`, actualizado:
+- escape a 2 por segundo y fallo sin alternar;
+- el 4-2 quieto 8 s sin perder corazones;
+- textos sin voseo;
+- panel fuera de la zona de Pepe;
+- el título no parpadea sin destellos;
+- el game over de *Psalmos*;
+- las correas se dibujan por código, sin atlas.
+
 ### 3.1b Jugabilidad: mismos controles, un giro por mundo
 Controles comunes: **correr, saltar, micrófono** (lanzar y recoger; en el aire sirve para engancharse a ganchos). Cada mundo añade **una** mecánica:
 

@@ -152,6 +152,14 @@ export function createAudio() {
     campana: () => { tone('sine', 1319, 1318, 0.7, 0.16); tone('sine', 2637, 2636, 0.4, 0.05); },
     luz: () => [659, 880, 1319].forEach((f, i) => setTimeout(() => tone('triangle', f, f, 0.3, 0.1), i * 90)),
     fusion: () => [523, 659, 784, 1046, 1319].forEach((f, i) => setTimeout(() => tone('triangle', f, f, 0.5, 0.11), i * 180)),
+    // v12 · Psalmos: el campanero (do, mi, sol, do agudo; timbre de campana: fundamental + armónico)
+    bell0: () => { tone('triangle', 523, 523, 0.7, 0.2); tone('sine', 1308, 1300, 0.5, 0.06); },
+    bell1: () => { tone('triangle', 659, 659, 0.7, 0.2); tone('sine', 1648, 1640, 0.5, 0.06); },
+    bell2: () => { tone('triangle', 784, 784, 0.7, 0.2); tone('sine', 1960, 1950, 0.5, 0.06); },
+    bell3: () => { tone('triangle', 1047, 1047, 0.7, 0.2); tone('sine', 2617, 2600, 0.5, 0.06); },
+    desafina: () => { tone('sawtooth', 300, 220, 0.45, 0.12); tone('sawtooth', 311, 230, 0.45, 0.1); },
+    ronda: () => [784, 1047].forEach((f, i) => setTimeout(() => tone('square', f, f, 0.09, 0.08), 250 + i * 80)),
+    premio: () => [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => tone('square', f, f, 0.1, 0.1), 500 + i * 70)),
   };
   const startMusic = () => {
     const data = renderMood(moodWanted, ctx.sampleRate);

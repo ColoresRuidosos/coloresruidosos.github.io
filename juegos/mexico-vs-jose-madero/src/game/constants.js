@@ -102,8 +102,8 @@ export const ALBA = {
 // caerse); los haces son el refugio donde se disuelve.
 export const PSALMOS = { delay: 48, linger: 2, push: 235, pushCool: 0.35, micPush: 270 };
 // Minijuego de escape de la camisa: alternancias para llenar la barra y tiempo límite.
-// Pensado para ritmo humano táctil: 8 alternancias en 4 s (2/s), con decaimiento suave.
-export const CAPTURA = { need: 8, limit: 4, decay: 0.25, stun: 3, invuln: 1.6 };
+// v13.1: 8 alternancias en 5 s con desgaste 0,12/s: a 2 por segundo te sueltas con margen.
+export const CAPTURA = { need: 8, limit: 5, decay: 0.12, stun: 3, invuln: 1.6 };
 
 // v13 · Jefa «La Sombra» (4-3 «La Esquina», acción suave con final de paseo): no se le pega.
 // Copia los desplazamientos de Pepe a gran escala, ataca en picado y con manos de sombra; si el

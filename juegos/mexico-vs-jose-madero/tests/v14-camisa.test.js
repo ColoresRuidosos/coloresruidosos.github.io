@@ -6,8 +6,9 @@ import assert from 'node:assert/strict';
 import { createGame, stepGame } from '../src/game/game.js';
 import { CAPTURA } from '../src/game/constants.js';
 import { WORLD_4 } from '../src/data/world4.js';
-import { drawPsalmosWorld } from '../src/render/draw-psalmos.js';
-import { CAMISA_META } from '../src/data/camisa-atlas.js';
+import { drawPsalmosWorld, drawCamisa, capturaPanelY, capturaBlink } from '../src/render/draw-psalmos.js';
+import { gameOverLines } from '../src/render/draw.js';
+import { readFileSync } from 'node:fs';
 
 const idle = { left: false, right: false, jump: false, mic: false, special: false };
 const map = ['........................', '..P....k................', '########################'].join('\n');
@@ -30,9 +31,25 @@ function alternar(g, segundos, cada = 9) {
 }
 
 describe('camisa de fuerza (v14)', () => {
-  test('atlas con tumbo x4, captura y aturdida', () => {
-    assert.deepEqual(CAMISA_META.anims.walk, ['walk0', 'walk1', 'walk2', 'walk3']);
-    assert.ok(CAMISA_META.frames.grab0 && CAMISA_META.frames.ko0);
+  test('v13.1: «las correas» se dibujan por código (sin figura humana del atlas) al caminar, atrapar y aturdidas', () => {
+    for (const st of [{ state: 'walk' }, { state: 'grab' }, { state: 'walk', stun: 2 }]) {
+      const calls = [];
+      const ctx = new Proxy({}, { get: (o, k) => (k in o ? o[k] : (...a) => calls.push(k)), set: (o, k, v) => ((o[k] = v), true) });
+      const e = { x: 100, y: 100, w: 18, h: 42, alive: true, facing: -1, t: 1.3, ...st };
+      drawCamisa(ctx, {}, e, 1.3, { camisa: { img: { complete: true, naturalWidth: 10 } } });
+      assert.ok(calls.length > 8, 'se dibuja');
+      assert.ok(!calls.includes('drawImage'), 'sin el sprite de la figura humana');
+    }
+  });
+
+  test('v13.1: escape afinado (5 s, desgaste 0,12/s): libre a 2 alternancias por segundo', () => {
+    assert.equal(CAPTURA.limit, 5);
+    assert.equal(CAPTURA.decay, 0.12);
+    const g = nuevo();
+    capturar(g);
+    alternar(g, CAPTURA.limit, 30);   // un toque cada 0,5 s = 2 alternancias por segundo
+    assert.equal(g.captura, null, 'se soltó a 2/s');
+    assert.equal(g.hearts, 3);
   });
 
   test('se acerca a tumbos cuando ve a Pepe', () => {
@@ -80,6 +97,41 @@ describe('camisa de fuerza (v14)', () => {
     stepGame(g, idle);
     assert.equal(g.captura, null);
     assert.equal(e.alive, false);
+  });
+
+  test('v13.1: al empezar el 4-2, quieto 8 s, Pepe conserva sus 3 corazones', () => {
+    const L = WORLD_4[1];
+    const g = createGame(L.map, {}, { psalmos: L.psalmos });
+    for (let i = 0; i < 60 * 8; i++) stepGame(g, idle);
+    assert.equal(g.hearts, 3);
+  });
+
+  test('v13.1: textos en español de México, sin «camisa» en pantalla', () => {
+    const src = ['src/render/draw-psalmos.js', 'src/game/game.js'].map((f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')).join('\n');
+    assert.doesNotMatch(src, /ALTERNÁ/);
+    for (const m of src.matchAll(/'([^'\n]*[A-ZÁÉÍÓÚÑ]{3}[^'\n]*)'/g)) assert.doesNotMatch(m[1], /CAMISA/, m[1]);
+    assert.match(src, /¡ALTERNA ◀ ▶ PARA SOLTARTE!/);
+    assert.match(src, /LAS CORREAS APRIETAN/);
+    assert.match(src, /¡LAS CORREAS TE ATRAPARON!/);
+  });
+
+  test('v13.1: el panel de escape va en la mitad de la pantalla donde NO está Pepe', () => {
+    const H = 224, PANEL = 42;
+    for (const py of [40, 90]) { const y = capturaPanelY(py); assert.ok(y >= H / 2, `Pepe arriba (${py}) → panel abajo (${y})`); assert.ok(y + PANEL <= H); }
+    for (const py of [150, 200]) { const y = capturaPanelY(py); assert.ok(y + PANEL <= py - 40 || y + PANEL <= H / 2, `Pepe abajo (${py}) → panel arriba (${y})`); assert.ok(y >= 30, 'bajo el marcador'); }
+  });
+
+  test('v13.1: el título no parpadea sin destellos y con destellos cambia como mucho 3 veces por segundo', () => {
+    const off = new Set(); for (let t = 0; t < 2; t += 1 / 60) off.add(capturaBlink(t, false));
+    assert.equal(off.size, 1);
+    let changes = 0, prev = capturaBlink(0, true);
+    for (let t = 1 / 60; t < 1; t += 1 / 60) { const v = capturaBlink(t, true); if (v !== prev) changes++; prev = v; }
+    assert.ok(changes >= 1 && changes <= 3, `${changes} cambios en 1 s`);
+  });
+
+  test('v13.1: el game over de Psalmos tiene su propio texto (no el de los Titulares)', () => {
+    assert.deepEqual(gameOverLines({ psalmos: {} }), ['LA OSCURIDAD', 'GANÓ ESTA VEZ…']);
+    assert.deepEqual(gameOverLines({}), ['LOS TITULARES', 'GANARON ESTA VEZ…']);
   });
 
   test('camisas colocadas en 4-1 (2) y 4-2 (3), ninguna en 4-3', () => {

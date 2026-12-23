@@ -332,6 +332,87 @@ FORMATO: imagen horizontal 3:2, panorámica, que se pueda recorrer de izquierda 
 
 ---
 
+## 0h. ❌ DESCARTADO · Mundo 4 «Psalmos», la catedral de vidrieras (23 dic 2026): no generar
+> *Psalmos* ya se publicó con otro diseño (spec §3.0f T). Estos prompts no se usan.
+
+Mientras no lleguen, el juego usa sprites hechos por código. Diseño aprobado por el usuario: spec §3.0f S. Mundo de acción, color azul.
+
+**Cómo pedirlos:**
+- Una conversación nueva por prompt.
+- Adjunta siempre `art/source/pepe-sheet.jpg` (estilo y tamaño).
+- Guarda cada imagen en `art/source/psalmos/` con el nombre indicado.
+
+**Reglas para todo el mundo:**
+- Las vidrieras llevan motivos **geométricos, de estrellas, aves, flores, soles y notas musicales**. Nada de figuras religiosas reconocibles ni caras de personas reales.
+- El jefe «Codependientes» **no representa a nadie real**: son dos figuras de vidrio de colores, sin rasgos de ninguna persona.
+
+**Cómo se recortan** (lo hago yo; las filas tienen que coincidir **exactamente**):
+```
+python3 scripts/slice_sheet.py art/source/psalmos/w4-codependientes.png codep 80 4,4,4,4,6 codFlotar:4,codProteger:4,codTiron:4,codSola:4,codSoltar:6
+python3 scripts/slice_sheet.py art/source/psalmos/w4-enemigos.png psalmosFoes 40 4,2,1,2,2,1,3,4 feligres:4,feligresLuz:2,gargolaDuerme:1,gargolaDespierta:2,gargolaPlanea:2,campana:1,campanaToca:3,cirio:4
+python3 scripts/slice_sheet.py art/source/psalmos/w4-objetos.png psalmosObj 32 2,1,1,2 puente:2,cuerda:1,vitralAzul:1,vitralito:2
+```
+
+### Bloque común para sprites (pégalo al principio de cada prompt)
+```
+ESTILO: pixel art de arcade de 16 bits de los 90, estilo Neo Geo: contorno oscuro grueso, sombreado plano de 3 tonos por color con un brillo duro, paleta corta, proporciones chibi como la hoja del protagonista adjunta. Con detalle, volumen y personalidad: que no se vea genérico.
+PALETA DEL MUNDO: una catedral de noche iluminada por vidrieras. Azules profundos (de cobalto a añil), piedra gris azulada, plomo negro de los vitrales y toques de luz de colores (turquesa, ámbar, rosa y blanco).
+VISTA: perfil estricto mirando a la DERECHA (salvo los objetos que se ven de frente).
+FORMATO: hoja de sprites sobre fondo gris completamente liso #474747, sin degradado. Sin texto, sin números, sin marcos, sin cuadrícula y SIN SOMBRA en el suelo. Cada pose separada de las demás con mucho espacio (que no se toquen). Mismo tamaño en todas las poses. Exactamente las filas y poses pedidas, de izquierda a derecha.
+```
+
+### A. `w4-codependientes.png` — Jefe «Codependientes» (cada figura, 1,5 veces la altura del protagonista)
+```
+[BLOQUE COMÚN]
+PERSONAJE: DOS figuras humanoides hechas de VIDRIO DE COLORES, como vitrales vivos: cuerpo de piezas de cristal (una en azules y turquesas, la otra en rosas y ámbar) unidas por líneas de plomo negro, cabezas lisas y ovaladas con dos ojos de luz blanca, sin nariz ni boca, sin rasgos de ninguna persona real. Flotan un poco sobre el suelo. Las une, de muñeca a muñeca, una CADENA de eslabones de hierro oscuro. Diseño original, sin parecido con ningún personaje existente. Las dos figuras van juntas en cada pose, una al lado de la otra.
+Fila 1: FLOTAR JUNTAS ×4 (suben y bajan a la vez, la cadena cuelga entre ellas).
+Fila 2: PROTEGER ×4 (una se pone delante de la otra con los brazos abiertos, como un escudo; la de atrás se esconde).
+Fila 3: TIRÓN ×4 (las dos jalan de la cadena hacia atrás con fuerza; la cadena se tensa recta y vibra).
+Fila 4: SIN CADENA ×4 (la cadena rota, cada figura flota por su lado, desorientada, con un eslabón roto colgando de la muñeca).
+Fila 5: SOLTARSE ×6 (se miran, se sueltan las manos, cada una se aleja hacia un lado y su cristal se va llenando de luz hasta brillar; en la última pose son dos siluetas de luz que se despiden).
+```
+
+### B. `w4-enemigos.png` — Enemigos de la catedral (cada uno de la altura indicada respecto al protagonista)
+```
+[BLOQUE COMÚN]
+ENEMIGOS originales de una catedral de noche:
+Fila 1: FELIGRÉS DE SOMBRA ×4 caminando (una sombra alta y delgada con túnica larga hecha de humo azul oscuro y dos ojos blancos; tan alta como el protagonista).
+Fila 2: FELIGRÉS DE SOMBRA ×2 golpeado por la luz (la misma sombra iluminada por un rayo de luz de vitral: se vuelve casi transparente y se encoge, con un gesto de sorpresa).
+Fila 3: GÁRGOLA ×1 dormida (una gárgola de piedra gris azulada pequeña y simpática, agachada sobre un pedestal, con las alas plegadas y los ojos cerrados; la mitad de alta que el protagonista).
+Fila 4: GÁRGOLA ×2 despertando (abre los ojos ámbar y las alas).
+Fila 5: GÁRGOLA ×2 planeando en picada (alas abiertas, cuerpo inclinado hacia abajo y hacia delante).
+Fila 6: CAMPANA ×1 quieta (una campana de bronce con cara amable grabada, colgada de una viga; vista de frente; del tamaño de la cabeza y el torso del protagonista).
+Fila 7: CAMPANA ×3 tocando (se balancea a izquierda, centro y derecha con la boca abierta; en la del centro salen ondas de sonido azules).
+Fila 8: CIRIO ×4 (una llama viva con ojitos encima de un cabo de vela blanca; salta: agachada, impulso, en el aire, cayendo; del tamaño de la cabeza del protagonista).
+```
+
+### C. `w4-objetos.png` — Objetos del mundo
+```
+[BLOQUE COMÚN]
+OBJETOS, vistos de frente:
+Fila 1 ×2: PUENTE DE CRISTAL (una losa horizontal de vidrio azul translúcido con bordes de plomo, larga como 2 veces el protagonista y delgada): primero entero y brillante; después AGRIETADO, a punto de romperse.
+Fila 2 ×1: CUERDA DE CAMPANAS (una cuerda gruesa de lana roja y blanca que cuelga desde arriba, con una borla al final; tan alta como el protagonista).
+Fila 3 ×1: VITRAL AZUL (un vitral redondo como un rosetón pequeño, en azules con una estrella blanca en el centro, en su marco de piedra; la pieza que se gana al vencer al jefe; del tamaño de la cabeza del protagonista).
+Fila 4 ×2: VITRALITO (pieza coleccionable: un fragmento de vidrio azul en forma de rombo que brilla; 2 poses: de frente y girado).
+```
+
+### D. Escenarios de *Psalmos* (escena completa; ChatGPT o Gemini)
+**Bloque común para escenarios** (pégalo al principio):
+```
+ESTILO: fondo de un videojuego de plataformas 2D en pixel art de 16 bits, DE NOCHE dentro de una catedral gótica inventada: azules profundos, piedra gris azulada y grandes VIDRIERAS de colores cuya luz cae en rayos diagonales sobre el suelo. Vista lateral, sin perspectiva de tres cuartos. Las vidrieras con motivos geométricos, estrellas, aves, flores y notas musicales, sin figuras religiosas reconocibles ni caras.
+FORMATO: imagen horizontal 3:2, panorámica. SIN personajes, SIN texto, sin logotipos ni marcas, sin marcos. El 20 % inferior queda liso y oscuro (ahí va el suelo del juego).
+```
+
+| Archivo | Prompt (después del bloque común) |
+|---|---|
+| `w4-nave.png` *(4-1 «Lamentable»)* | La NAVE central de la catedral: columnas altas, arcos apuntados, filas de bancas de madera vacías y ventanales con vidrieras azules a la izquierda y a la derecha, por donde entran rayos de luz de colores. Velas encendidas en candelabros de hierro |
+| `w4-campanario.png` *(4-2 «Padre Nuestro»)* | El interior del CAMPANARIO visto de lado: escaleras de madera en zigzag que suben entre muros de piedra, vigas cruzadas, campanas de bronce colgando a distintas alturas y pequeñas ventanas con vidriera por donde entra la luz de la luna. Sensación de altura |
+| `w4-roseton.png` *(4-3 «Imposible»)* | El fondo de la catedral con un enorme ROSETÓN circular de vidrio azul y turquesa en el centro, que proyecta su luz de colores sobre un suelo de piedra amplio y vacío, como un escenario |
+| `s1-catedral.png` *(escena de entrada)* | (Adjunta la hoja del protagonista.) El protagonista, de espaldas y pequeño, ante la gran puerta abierta de una catedral azul de noche; desde dentro sale luz de colores de las vidrieras |
+| `s2-vidriera.png` *(escena de entrada)* | (Adjunta la hoja del protagonista.) El protagonista dentro de la nave, iluminado por un rayo de luz de colores que entra por una vidriera; mira hacia arriba con asombro |
+| `s3-cadena.png` *(escena de salida)* | Dos figuras de vidrio de colores flotando separadas, cada una con un eslabón de cadena roto en la muñeca, brillando de luz, en el centro del rosetón |
+| `s4-salida.png` *(escena de salida)* | (Adjunta la hoja del protagonista.) El protagonista sale de la catedral a una plaza de noche; detrás, el rosetón encendido; delante, el cielo azul que empieza a aclarar |
+
 ## 0g. ⭐ PRIORIDAD v10 · Mundo 3 «Alba» (15 nov 2026)
 
 Sustituyen a los sprites hechos por código (`src/render/sprites-alba.js`, que el usuario vio genéricos). Mientras no lleguen, el juego usa los de código. El diseño es el de la hoja aprobada, `art/source/alba/concepto-sprites.png`.
@@ -511,7 +592,7 @@ Las referencias salen de canciones, portadas y conceptos verificados (ver `specs
 - `w3-recuerdo.png` — **Recuerdo**: foto polaroid viva con una imagen borrosa de un atardecer, mirada triste, bracitos. ATAQUE: abraza (te arrastra). Tamaño 75 %.
 - `w3-maldita-rueda.png` — **Maldita Rueda**: rueda de madera vieja con cara enfadada. RODAR ×4 en lugar de CAMINAR. Tamaño 70 %.
 
-### Mundo 4 · PSALMOS (azul, 2019)
+### Mundo 4 · PSALMOS (azul, 2019): ya publicado (spec §3.0f T); §0h está descartado
 - `w4-codependientes.png` — **Codependientes**: pareja de figuritas chibi genéricas (chico y chica, ropa azul) unidas por una cadena dorada en las muñecas. Todas las poses son de los dos juntos. Tamaño 90 %.
 - `w4-chambelan.png` — **Chambelán**: joven con traje de chambelán (chaqueta con charreteras, guantes blancos). CAMINAR = paso de vals ×4. Tamaño 95 %.
 - `w4-sombra.png` — **Sombra suelta**: silueta negra de una persona con ojos blancos brillantes. Mismas poses que Pepe (correr y saltar) para imitarle. Tamaño 100 %.

@@ -383,7 +383,7 @@ export function stepGame(g, btn) {
       e.vx = 0; e.state = 'grab';
       p.vx = 0; p.vy = 0; p.hooked = null;
       g.events.push('captura');
-      g.floats.push({ x: p.x + p.w / 2, y: p.y - 14, text: '¡LA CAMISA TE ATRAPÓ!', t: 1.6 });
+      g.floats.push({ x: p.x + p.w / 2, y: p.y - 14, text: '¡LAS CORREAS TE ATRAPARON!', t: 1.6 });
       break;
     } else if (g.invuln <= 0) {
       hurt(g, e.x + e.w / 2);

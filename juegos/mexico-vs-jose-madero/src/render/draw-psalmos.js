@@ -139,7 +139,7 @@ export function drawPsalmosWorld(g, game, t, levelId = '', art = null) {
   if (levelId === '4-1') {
     sign(g, 56, 548, ['TU SOMBRA TE SIGUE', 'CON UN PASO DE RETRASO.', 'PISA LAS PLACAS POR TI.']);
     sign(g, 300, 548, ['LA LUZ DE LA VIDRIERA', 'DETIENE A TU SOMBRA.']);
-    sign(g, 430, 288, ['LA CAMISA DE FUERZA', 'TE QUIERE ATRAPAR.', 'SI TE AGARRA: ALTERNA', 'IZQUIERDA Y DERECHA.']);
+    sign(g, 430, 288, ['LAS CORREAS DE SOMBRA', 'TE QUIEREN ATRAPAR.', 'SI TE AGARRAN: ALTERNA', 'IZQUIERDA Y DERECHA.']);
   }
   if (levelId === '4-2') {
     sign(g, 40, 796, ['AQUÍ TU SOMBRA EMPUJA', 'Y COPIA TU MICRÓFONO.', 'EN LA LUZ SE DISUELVE.']);
@@ -458,52 +458,111 @@ export function drawSombraBoss(g, game, t, art = null) {
   }
 }
 
-// Camisa de fuerza («Padre Nuestro»): paciente de blanco a tumbos; al capturar usa la
-// pose de agarre y aturdida se sienta con estrellitas. Respaldo por código si falta atlas.
-export function drawCamisa(g, game, e, t, art = null) {
+// v13.1 · «Las correas» (en el código, kind 'camisa'; «Padre Nuestro»): un nudo de correas
+// de sombra con hebillas, sin cara ni cuerpo humano (regla: no convertir trastornos
+// mentales en enemigos). Se dibuja por código: el atlas de la figura humana ya no se usa.
+const STRAP = '#1b2547', STRAP_HI = '#34477e', EDGE = '#7ad0ff', BUCKLE = '#d9d6c8', BUCKLE_SH = '#8a8778';
+function strap(g, pts, w) {
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(pts[0], pts[1]); g.bezierCurveTo(pts[2], pts[3], pts[4], pts[5], pts[6], pts[7]);
+  g.strokeStyle = EDGE; g.lineWidth = w + 2; g.stroke();
+  g.strokeStyle = STRAP; g.lineWidth = w; g.stroke();
+  g.strokeStyle = STRAP_HI; g.lineWidth = 1; g.stroke();
+}
+function buckle(g, x, y) {
+  R(g, BUCKLE_SH, x - 3, y - 3, 7, 7);
+  R(g, BUCKLE, x - 3, y - 3, 6, 6);
+  R(g, STRAP, x - 1, y - 1, 2, 2);
+}
+export function drawCamisa(g, game, e, t) {
   if (!e.alive && e.deadT > 0.8) return;
-  const cx = e.x + e.w / 2, feet = e.y + e.h, flip = e.facing < 0;
-  const sway = Math.round(Math.sin(e.t * 5.2) * 2); // balanceo del tumbo
-  if (ready(art?.camisa)) {
-    g.save();
-    if (!e.alive) g.globalAlpha = Math.max(0, Math.min(1, 1.6 - e.deadT * 2));
-    const key = !e.alive || e.stun > 0 ? 'ko0'
-      : e.state === 'grab' ? 'grab0'
-      : frameOf(art.camisa, 'walk', t, e.state === 'chase' ? 9 : 6);
-    sprite(g, art.camisa, key, cx + sway, feet, flip);
+  const cx = e.x + e.w / 2, feet = e.y + e.h;
+  const ph = e.t ?? t;
+  g.save();
+  if (!e.alive) g.globalAlpha = Math.max(0, Math.min(1, 1.6 - e.deadT * 2));
+  // Sombra suave en el piso.
+  g.globalAlpha *= 0.4; g.fillStyle = '#000';
+  g.beginPath(); g.ellipse(cx, feet - 1, 13, 3, 0, 0, Math.PI * 2); g.fill();
+  g.globalAlpha /= 0.4;
+  if (!e.alive || e.stun > 0) {
+    // Aturdidas: las correas caen flojas en el suelo, en un montón.
+    strap(g, [cx - 14, feet - 3, cx - 6, feet - 12, cx + 4, feet + 1, cx + 14, feet - 5], 4);
+    strap(g, [cx - 10, feet - 8, cx - 2, feet - 1, cx + 6, feet - 14, cx + 11, feet - 2], 4);
+    buckle(g, cx + 2, feet - 7);
+    if (e.stun > 0) for (let i = 0; i < 3; i++) {   // estrellitas
+      const a = t * 4 + i * 2.1;
+      R(g, '#ffcf7a', cx + Math.cos(a) * 10, feet - 20 + Math.sin(a) * 3, 2, 2);
+    }
     g.restore();
     return;
   }
-  // Respaldo: figura de blanco con brazos cruzados y correas.
-  const ink = '#e8e4da', shade = '#b9b4a4';
-  R(g, shade, cx - 7 + sway, feet - 16, 5, 16); R(g, shade, cx + 3 - sway, feet - 16, 5, 16);
-  R(g, ink, cx - 8, feet - 36, 16, 22);
-  R(g, shade, cx - 8, feet - 30, 16, 3); R(g, shade, cx - 8, feet - 22, 16, 3);
-  g.fillStyle = '#e8b48c'; g.beginPath(); g.arc(cx, feet - 42, 7, 0, Math.PI * 2); g.fill();
-  R(g, '#2a2438', cx - 8, feet - 50, 16, 6);
+  const grab = e.state === 'grab';
+  const sway = Math.sin(ph * 5.2) * 2, hop = Math.abs(Math.sin(ph * 5.2)) * 2; // tumbo
+  const base = feet - 2 - hop, top = feet - 38 - hop, x = cx + sway;
+  // Tres correas entrelazadas que se retuercen (nudo vertical).
+  for (let i = 0; i < 3; i++) {
+    const o = Math.sin(ph * 3 + i * 2.1) * 6;
+    strap(g, [x - 8 + i * 8, base, x + o, base - 14, x - o, top + 12, x - 6 + i * 6, top], 4);
+  }
+  // Cabos sueltos que buscan a Pepe (hacia donde mira); al atrapar se estiran.
+  const dir = e.facing < 0 ? -1 : 1, reach = grab ? 16 : 8 + Math.sin(ph * 7) * 3;
+  strap(g, [x, top + 10, x + dir * 6, top + 4, x + dir * (reach - 4), top + 16, x + dir * reach, top + 10], 3);
+  strap(g, [x, top + 22, x + dir * 5, top + 28, x + dir * (reach - 6), top + 20, x + dir * (reach + 2), top + 24], 3);
+  buckle(g, x, top + 4); buckle(g, x + 1, top + 20); buckle(g, x + dir * reach, top + 10);
+  g.restore();
 }
 
-// Minijuego de escape (HUD): barra de forcejeo, tiempo que se acaba y la indicación
-// grande de alternar. Pepe atrapado se dibuja forcejeando en el mundo (drawWorld lo
-// sacude vía shake); aquí va la interfaz, legible en táctil.
-export function drawCaptura(g, game, t) {
+// Pepe atrapado: las correas le envuelven el pecho y los brazos (bandas con contorno y hebillas).
+export function drawCorreasPepe(g, cx, feet, t) {
+  const tight = Math.round(Math.sin(t * 9));
+  for (const [y, k] of [[feet - 30, 0], [feet - 22, 1], [feet - 15, 2]]) {
+    const w = 24 - k * 2 + tight;
+    R(g, EDGE, cx - w / 2 - 1, y - 1, w + 2, 6);
+    R(g, STRAP, cx - w / 2, y, w, 4);
+    R(g, STRAP_HI, cx - w / 2, y, w, 1);
+  }
+  // Correa cruzada en diagonal y hebillas.
+  g.save(); g.lineCap = 'round';
+  g.strokeStyle = EDGE; g.lineWidth = 5; g.beginPath(); g.moveTo(cx - 10, feet - 33); g.lineTo(cx + 10, feet - 12); g.stroke();
+  g.strokeStyle = STRAP; g.lineWidth = 3; g.stroke();
+  g.restore();
+  buckle(g, cx + 6, feet - 28); buckle(g, cx - 5, feet - 20);
+}
+
+// Panel compacto del escape: va en la mitad de la pantalla donde NO está Pepe
+// (abajo si Pepe está arriba; arriba, bajo el marcador, si está abajo).
+export const CAPTURA_PANEL = { w: 170, h: 42 };
+export function capturaPanelY(pepeScreenY) {
+  return pepeScreenY < 112 ? 224 - CAPTURA_PANEL.h - 8 : 32;
+}
+// Parpadeo del título: nada con Destellos en NO; con SÍ, como mucho 3 cambios por segundo.
+export function capturaBlink(t, flashes) {
+  return flashes ? Math.floor(t * 3) % 2 : 0;
+}
+
+// Minijuego de escape (HUD): barra de forcejeo, tiempo que se acaba e indicación de alternar.
+export function drawCaptura(g, game, t, opts = {}) {
   const c = game.captura;
   if (!c) return;
-  const bw = 190, bx = (W - bw) / 2, by = 52;
-  R(g, '#141c30', bx - 8, by - 26, bw + 16, 62);
-  R(g, '#efe8d4', bx - 6, by - 24, bw + 12, 58);
-  const blink = Math.floor(t * 5) % 2;
-  text(g, '¡ALTERNÁ ◀ ▶ PARA SOLTARTE!', W / 2, by - 20, { color: blink ? '#d8312b' : '#141c30', align: 'center', shadow: null });
+  const p = game.player, camY = opts.camY ?? 0;
+  const { w: bw, h: bh } = CAPTURA_PANEL, bx = Math.round((W - bw) / 2);
+  const by = capturaPanelY(p.y + p.h / 2 - camY);
+  g.save(); g.globalAlpha = 0.94;
+  R(g, '#141c30', bx - 2, by - 2, bw + 4, bh + 4);
+  R(g, '#efe8d4', bx, by, bw, bh);
+  g.restore();
+  const blink = capturaBlink(t, opts.flashes !== false);
+  text(g, '¡ALTERNA ◀ ▶ PARA SOLTARTE!', W / 2, by + 3, { color: blink ? '#d8312b' : '#141c30', align: 'center', shadow: null });
   // Flechas que marcan el siguiente lado a tocar.
   const next = c.last === 'left' ? 'right' : 'left';
-  text(g, '◀', bx + 6, by - 4, { scale: 2, color: next === 'left' ? '#d8312b' : '#b9b4a4', shadow: null });
-  text(g, '▶', bx + bw - 18, by - 4, { scale: 2, color: next === 'right' ? '#d8312b' : '#b9b4a4', shadow: null });
-  // Barra de forcejeo.
-  R(g, '#141c30', bx + 24, by - 2, bw - 48, 12);
-  R(g, '#3aa88a', bx + 25, by - 1, Math.round((bw - 50) * Math.min(1, c.barra / CAPTURA.need)), 10);
-  // Tiempo restante: se pone roja al final.
+  text(g, '◀', bx + 4, by + 13, { color: next === 'left' ? '#d8312b' : '#b9b4a4', shadow: null });
+  text(g, '▶', bx + bw - 11, by + 13, { color: next === 'right' ? '#d8312b' : '#b9b4a4', shadow: null });
+  // Barra de forcejeo y tiempo restante (roja al final).
+  const iw = bw - 30, ix = bx + 15;
+  R(g, '#141c30', ix, by + 13, iw, 9);
+  R(g, '#3aa88a', ix + 1, by + 14, Math.round((iw - 2) * Math.min(1, c.barra / CAPTURA.need)), 7);
   const left = Math.max(0, 1 - c.t / CAPTURA.limit);
-  R(g, '#141c30', bx + 24, by + 14, bw - 48, 7);
-  R(g, left < 0.3 ? '#d8312b' : '#ffcf7a', bx + 25, by + 15, Math.round((bw - 50) * left), 5);
-  text(g, 'LA CAMISA APRIETA…', W / 2, by + 24, { color: '#2a5aa8', align: 'center', shadow: null });
+  R(g, '#141c30', ix, by + 24, iw, 4);
+  R(g, left < 0.3 ? '#d8312b' : '#ffcf7a', ix + 1, by + 25, Math.round((iw - 2) * left), 2);
+  text(g, 'LAS CORREAS APRIETAN…', W / 2, by + 31, { color: '#2a5aa8', align: 'center', shadow: null });
 }
