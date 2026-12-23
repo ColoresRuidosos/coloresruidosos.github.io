@@ -6,7 +6,7 @@ export const GUIDE = [
   { kind: 'antifaz', name: 'ANTIFAZ DE LA FIESTA', lines: ['INVENCIBLE: LO QUE TOCAS, CAE.', 'DURA 8 SEGUNDOS.'], first: 'ANTIFAZ: ¡INVENCIBLE UNOS SEGUNDOS!' },
   { kind: 'aceite', name: 'ACEITE', lines: ['RELLENA EL FAROL EN LOS NIVELES', 'A OSCURAS (MUNDO NOCHE).'], first: 'ACEITE: EL FAROL VUELVE A ALUMBRAR.' },
   { kind: 'solo', name: 'SOLO DE GUITARRA', lines: ['VENCE ENEMIGOS PARA LLENAR LA OVACIÓN', 'Y PULSA C / ★: CAE TODO A TU ALREDEDOR.'], first: '¡OVACIÓN LLENA! PULSA C / ★ PARA EL SOLO.' },
-  { kind: 'piezas', name: 'CARMESÍS Y LUNAS', lines: ['PIEZAS DEL MUSEO DE CADA MUNDO.', 'RECÓGELAS TODAS PARA GANAR TRAJES.'], first: 'PIEZA DEL MUSEO: ¡A POR TODAS!' },
+  { kind: 'piezas', name: 'PIEZAS DE CADA MUNDO', lines: ['PIEZAS DEL MUSEO DE CADA MUNDO.', 'RECÓGELAS TODAS PARA GANAR TRAJES.'], first: 'PIEZA DEL MUSEO: ¡A POR TODAS!' },
   { kind: 'gancho', name: 'GANCHOS', lines: ['SALTA Y PULSA B CUANDO VEAS LA «B»:', 'TE CUELGAS Y SALES DISPARADO.'], first: 'GANCHO: SALTA Y PULSA B PARA COLGARTE.' },
 ];
 export const guideOf = (kind) => GUIDE.find((g) => g.kind === kind);

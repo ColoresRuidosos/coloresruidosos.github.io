@@ -174,7 +174,7 @@
 - [ ] PS7 Integración: `WORLD_DATA.psalmos`, quitar `soon`, 🎧 *Psalmos*, Museo (Vitral azul) y publicación
 
 ## Fase 3 — Mundos 2–8 + epílogo (para cada uno: 🧪 enemigos · 🧪 jefe · 🎨 nivel · 🧪 repetición)
-- [~] W2 Noche (v7, pendiente de visto bueno de textos y jefe) · W3 Alba (§3.0f Q, Fase 3a) · W4 Psalmos · W5 Giallo · W6 Aurora · W7 Sarajevo · W8 Querido…
+- [~] W2 Noche (v7, pendiente de visto bueno de textos y jefe) · W3 Alba (§3.0f Q, Fase 3a) · W4 Psalmos ✅ jugable entero (v12/v13, ver Fase 3b) · W5 Giallo · W6 Aurora · W7 Sarajevo · W8 Querido…
 - [ ] W9 Rueda de Prensa (intermedio) · W10 🧪 Final «MÉXICO VS. JOSÉ MADERO» (barra de público, ritmo) · W★ La Bestia (secreto)
 
 ## Fase 3a — v10 · Mundo 3 «Alba», paseo al amanecer (§3.0f Q; 🧪 primero)
@@ -202,6 +202,15 @@
 - [x] AL8 🎨 Niveles 3-1, 3-2 y 3-3 (`scripts/levels_world3.py`), con bots que los completan
 - [x] AL9 🎨 Fondos por código, sprites Neo Geo, escenas de entrada y salida, pensamientos, «¿Sabías que…?» y cuadro 3 del Museo
 - [x] AL10 🧪 Navegador: puerta 3 del Museo → 3-1 → … → momento final → «Recuerdo recuperado»
+
+## Fase 3b — v12/v13 · Mundo 4 «Psalmos», ascenso con tu sombra
+- [x] PS1 🧪 Cámara Y (zona muerta vertical; mundos de 14 tiles intactos) y caídas al checkpoint sin perder corazón
+- [x] PS2 🧪 Sombra que copia con 0,8 s de retraso: aliada en 4-1 (placas `p` / rejas `r`), empuja sin dañar y copia el micrófono en 4-2; haces `v` como refugio donde se disuelve
+- [x] PS3 🧪 Enemigos: Chambelán `j` (vals; en formación sincronizada en 4-2), Codependientes `y` (hay que vencer a los dos: furia y cadena que bloquea el micro a su altura)
+- [x] PS4 🎨 Niveles 4-1 «La Nave» (60×42), 4-2 «El Coro» (40×56, ganchos en candelabros, puzle de la placa) y 4-3 «La Esquina» (30×28), con bots que los completan
+- [x] PS5 🧪 Jefa La Sombra `s` (acción suave con final de paseo): no se le pega; picado guiado a los haces, campana `c` que abre la luz (haces dormidos `u`), manos de sombra, 3 aperturas → se encoge y se funde con Pepe → pieza Vidriera
+- [x] PS6 🎨 Arte nb3 (sombra, Chambelán, Codependientes, jefa, catedral, traje azul), historia/datos verificados P1–P5 una sola vez, escenas de mundo y temas chiptune propios (ascenso y jefa)
+- [x] PS7 🧪 Registro completo: progreso 4-1/4-2/4-3 (el 4-1 provisional se conserva), pieza/traje/identidad al completar 4-3, Giallo sigue próximamente; tests v12/v13
 
 ## Fase 4 — Publicación
 - [~] P1 Accesibilidad: ✅ destellos y temblor desactivables, modo asistido (v7) · ⏳ P1b remapeo de teclas

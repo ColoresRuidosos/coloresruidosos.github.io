@@ -54,3 +54,23 @@ describe('los 5 disfrazados', () => {
     assert.ok(count('parts0') > 20);
   });
 });
+
+import { FIESTA_META } from '../src/data/fiesta-atlas.js';
+
+describe('invitados de la fiesta: atlas nb3 (el que usa el juego)', () => {
+  const ANIMS = { walk: 4, act: 2, uwalk: 4, uact: 2, hit: 1 };
+  for (const id of ['gigante', 'invisible', 'anfibio', 'llorona', 'charro']) {
+    test(`${id}: animaciones completas y frames dentro del atlas`, () => {
+      const meta = FIESTA_META[id];
+      for (const [a, n] of Object.entries(ANIMS)) assert.equal(meta.anims[a]?.length, n, a);
+      for (const [k, f] of Object.entries(meta.frames)) {
+        assert.ok(f.w > 8 && f.h >= 40 && f.h <= 52, `${k}: ${f.w}x${f.h}`);
+        assert.ok(f.ax >= 0 && f.ax <= f.w && f.ay === f.h, `${k}: ancla`);
+      }
+      assert.notEqual(JSON.stringify(meta.frames.walk0), JSON.stringify(meta.frames.uwalk0));
+    });
+  }
+  test('invisible: parts con sombrero, gafas y guantes', () => {
+    assert.equal(FIESTA_META.invisible.anims.parts?.length, 4);
+  });
+});

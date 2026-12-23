@@ -66,3 +66,16 @@ test('opción «ESPECIAL NAVIDEÑO»: por defecto SÍ, también en partidas viej
   assert.match(OPTION_ITEMS[i].help, /DICIEMBRE/);
   assert.match(OPTION_ITEMS[i].help, /ENERO/);
 });
+
+test('atlas navideño: árbol 40×56 en 2 frames de parpadeo y gorro 20×14 con ancla centrada', async () => {
+  const { NAVIDAD_META, NAVIDAD_PNG } = await import('../src/data/navidad-atlas.js');
+  assert.deepEqual(NAVIDAD_META.anims.arbol, ['arbol0', 'arbol1']);
+  assert.deepEqual(NAVIDAD_META.anims.gorro, ['gorro0']);
+  for (const k of ['arbol0', 'arbol1']) {
+    const f = NAVIDAD_META.frames[k];
+    assert.equal(f.w, 40); assert.equal(f.h, 56); assert.equal(f.ax, 20); assert.equal(f.ay, 56, 'ancla en el suelo');
+  }
+  const gorro = NAVIDAD_META.frames.gorro0;
+  assert.equal(gorro.w, 20); assert.equal(gorro.h, 14); assert.equal(gorro.ax, 10);
+  assert.match(NAVIDAD_PNG, /^data:image\/png;base64,/);
+});

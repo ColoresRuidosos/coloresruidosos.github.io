@@ -9,8 +9,7 @@ import { TRAIDOR_META, TRAIDOR_PNG } from '../data/traidor-atlas.js';
 import { FLASHBOT_META, FLASHBOT_PNG } from '../data/flashbot-atlas.js';
 import { RUMOR_META, RUMOR_PNG } from '../data/rumor-atlas.js';
 import { COSTUMES_META, COSTUMES_PNG } from '../data/costumes-atlas.js';
-import { toSheet } from './pixel.js';
-import { renderCharacter } from './sprites-fiesta.js';
+import { FIESTA_META, FIESTA_PNG } from '../data/fiesta-atlas.js';
 import { MURCIELAGO_META, MURCIELAGO_PNG } from '../data/murcielago-atlas.js';
 import { FANTASMA_META, FANTASMA_PNG } from '../data/fantasma-atlas.js';
 import { ENMASCARADO_META, ENMASCARADO_PNG } from '../data/enmascarado-atlas.js';
@@ -19,6 +18,9 @@ import { drawRecuerdo, drawThought } from './draw-historia.js';
 import { drawNocheEnemy, drawMaskBoss, drawMaskEyes, drawDarkness, drawMascara, drawLunaPiece, drawAceite } from './draw-noche.js';
 import { panOffset } from './backdrop.js';
 import { drawAlbaWorld, drawAlbaPepe, drawAlbaOverlay, drawAlbaHud, drawSolPiece, drawLuz } from './draw-alba.js';
+import { drawPsalmosWorld, drawChambelan, drawCodependientes, drawCamisa, drawCaptura, drawCandelabroHook, drawVidrieraPiece, drawSombraBoss } from './draw-psalmos.js';
+import { PSALMOS_META, PSALMOS_PNG } from '../data/psalmos-atlas.js';
+import { CAMISA_META, CAMISA_PNG } from '../data/camisa-atlas.js';
 
 const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 const rect = (g, c, x, y, w, h) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
@@ -69,9 +71,15 @@ function sheets() {
   SHEETS = { pepe: mk(PEPE_PNG, PEPE_META), foes: mk(ENEMIES_PNG, ENEMIES_META), traidor: mk(TRAIDOR_PNG, TRAIDOR_META), boss: mk(FLASHBOT_PNG, FLASHBOT_META), rumor: mk(RUMOR_PNG, RUMOR_META), costumes: mk(COSTUMES_PNG, COSTUMES_META),
     // v8 · Noche (hojas de ChatGPT recortadas con scripts/slice_rows.py)
     murcielago: mk(MURCIELAGO_PNG, MURCIELAGO_META), fantasma: mk(FANTASMA_PNG, FANTASMA_META), enmascarado: mk(ENMASCARADO_PNG, ENMASCARADO_META) };
-  SHEETS.ready = Promise.all(['pepe', 'foes', 'traidor', 'boss', 'rumor', 'costumes', 'murcielago', 'fantasma', 'enmascarado'].map((k) => SHEETS[k].img.decode()));
-  // v8.1 · Invitados disfrazados dibujados por código (se generan una vez, aquí).
-  for (const id of FIESTA_IDS) { const c = renderCharacter(id); SHEETS[id] = toSheet(c.frames, c.anims); }
+  // Invitados de la fiesta: atlas nb3 compartido, una vista por personaje (sprites-fiesta.js queda como fuente).
+  const fiestaImg = loadImage(FIESTA_PNG);
+  for (const id of FIESTA_IDS) SHEETS[id] = { img: fiestaImg, meta: FIESTA_META[id] };
+  // v12 fase 2 · Psalmos: atlas nb3 compartido, una vista por personaje/props.
+  const psalmosImg = loadImage(PSALMOS_PNG);
+  for (const id of ['sombra', 'chambelan', 'codependientes', 'jefe', 'props']) SHEETS[id] = { img: psalmosImg, meta: PSALMOS_META[id] };
+  SHEETS.camisa = mk(CAMISA_PNG, CAMISA_META); // camisa de fuerza (Padre Nuestro)
+  // allSettled: un decode fallido (WebView Android) nunca debe congelar el arranque.
+  SHEETS.ready = Promise.allSettled(['pepe', 'foes', 'traidor', 'boss', 'rumor', 'costumes', 'murcielago', 'fantasma', 'enmascarado', 'gigante', 'sombra'].map((k) => SHEETS[k].img.decode()));
   return SHEETS;
 }
 
@@ -135,6 +143,21 @@ function renderTiles(L, T) {
     if (t === '#') {
       const top = ty === 0 || L.tileAt(tx, ty - 1) !== '#';
       rect(g, T.body, x, y, 16, 16);
+      if (T.stone) {
+        // Sillería de catedral (Psalmos): sillares grandes con junta y bisel.
+        const off = ty % 2 ? 8 : 0;
+        rect(g, T.bodyDk, x, y + 15, 16, 1);
+        rect(g, T.bodyDk, x + ((off + 8) % 16), y, 1, 15);
+        rect(g, T.bodyHi, x + 1, y + 1, 13, 1);
+        rect(g, T.bodyHi, x + 1, y + 1, 1, 13);
+        if (hash(tx, ty) < 0.25) rect(g, T.bodyDk, x + 4 + Math.floor(hash(ty, tx) * 8), y + 6, 3, 1);
+        if (top) {
+          rect(g, '#0a1226', x, y, 16, 6);
+          rect(g, T.top, x, y, 16, 5); rect(g, T.topHi, x, y, 16, 1);
+          rect(g, T.bodyDk, x, y + 5, 16, 1);
+        }
+        continue;
+      }
       // Ladrillo / piedra con junta desplazada por fila.
       const off = ty % 2 ? 8 : 0;
       rect(g, T.bodyDk, x, y + 7, 16, 1); rect(g, T.bodyDk, x, y + 15, 16, 1);
@@ -241,7 +264,7 @@ function drawGuitar(ctx, x, y) {
 
 // ── Fotograma ─────────────────────────────────────────────
 export function drawWorld(ctx, g, art, camX, t, levelId = '', opts = {}) {
-  const th = art.theme, flashes = opts.flashes !== false;
+  const th = art.theme, flashes = opts.flashes !== false, camY = opts.camY ?? 0; // v12: eje Y (Psalmos)
   const shake = g.shake > 0 && opts.shake !== false ? Math.round((hash(g.frame, 3) - 0.5) * 6 * Math.min(1, g.shake * 4)) : 0;
   if (th.backdrop && th.backdrop.complete && th.backdrop.naturalWidth) {
     // Fondo panorámico de Gemini: recorre la imagen de un borde al otro a lo largo del nivel.
@@ -253,16 +276,33 @@ export function drawWorld(ctx, g, art, camX, t, levelId = '', opts = {}) {
       text(ctx, 'COLORES', 270 - ox, 137, { color: '#c02a38', align: 'center', shadow: null });
       text(ctx, 'RUIDOSOS', 270 - ox, 147, { color: '#1c0810', align: 'center', shadow: null });
     }
+  } else if (art.themeName.startsWith('psalmos') && art.props?.img?.naturalWidth) {
+    // v12 fase 2: fondo lejano nb3 de la catedral, repetido en X e Y con parallax
+    // (el ascenso siempre tiene vidrieras); capa media de columnas y cirios nb3.
+    const f = art.props.meta.frames.fondo;
+    const fx = -Math.floor(camX * 0.2) % f.w, fy = -Math.floor(camY * 0.2) % f.h;
+    for (const y of [fy - f.h, fy, fy + f.h]) for (const x of [fx - f.w, fx, fx + f.w]) {
+      ctx.drawImage(art.props.img, f.x, f.y, f.w, f.h, x, y, f.w, f.h);
+    }
+    const mx = -Math.floor(camX * 0.5) % 256, my = -Math.floor(camY * 0.5) % H;
+    ctx.save(); ctx.globalAlpha = 0.85;
+    for (const y of [my - H, my, my + H]) for (let x = mx - 256; x < W + 256; x += 256) {
+      sprite(ctx, art.props, 'columna', x + 24, y + H);
+      sprite(ctx, art.props, 'columna', x + 152, y + H);
+      sprite(ctx, art.props, 'cirios', x + 88, y + H - 4);
+    }
+    ctx.restore();
   } else {
     ctx.drawImage(th.sky, 0, 0);
-    const fx = -Math.floor(camX * 0.2) % 640;
-    ctx.drawImage(th.far, fx, 0); ctx.drawImage(th.far, fx + 640, 0);
-    const mx = -Math.floor(camX * 0.5) % 256;
-    for (let x = mx; x < W; x += 256) ctx.drawImage(th.mid, x, 0);
+    // Parallax en X y en Y (v12): las capas se repiten en vertical al subir; con camY = 0, igual que siempre.
+    const fx = -Math.floor(camX * 0.2) % 640, fy = -Math.floor(camY * 0.2) % H;
+    for (const y of [fy, fy + H]) { ctx.drawImage(th.far, fx, y); ctx.drawImage(th.far, fx + 640, y); }
+    const mx = -Math.floor(camX * 0.5) % 256, my = -Math.floor(camY * 0.5) % H;
+    for (const y of [my, my + H]) for (let x = mx; x < W; x += 256) ctx.drawImage(th.mid, x, y);
   }
 
   ctx.save();
-  ctx.translate(-camX + shake, shake ? Math.round((hash(g.frame, 9) - 0.5) * 4) : 0);
+  ctx.translate(-camX + shake, -camY + (shake ? Math.round((hash(g.frame, 9) - 0.5) * 4) : 0));
   if (levelId === '1-1') {
     // Cartel tutorial (por encima de la cabeza de Pepe).
     rect(ctx, '#1b1226', 52, 66, 132, 58); rect(ctx, '#efe8d4', 54, 68, 128, 54);
@@ -283,14 +323,16 @@ export function drawWorld(ctx, g, art, camX, t, levelId = '', opts = {}) {
 
   ctx.drawImage(art.tiles, 0, 0);
   if (opts.navidad) {   // v11: nieve acumulada y, en el Museo, el árbol junto a la entrada
-    drawSnowCaps(ctx, g.level, camX);
+    drawSnowCaps(ctx, g.level, camX, camY);
     if (levelId === 'museo') drawTree(ctx, 3 * TILE + 8, floorAt(g.level, 3) ?? (g.level.grid.length - 1) * TILE, t, flashes);
   }
   opts.decor?.(ctx);
-  const drawHooks = () => { for (const h of g.level.hooks) th.chandelier ? drawChandelier(ctx, h, t, flashes) : drawHook(ctx, h, t, flashes); };
+  const drawHooks = () => { for (const h of g.level.hooks) th.chandelier ? drawChandelier(ctx, h, t, flashes) : (g.psalmos && drawCandelabroHook(ctx, h, t, art, flashes)) || drawHook(ctx, h, t, flashes); };
   drawHooks();
   for (const c of g.level.checkpoints) {
-    const on = g.checkpoint.x >= c.x;
+    const on = g.psalmos
+      ? g.checkpoint.y < c.y || (g.checkpoint.y === c.y && g.checkpoint.x >= c.x)
+      : g.checkpoint.x >= c.x;
     rect(ctx, '#1b1226', c.x - 1, c.y - 34, 3, 34);
     rect(ctx, on ? '#d8312b' : '#6c6577', c.x + 2, c.y - 34, 18, 10);
     text(ctx, 'JMV', c.x + 3, c.y - 33, { color: on ? '#fff' : '#b9bec6', shadow: null });
@@ -303,17 +345,22 @@ export function drawWorld(ctx, g, art, camX, t, levelId = '', opts = {}) {
     rect(ctx, Math.floor(t * 3) % 2 ? '#ffcf7a' : '#e8a23c', x - 11, y - 40, 22, 40);
     text(ctx, th.goal ?? 'TEATRO', x, y - 60, { color: th.gray ? '#e6e6e6' : '#ffcf7a', align: 'center' });
   }
-  for (const pc of g.pieces) if (!pc.taken) (th.piece === 'luna' ? drawLunaPiece : th.piece === 'sol' ? drawSolPiece : drawCarmesi)(ctx, pc.x, pc.y + Math.round(Math.sin(t * 3 + pc.x) * 2), t);
+  for (const pc of g.pieces) if (!pc.taken) (th.piece === 'luna' ? drawLunaPiece : th.piece === 'sol' ? drawSolPiece : th.piece === 'vidriera' ? (c, x, y, tt) => drawVidrieraPiece(c, x, y, tt, 6, art) : drawCarmesi)(ctx, pc.x, pc.y + Math.round(Math.sin(t * 3 + pc.x) * 2), t);
   for (const it of g.items) if (!it.taken) (it.kind === 'aceite' ? drawAceite : it.kind === 'luz' ? drawLuz : drawItem)(ctx, it, t);
   if (g.alba) drawAlbaWorld(ctx, g, t, flashes);
+  if (g.psalmos) drawPsalmosWorld(ctx, g, t, levelId, art); // v12: haces, placas, rejas y la sombra
 
   drawEnemies(ctx, g, art, t, flashes);
-  if (g.boss && g.boss.kind !== 'mask') drawBoss(ctx, g, art, t, flashes);
+  if (g.boss?.kind === 'sombra') drawSombraBoss(ctx, g, t, art); // v13: La Sombra (4-3)
+  else if (g.boss && g.boss.kind !== 'mask') drawBoss(ctx, g, art, t, flashes);
   if (g.disco && !g.disco.taken && g.boss.deadT > 0.4) {
     const dy = g.disco.y + Math.round(Math.sin(t * 3) * 3);
     if (g.disco.kind === 'mascara') {
       drawMascara(ctx, g.disco.x, dy);
       text(ctx, 'MÁSCARA DE FIESTA', g.disco.x, g.disco.y - 22, { color: '#ffffff', align: 'center' });
+    } else if (g.disco.kind === 'vidriera') {
+      drawVidrieraPiece(ctx, g.disco.x, dy, t, 9, art);
+      text(ctx, 'PIEZA VIDRIERA', g.disco.x, g.disco.y - 22, { color: '#7ad0ff', align: 'center' });
     } else {
       drawDisc(ctx, g.disco.x, dy, t, '#ffd34a', '#fffbe0', 9);
       text(ctx, 'DISCO DE ORO', g.disco.x, g.disco.y - 22, { color: '#ffd34a', align: 'center' });
@@ -356,13 +403,22 @@ export function drawWorld(ctx, g, art, camX, t, levelId = '', opts = {}) {
     if (blink && !flashes) ctx.globalAlpha = 0.55;
     if (p.frozen > 0) ctx.filter = 'brightness(1.7) saturate(0.4)';
     if (!(g.alba && drawAlbaPepe(ctx, g, t, p.x + p.w / 2, p.y + p.h, p.facing < 0))) {
-      drawPepe(ctx, g, art, t, p.x + p.w / 2, p.y + p.h, p.facing < 0);
+      // Atrapado por la camisa: Pepe forcejea de lado a lado dentro de la camisa blanca.
+      const forcejeo = g.captura ? Math.round(Math.sin(t * 26) * 3) : 0;
+      drawPepe(ctx, g, art, t, p.x + p.w / 2 + forcejeo, p.y + p.h, p.facing < 0);
+      if (g.captura) {
+        const cx = p.x + p.w / 2 + forcejeo, feet = p.y + p.h;
+        rect(ctx, '#e8e4da', cx - 11, feet - 34, 22, 24);
+        rect(ctx, '#b9b4a4', cx - 11, feet - 27, 22, 3);
+        rect(ctx, '#b9b4a4', cx - 11, feet - 18, 22, 3);
+        rect(ctx, '#8a8474', cx - 2, feet - 34, 4, 24);
+      }
       if (opts.navidad) drawXmasHat(ctx, p.x + p.w / 2, p.y + p.h, p.facing < 0, { gray: !!th.gray, crouch: p.crouch });   // v11
     }
     ctx.filter = 'none'; ctx.globalAlpha = 1;
   }
   // Noche: oscuridad con el farol de Pepe (y los ojos del Enmascarado, que se ven siempre).
-  if (g.lantern) { drawDarkness(ctx, g, camX, art); drawHooks(); } // los ganchos se ven también a oscuras
+  if (g.lantern) { drawDarkness(ctx, g, camX, art, camY); drawHooks(); } // los ganchos se ven también a oscuras
   // «B» sobre el gancho al que iría el micro si lo lanzas ahora.
   const aim = !p.hooked && g.mic.phase === 'idle' && g.status === 'play' ? aimHook(g) : null;
   if (aim) {
@@ -396,6 +452,9 @@ const BUBBLE = (e) => e.kind === 'titular' ? e.word
 function drawEnemies(ctx, g, art, t, flashes = true) {
   for (const e of g.enemies) {
     if (NOCHE_KINDS.has(e.kind)) { drawNocheEnemy(ctx, g, e, t, art); continue; }
+    if (e.kind === 'chambelan') { drawChambelan(ctx, g, e, t, art); continue; } // v12 fase 2: atlas nb3
+    if (e.kind === 'codependientes') { drawCodependientes(ctx, g, e, t, art); continue; }
+    if (e.kind === 'camisa') { drawCamisa(ctx, g, e, t, art); continue; }
     if (!e.alive && e.deadT > 0.8) continue;
     const fx = e.x + e.w / 2, fy = e.y + e.h, flip = e.facing < 0;
     const carm = e.kind === 'rumor' || e.kind === 'traidor';
@@ -410,7 +469,7 @@ function drawEnemies(ctx, g, art, t, flashes = true) {
       continue;
     }
     let key = loop(sheet, A[0], t, e.kind === 'titular' ? 8 : 6);
-    if (e.kind === 'paparazzi' && e.state !== 'walk') key = e.state === 'flash' ? 'papFlash0' : 'papAim0';
+    if (e.kind === 'paparazzi' && e.state !== 'walk') key = e.state === 'flash' ? 'papFlash0' : 'papWalk0';
     if (e.kind === 'reportero' && (e.state === 'dash' || e.state === 'windup')) key = 'repDash0';
     if (e.kind === 'reportero' && e.state === 'rest') key = 'repWalk0';
     if (e.kind === 'rumor' && e.state === 'dive') key = 'rumorDive0';
@@ -502,10 +561,14 @@ function pepeFrame(g, t, art) {
 
 // Pepe con su traje. Los trajes solo traen 4 poses (reposo, correr, saltar, lanzar): el resto usa la más parecida.
 const POSE = { idle: 'idle', run: 'run', jump: 'jump', throw: 'throw', land: 'idle', crouch: 'idle', ko: 'idle', win: 'idle', hurt: 'jump', shout: 'throw' };
+// El traje azul de Psalmos trae ciclo de correr de 4 fotogramas (nb3, fase 2).
 function pepeSprite(ctx, g, art, t, x, y, flip, pepe, costumes) {
   const key = pepeFrame(g, t, art);
   if (!art.costume || art.costume === 'clasico') return sprite(ctx, pepe, key, x, y, flip);
   const pose = POSE[key.replace(/\d+$/, '')] ?? 'idle';
+  if (art.costume === 'psalmos' && pose === 'run') {
+    return sprite(ctx, costumes, `psalmos_run${Math.floor(t * 11) % 4}`, x, y, flip);
+  }
   const bob = pose === 'run' ? Math.floor(t * 12) % 2 : 0;
   sprite(ctx, costumes, `${art.costume}_${pose}`, x, y - bob, flip);
 }
@@ -526,7 +589,7 @@ export function drawCostume(ctx, art, id, pose, x, y, flip = false) {
 
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-const BOSS_NAME = { flash: 'CÁMARA FLASH-BOT', mask: 'EL ENMASCARADO' };
+const BOSS_NAME = { flash: 'CÁMARA FLASH-BOT', mask: 'EL ENMASCARADO', sombra: 'LA SOMBRA · LUZ DE LA VIDRIERA' };
 // v9.4: las «notas» (dato del Titular, pensamiento y aviso de objeto) se pueden quitar desde Opciones.
 export function hudNotes(g, opts = {}) {
   if (opts.notas === false) return { pop: null, thought: null, hint: null };
@@ -543,11 +606,12 @@ export function drawHud(ctx, g, levelName = '', t = 0, art = null, opts = {}) {
   } else {
     for (let i = 0; i < 3; i++) text(ctx, '♥', 6 + i * 9, 5, { color: i < g.hearts ? '#ff5a4f' : '#4a4060' });
     text(ctx, String(g.score).padStart(7, '0'), 36, 5, { color: '#ffffff' });
-    if (art?.theme?.piece === 'luna') drawLunaPiece(ctx, 86, 9, 0, 4); else drawCarmesi(ctx, 86, 9, 0, 4);
+    if (art?.theme?.piece === 'luna') drawLunaPiece(ctx, 86, 9, 0, 4); else if (art?.theme?.piece === 'vidriera') drawVidrieraPiece(ctx, 86, 9, 0, 4, art); else drawCarmesi(ctx, 86, 9, 0, 4);
     text(ctx, `${g.piezas}/${g.pieces.length}`, 94, 5);
     text(ctx, clock(g.time), 124, 5, { color: '#b9c0d0' });
   }
   text(ctx, levelName, W - 6, 5, { align: 'right', color: '#ffcf7a' });
+  if (g.captura) drawCaptura(ctx, g, t); // minijuego de escape de la camisa
   // Ovación: barra que carga el Solo de guitarra (no en el paseo de Alba).
   const full = g.ovacion >= OVATION.max;
   if (!g.alba) {
@@ -569,10 +633,12 @@ export function drawHud(ctx, g, levelName = '', t = 0, art = null, opts = {}) {
   // Vida del jefe.
   const b = g.boss;
   if (b && b.alive) {
-    const maxHp = b.kind === 'mask' ? MASK.hp : BOSS.hp, seg = Math.floor(120 / maxHp);
+    // La Sombra no tiene vida: su barra es la luz que se va abriendo (3 aperturas).
+    const maxHp = b.kind === 'mask' ? MASK.hp : b.kind === 'sombra' ? b.maxHp : BOSS.hp, seg = Math.floor(120 / maxHp);
+    const filled = b.kind === 'sombra' ? b.aperturas : b.hp;
     text(ctx, BOSS_NAME[b.kind] ?? '', W / 2, H - 20, { align: 'center', color: '#ffcf7a' });
     rect(ctx, '#1b1226', W / 2 - 61, H - 11, 122, 8);
-    for (let i = 0; i < maxHp; i++) rect(ctx, i < b.hp ? (b.phase === 2 ? '#ff5a4f' : '#d8312b') : '#3a2050', W / 2 - 60 + i * seg, H - 10, seg - 1, 6);
+    for (let i = 0; i < maxHp; i++) rect(ctx, i < filled ? (b.kind === 'sombra' ? '#ffcf7a' : b.phase === 2 ? '#ff5a4f' : '#d8312b') : '#3a2050', W / 2 - 60 + i * seg, H - 10, seg - 1, 6);
   }
   // Pensamiento de Pepe al tocar un checkpoint (ficción).
   const zones = {};   // v9.6: dónde quedó cada nota, para saltarla con un toque
@@ -686,20 +752,21 @@ const ease = (x) => Math.max(0, Math.min(1, x));
 const BOSS_CARD = {
   flash: { world: 'JEFE · MUNDO 1', name: 'CÁMARA FLASH-BOT', sub: '«LA PRENSA ROSA»', bg: '#7a0e1e', sub2: '#ffb3b3' },
   mask: { world: 'JEFE · MUNDO 2', name: 'EL ENMASCARADO', sub: '«EL ANFITRIÓN»', bg: '#1a1a1a', sub2: '#d0d0d0' },
+  sombra: { world: 'JEFE · MUNDO 4', name: 'LA SOMBRA', sub: '«LA ESQUINA»', bg: '#16264c', sub2: '#7ad0ff' },
 };
 export function drawIntro(ctx, g, camX, t, opts = {}) {
   const it = g.intro, b = g.boss;
   if (!it || !b) return;
   const out = ease((INTRO.total - it.t) / 0.3), inn = ease(it.t / 0.4);
   // Luz baja con un foco sobre el escenario (sin destellos).
-  const bx = b.x + b.w / 2 - camX, by = b.y + b.h / 2 - it.drop;
+  const bx = b.x + b.w / 2 - camX, by = b.y + b.h / 2 - (b.kind === 'sombra' ? 0 : it.drop) - (opts.camY ?? 0); // v13: arena vertical
   ctx.save();
   ctx.globalAlpha = 0.5 * inn * out;
   ctx.fillStyle = '#05010a';
   ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(bx, by, 56 + (it.landed ? 6 : 0), 0, Math.PI * 2); ctx.fill('evenodd');
   ctx.restore();
   // Focos del jefe que se encienden al aterrizar.
-  if (it.landed && opts.flashes !== false) {
+  if (it.landed && opts.flashes !== false && b.kind !== 'sombra') {
     const k = ease((it.t - INTRO.dropEnd) / 0.5) * out;
     ctx.save(); ctx.globalAlpha = 0.35 * k; ctx.fillStyle = '#fff2c0';
     for (const dx of [-12, 10]) { ctx.beginPath(); ctx.arc(bx + dx * (b.facing < 0 ? -1 : 1), b.y - 14, 8, 0, Math.PI * 2); ctx.fill(); }
@@ -719,7 +786,7 @@ export function drawIntro(ctx, g, camX, t, opts = {}) {
   }
   if (it.t >= INTRO.fight) {
     const k = ease((it.t - INTRO.fight) / 0.15);
-    text(ctx, '¡A ESCENA!', W / 2, 100 - (1 - k) * 10, { scale: 3, align: 'center', color: '#ffcf7a' });
+    text(ctx, b.kind === 'sombra' ? '¡A LA LUZ!' : '¡A ESCENA!', W / 2, 100 - (1 - k) * 10, { scale: 3, align: 'center', color: '#ffcf7a' });
   }
   if (it.t >= INTRO.skip && bar > 8) text(ctx, 'A: SALTAR', W - 6, H - 15, { align: 'right', color: '#8a7a9a', shadow: null });
 }

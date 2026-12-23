@@ -7,11 +7,17 @@ import { TILE } from '../game/constants.js';
 // v8.2 (ayudas): 'J' Púa de guitarra, 'Z' Antifaz de la fiesta.
 // v8.1 (disfrazados): 'K' Gigante cosido, 'N' Hombre invisible, 'U' Hombre anfibio, 'Q' La Llorona, 'X' Charro Negro.
 // v10 (Alba): '~' plataforma de luz, 'I' recuerdo, 'D' noria, '@' Luz del Alba, 'S' atril, 'b' banca, 'n' jefe La Nostalgia.
+// v12 (Psalmos): 'j' Chambelán, 'p' placa de presión (la pisa la sombra), 'r' reja (sólida cerrada),
+// 'v' haz de vidriera (zona de luz: la sombra no entra), 'y' Codependientes (pareja con cadena).
+// v13 (Psalmos 4-2/4-3): 's' jefa La Sombra, 'f' figura fetal de la esquina, 'c' campana que se
+// toca con el micrófono para abrir más luz, 'u' haz dormido (se enciende con cada apertura).
+// Placas y rejas contiguas forman una sola pieza y se emparejan por orden de lectura del mapa:
+// la 1.ª placa abre la 1.ª reja, etc.
 export function parseLevel(text) {
   const rows = text.split('\n');
   const h = rows.length, w = Math.max(...rows.map((r) => r.length));
   const L = { w, h, grid: [], player: null, enemies: [], pieces: [], hooks: [], checkpoints: [], items: [], boss: null, goal: null,
-    lights: [], recuerdos: [], wheels: [], pasajes: [], bancas: [], nostalgia: null };
+    lights: [], recuerdos: [], wheels: [], pasajes: [], bancas: [], nostalgia: null, plates: [], gates: [], beams: [], dormantBeams: [], bells: [], fetal: null };
   rows.forEach((row, ty) => {
     let out = '';
     for (let tx = 0; tx < w; tx++) {
@@ -50,7 +56,18 @@ export function parseLevel(text) {
       else if (c === 'S') L.pasajes.push(feet);
       else if (c === 'b') L.bancas.push(feet);
       else if (c === 'n') L.nostalgia = feet;
-      out += '#=^'.includes(c) ? c : '.';
+      // v12 · Psalmos: la reja nace cerrada (sólida en la rejilla; psalmos.js la abre y cierra).
+      else if (c === 'j') L.enemies.push({ ...feet, kind: 'chambelan' });
+      else if (c === 'y') L.enemies.push({ ...feet, kind: 'codependientes' });
+      else if (c === 'k') L.enemies.push({ ...feet, kind: 'camisa' }); // camisa de fuerza (Padre Nuestro)
+      else if (c === 'p') L.plates.push({ tx, ty });
+      else if (c === 'r') L.gates.push({ tx, ty });
+      else if (c === 'v') L.beams.push({ tx, ty });
+      else if (c === 's') L.boss = { ...feet, kind: 'sombra' };
+      else if (c === 'f') L.fetal = feet;
+      else if (c === 'c') L.bells.push(center);
+      else if (c === 'u') L.dormantBeams.push({ tx, ty });
+      out += '#=^'.includes(c) ? c : c === 'r' ? '#' : '.';
     }
     L.grid.push(out);
   });

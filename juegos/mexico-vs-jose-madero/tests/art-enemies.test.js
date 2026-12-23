@@ -26,7 +26,7 @@ describe('atlas de sprites (A1)', () => {
 
   test('enemigos con todas sus animaciones', () => {
     // v5: hoja de prensa de Gemini (espera + caminar, ataque, daño, derrota por personaje).
-    checkAtlas(ENEMIES_META, { titularWalk: 2, titularAtk: 1, titularHurt: 1, titularKo: 1, papWalk: 2, papAim: 1, papFlash: 1, papHurt: 1, papKo: 1, repWalk: 2, repDash: 1, repHurt: 1, repKo: 1 });
+    checkAtlas(ENEMIES_META, { titularWalk: 4, titularAtk: 1, titularHurt: 1, titularKo: 1, papWalk: 4, papAim: 1, papFlash: 1, papHurt: 1, papKo: 1, repWalk: 4, repDash: 1, repHurt: 1, repKo: 1 });
   });
 
   test('v5: jefe Flash-Bot con 12 poses y Rumor Volador con 6', () => {

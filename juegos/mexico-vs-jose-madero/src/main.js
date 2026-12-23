@@ -11,6 +11,8 @@ import { HUB, createHub, doorAt } from './game/museum.js';
 import { WORLD_1 } from './data/world1.js';
 import { WORLD_2 } from './data/world2.js';
 import { WORLD_3 } from './data/world3.js';
+import { WORLD_4 } from './data/world4.js';
+import { ERA_FACTS_W4, CHAPTERS_W4, LEVEL_CARDS_W4 } from './data/psalmos-story.js';
 import { ERA_FACTS_W3, CHAPTERS_W3, LEVEL_CARDS_W3, PASAJES_POR_NIVEL } from './data/alba-story.js';
 import { worldById, WORLDS } from './data/worlds.js';
 import { ERA_FACTS_W1, CHAPTERS_W1, LEVEL_CARDS_W1 } from './data/carmesi-story.js';
@@ -26,9 +28,21 @@ ctx.imageSmoothingEnabled = false;
 const audio = createAudio();
 
 // ── Guardado y opciones (spec §3.0f A–B) ────────────────
+// ?solo=psalmos: prueba directa del Mundo 4 con save en memoria (mundos 1–3 completados);
+// nunca toca el localStorage real del jugador. Útil en el teléfono, sin depender de archivos.
+const SOLO = new URLSearchParams(location.search).get('solo');
 let storage = null;
-try { storage = window.localStorage; } catch { /* sin almacenamiento: el juego sigue en memoria */ }
+if (!SOLO) try { storage = window.localStorage; } catch { /* sin almacenamiento: el juego sigue en memoria */ }
 const save = createSave(storage);
+if (SOLO === 'psalmos') {
+  save.data.worlds = {
+    carmesi: { cleared: ['1-1', '1-2', '1-3'], best: {} },
+    noche: { cleared: ['2-1', '2-2', '2-3'], best: {} },
+    alba: { cleared: ['3-1', '3-2', '3-3'], best: {} },
+  };
+  save.data.unlocked = ['clasico', 'vampiro', 'alba', 'psalmos'];
+  save.data.seenPrologue = true;
+}
 const opt = save.data.options;
 const musicBtn = document.getElementById('music');
 function setMusic(on) {
@@ -51,6 +65,7 @@ const WORLD_DATA = {
   carmesi: { n: 1, levels: WORLD_1, facts: ERA_FACTS_W1, chapters: CHAPTERS_W1, cards: LEVEL_CARDS_W1 },
   noche: { n: 2, levels: WORLD_2, facts: ERA_FACTS_W2, chapters: CHAPTERS_W2, cards: LEVEL_CARDS_W2 },
   alba: { n: 3, levels: WORLD_3, facts: ERA_FACTS_W3, chapters: CHAPTERS_W3, cards: LEVEL_CARDS_W3 },
+  psalmos: { n: 4, levels: WORLD_4, facts: ERA_FACTS_W4, chapters: CHAPTERS_W4, cards: LEVEL_CARDS_W4 }, // v13: 4-1, 4-2 y 4-3
 };
 const piecesIn = (map) => (map.match(/\*/g) || []).length;
 function museumInfo() {
@@ -64,7 +79,7 @@ function museumInfo() {
 
 // ── Estado ──────────────────────────────────────────────
 const hub = createHub();
-let screen = 'title', back = 'title', camX = 0, cam = null, t = 0, paused = false, card = null, screenT = 0;
+let screen = 'title', back = 'title', camX = 0, camY = 0, cam = null, t = 0, paused = false, card = null, screenT = 0;
 let game, art, run = null, museumDoor = null, toast = null, toastT = 0, endInfo = {};
 import { guideOf } from './data/guia.js';
 import { albumFor, PLATAFORMAS } from './data/escuchar.js';
@@ -88,7 +103,8 @@ function enterMuseum(atDoor = null, returning = false) {
   art = createArt(game.level, 'museo', { costume: costumeFor(save, 'carmesi') });
   const d = atDoor && hub.doors.find((x) => x.id === atDoor);
   if (d) { game.player.x = d.x - game.player.w / 2; game.player.facing = 1; }
-  cam = createCamera(game.player.x + game.player.w / 2, game.level.w * 16, game.player.facing);
+  cam = createCamera(game.player.x + game.player.w / 2, game.level.w * 16, game.player.facing,
+    game.player.y + game.player.h / 2, game.level.h * 16);
   screen = 'museum'; screenT = 0;
 }
 
@@ -96,9 +112,11 @@ function loadLevel(i, c = {}) {
   const wd = WORLD_DATA[run.world], L = wd.levels[i];
   run.idx = i; run.carry = c; run.levelStart = { ...c };
   game = createGame(L.map, c, { facts: wd.facts, assist: opt.assist, lantern: L.lantern, thoughts: PENSAMIENTOS[run.world],
-    alba: run.world === 'alba' ? { start: PASAJES_POR_NIVEL[L.id] ?? 0 } : null });
+    alba: run.world === 'alba' ? { start: PASAJES_POR_NIVEL[L.id] ?? 0 } : null,
+    psalmos: run.world === 'psalmos' ? (L.psalmos ?? 'aliada') : null });
   art = createArt(game.level, L.theme, { costume: costumeFor(save, run.world) });
-  cam = createCamera(game.player.x + game.player.w / 2, game.level.w * 16, game.player.facing);
+  cam = createCamera(game.player.x + game.player.w / 2, game.level.w * 16, game.player.facing,
+    game.player.y + game.player.h / 2, game.level.h * 16);
 }
 const showCard = (c) => { card = c; screen = 'card'; screenT = 0; };
 function startLevel(i, c) {
@@ -131,7 +149,7 @@ function finishLevel() {
   const fact = { kind: 'fact', facts: wd.cards[L.id].facts };
   if (next) {
     fact.then = () => startLevel(run.idx + 1, c);
-    showCard({ kind: 'clear', id: L.id, time: game.time, score: game.score, piezas: game.piezas, total: game.pieces.length, next: `${next.id} ${next.name}`, unlocks: nuevos, pieceName: { noche: 'LUNAS', alba: 'SOLES' }[run.world] ?? 'CARMESÍS', pasajes: game.alba ? `PASAJES ${game.alba.leidos.length + game.alba.start}/10` : null, then: () => showCard(fact) });
+    showCard({ kind: 'clear', id: L.id, time: game.time, score: game.score, piezas: game.piezas, total: game.pieces.length, next: `${next.id} ${next.name}`, unlocks: nuevos, pieceName: { noche: 'LUNAS', alba: 'SOLES', psalmos: 'VIDRIERAS' }[run.world] ?? 'CARMESÍS', pasajes: game.alba ? `PASAJES ${game.alba.leidos.length + game.alba.start}/10` : null, then: () => showCard(fact) });
   } else {
     const w = worldById(run.world);
     endInfo = { title: `¡MUNDO ${wd.n} COMPLETADO!`, lines: [...nuevos, run.world === 'carmesi' ? 'SE ABRIÓ LA PUERTA DE NOCHE EN EL MUSEO' : `${w.name} YA ESTÁ EN TU MUSEO`] };
@@ -166,13 +184,19 @@ addEventListener('keyup', (e) => { if (KEYS[e.code]) held[KEYS[e.code]] = false;
 // Controles táctiles. En iOS, mantener pulsado selecciona texto y abre el menú «Copiar / Traducir»,
 // y el botón se queda pegado: se bloquean esos gestos y cualquier interrupción suelta los botones.
 const touching = new Map(); // pointerId → botón
+// 🐞 Psalmos en teléfono: los bancos del ascenso son peldaños de 3 tiles (48 px) y un toque
+// corto en A (≤0,10 s) solo salta ~37 px por el corte de salto: Pepe se quedaba abajo sin
+// poder subir. En táctil, tocar A cuenta como salto sostenido mínimo de 12 pasos (0,2 s,
+// ~60 px); el teclado conserva el salto variable. De paso, un toque entre dos muestreos
+// del bucle ya no se pierde en partida (el latch solo llegaba a los menús).
+let touchJumpT = 0;
 const release = (k) => { held[k] = false; document.querySelector(`[data-btn="${k}"]`)?.classList.remove('on'); };
 // 🐞 v9.1: al soltar todo por una interrupción también se borran las pulsaciones pendientes (si no, una ▶ «enganchada»
 // abría la guía desde la pausa sin querer).
-const releaseAll = () => { touching.clear(); for (const b of document.querySelectorAll('[data-btn]')) release(b.dataset.btn); for (const k in latch) latch[k] = false; };
+const releaseAll = () => { touching.clear(); touchJumpT = 0; for (const b of document.querySelectorAll('[data-btn]')) release(b.dataset.btn); for (const k in latch) latch[k] = false; };
 for (const btn of document.querySelectorAll('[data-btn]')) {
   const k = btn.dataset.btn;
-  const on = (e) => { e.preventDefault(); touching.set(e.pointerId, k); held[k] = true; if (k in latch) latch[k] = true; btn.classList.add('on'); audio.unlock(); };
+  const on = (e) => { e.preventDefault(); touching.set(e.pointerId, k); held[k] = true; if (k in latch) latch[k] = true; if (k === 'jump') touchJumpT = 12; btn.classList.add('on'); audio.unlock(); };
   const off = (e) => { e.preventDefault(); touching.delete(e.pointerId); release(k); };
   btn.addEventListener('pointerdown', on);
   btn.addEventListener('pointerup', off);
@@ -190,7 +214,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { rel
 musicBtn.addEventListener('click', () => { setMusic(!opt.music); save.commit(); });
 notesBtn?.addEventListener('click', () => { setNotes(!opt.notas); save.commit(); });
 document.getElementById('pause')?.addEventListener('click', () => { if (screen === 'play') paused = !paused; });
-let tapStart = false;
+let tapStart = false, tapMic = false;
 cv.addEventListener('pointerdown', (e) => {
   audio.unlock();
   if (screen === 'campanero') return;   // v12: en el campanero, tocar la pantalla no es la campana 4
@@ -199,7 +223,9 @@ cv.addEventListener('pointerdown', (e) => {
     const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
     if (Object.values(noteZones).some((z) => x >= z.x - 6 && x <= z.x + z.w + 6 && y >= z.y - 6 && y <= z.y + z.h + 6)) { e.preventDefault(); skipNote(); return; }
   }
-  tapStart = true;
+  // En el Museo, tocar la pantalla frente a una puerta la abre (equivale a B, sin buscar el botón).
+  if (screen === 'museum' && museumDoor) tapMic = true;
+  else tapStart = true;
 });
 skipBtn?.addEventListener('click', skipNote);
 
@@ -317,14 +343,20 @@ function frame(now) {
   const btn = { left: held.left || gp.left, right: held.right || gp.right, jump: held.jump || gp.jump, mic: held.mic || gp.mic, special: held.special || gp.special };
   while (acc >= DT) {
     acc -= DT; t += DT; screenT += DT;
-    const pr = { left: (btn.left && !prev.left) || latch.left, right: (btn.right && !prev.right) || latch.right, jump: (btn.jump && !prev.jump) || latch.jump || tapStart, mic: (btn.mic && !prev.mic) || latch.mic, special: (btn.special && !prev.special) || latch.special };
-    prev = { ...btn }; tapStart = false;
+    const pr = { left: (btn.left && !prev.left) || latch.left, right: (btn.right && !prev.right) || latch.right, jump: (btn.jump && !prev.jump) || latch.jump || tapStart, mic: (btn.mic && !prev.mic) || latch.mic || tapMic, special: (btn.special && !prev.special) || latch.special };
+    prev = { ...btn }; tapMic = false;
+    // Un toque durante la guarda anti-salto de viñetas/tarjetas no se pierde: espera a que pase.
+    if (!(['prologue', 'cutscene'].includes(screen) && screenT <= 0.4) && !(screen === 'card' && screenT <= 0.6)) tapStart = false;
     for (const k in latch) latch[k] = false;
-    if (screen === 'campanero') {   // v12: minijuego «El campanero»
+    // Salto táctil mínimo: solo en partida/Museo (un toque en viñetas no salta al entrar).
+    if (!['play', 'museum'].includes(screen)) touchJumpT = 0;
+    const stepBtn = touchJumpT > 0 ? { ...btn, jump: true } : btn;
+    if (touchJumpT > 0) touchJumpT--;
+    if (screen === 'campanero') {   // v12: minijuego «El campanero» (módulo disponible; sin colocar en ningún nivel)
       audio.play(stepCampanero(campa, { ...pr, special: pr.special || escPressed }, DT));
       if (campa.phase === 'done') endCampanero();
     } else if (screen === 'title') {
-      if (pr.jump) { audio.unlock(); if (save.data.seenPrologue) enterMuseum('carmesi'); else { prologueIdx = 0; screen = 'prologue'; screenT = 0; } }
+      if (pr.jump) { audio.unlock(); if (save.data.seenPrologue) enterMuseum(SOLO === 'psalmos' ? 'psalmos' : 'carmesi'); else { prologueIdx = 0; screen = 'prologue'; screenT = 0; } }
       else if (pr.mic) openOptions('title');
     } else if (screen === 'prologue') {
       // Prólogo (spec §1.1b): A avanza, B lo salta. Solo la primera vez.
@@ -346,7 +378,7 @@ function frame(now) {
       if (pr.mic || escPressed) { screen = guideBack; screenT = 0; }
     } else if (screen === 'options') stepOptions(pr);
     else if (screen === 'gallery') stepGallery(pr);
-    else if (screen === 'museum') stepMuseum(btn, pr);
+    else if (screen === 'museum') stepMuseum(stepBtn, pr);
     else if (screen === 'play') {
       if (paused) {
         if (pr.jump) paused = false;
@@ -354,7 +386,7 @@ function frame(now) {
         else if (pr.left) enterMuseum(run.world);
         else if (pr.right) { guideSel = 0; guideBack = 'play'; screen = 'guide'; screenT = 0; }
       } else {
-        stepGame(game, btn);
+        stepGame(game, stepBtn);
         audio.play(game.events);
         explainFirstTime();
         // Jefe vencido: pose de festejo (3 s, A la salta a los 0,5 s) antes de las tarjetas.
@@ -374,10 +406,14 @@ function frame(now) {
   const p = game.player;
   const duel = game.boss && game.boss.alive;
   const target = duel ? (p.x + p.w / 2 + game.boss.x + game.boss.w / 2) / 2 + W * 0.08 : p.x + p.w / 2;
-  camX = stepCamera(cam, target, game.level.w * 16, duel ? 0 : p.facing);
+  camX = stepCamera(cam, target, game.level.w * 16, duel ? 0 : p.facing, p.y + p.h / 2, game.level.h * 16);
+  camY = cam.y; // v12: 0 en los mundos horizontales (14 tiles de alto)
   const where = screen === 'title' ? 'titulo' : (screen === 'museum' || screen === 'gallery' || (screen === 'options' && back === 'museum')) ? 'museo' : run?.world ?? 'museo';
+  // v13: Psalmos y La Sombra tienen tema chiptune propio (original).
+  audio.setMood(run?.world === 'psalmos' && ['play', 'victory', 'card'].includes(screen)
+    ? (game.boss?.kind === 'sombra' && game.boss.alive ? 'psalmos-jefe' : 'psalmos') : 'base');
   const xmas = navidadOn(hoy(), opt, where);   // v11
-  const vis = { flashes: opt.flashes, shake: opt.shake, navidad: xmas };
+  const vis = { flashes: opt.flashes, shake: opt.shake, navidad: xmas, camY };
   if (screen === 'guide') drawGuide(ctx, guideSel, t); // la guía ocupa toda la pantalla
   else if (screen === 'campanero') drawCampanero(ctx, campa, t, drawText, { flashes: opt.flashes, touch: matchMedia('(pointer: coarse)').matches, best: save.data.campanero ?? 0 });
   else if (screen === 'prologue') drawPrologue(ctx, PROLOGO[prologueIdx], prologueIdx, screenT, art, opt.flashes);
@@ -431,7 +467,7 @@ window.__jmv = {
   goto(i, world = run?.world ?? 'carmesi') { if (!run || run.world !== world) run = { world, idx: 0, carry: {}, levelStart: {}, time: 0 }; loadLevel(i, run.carry); screen = 'play'; },
   museum(door) { enterMuseum(door); },
 };
-enterMuseum('carmesi'); screen = 'title';
+enterMuseum(SOLO === 'psalmos' ? 'psalmos' : 'carmesi'); screen = 'title';
 art.ready.then(() => requestAnimationFrame(frame));
 
 // Escalado: entero cuando cabe (píxeles nítidos); fraccionario en pantallas pequeñas.

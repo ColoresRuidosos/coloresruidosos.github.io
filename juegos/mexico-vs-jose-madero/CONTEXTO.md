@@ -58,7 +58,17 @@
   - **Pensamiento 2** acortado para la burbuja: «SI ME DETENGO, ALGO ME JALA HACIA ATRÁS.».
 - **Pendiente del usuario:** los fragmentos de letras.
 
-### 0.2 «Yo contra mi corazón» (minijuego, en la web)
+### 0.2 Mundo 4 «Psalmos» (jugable entero, v12/v13 · dic 2026)
+Ascenso vertical real por una catedral azul con tu sombra copiándote con 0,8 s de retraso
+(cámara Y). 4-1 «La Nave»: la sombra aliada pisa placas y abre rejas. 4-2 «El Coro»: la
+sombra empuja sin dañar y copia tu micrófono (los haces de vidriera son el refugio),
+Codependientes con furia y cadena, Chambelanes en formación sincronizada. 4-3 «La Esquina»:
+La Sombra se separa de la figura fetal; acción suave con final de paseo — no se le pega, se
+la guía a los haces y la campana abre la luz; a la tercera apertura se encoge y se funde con
+Pepe y cae la pieza Vidriera. Caer regresa al checkpoint del piso sin perder corazón. Arte
+nb3, temas chiptune propios, datos P1–P5 verificados. Giallo sigue «próximamente».
+
+### 0.3 «Yo contra mi corazón» (minijuego, en la web)
 - **Qué es:** juego de ritmo y box (Pepe de payaso contra un corazón) con «Teoremas, etc.», que es excepción de licencia aceptada por el usuario.
 - **Dónde:** `juegos/yo-contra-mi-corazon/`, publicado en `/games/yo-contra-mi-corazon/`. Su spec está en `specs/` y la del reel en `reel/spec.md`.
 - **Solo la semana del 9 al 15 nov 2026:** la tarjeta de Games tiene `hasta` y desaparece sola. Después del cierre, el juego muestra «ESTE JUEGO YA TERMINÓ» y el ranking final.

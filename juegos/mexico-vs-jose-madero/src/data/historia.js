@@ -16,6 +16,7 @@ export const RECUERDOS = {
   carmesi: { kind: 'ficcion', year: 2016, title: 'EMPEZAR DE CERO', lines: ['CARMESÍ, 2016.', 'ME ACUERDO: EMPECÉ DE NUEVO, YO SOLO.'] },
   noche: { kind: 'ficcion', year: 2017, title: 'DEBAJO DE LA MÁSCARA', lines: ['NOCHE, 2017.', 'ME ACUERDO: DEBAJO DE CADA MÁSCARA', 'HAY ALGUIEN COMO YO.'] },
   alba: { kind: 'ficcion', year: 2018, title: 'SEGUIR ADELANTE', lines: ['ALBA, 2018.', 'ME ACUERDO: LA NOSTALGIA ES BONITA,', 'PERO EL SOL SALE HACIA ADELANTE.'] },
+  psalmos: { kind: 'ficcion', year: 2019, title: 'CAMINAR CON ELLA', lines: ['PSALMOS, 2019.', 'ME ACUERDO: MI SOMBRA', 'CAMINABA CONMIGO.'] },
 };
 
 // Tarjeta «RECUERDO RECUPERADO» de un mundo. El kind va al final: RECUERDOS trae kind 'ficcion' (v9.3).
@@ -46,6 +47,18 @@ export const PENSAMIENTOS = {
     'DE NIÑO, ESTA RUEDA ME PARECÍA ENORME.',
     '¿Y SI ME QUEDO A VIVIR EN EL RECUERDO?',
     'YA CASI SALE EL SOL. SIGO.',
+  ],
+  psalmos: [
+    'MI SOMBRA VA DETRÁS… ¿O DELANTE?',
+    'LA LUZ LA DETIENE. A MÍ NO.',
+    'SUBIR CUESTA MENOS DE DOS EN DOS.',
+    'AHÍ ARRIBA ESTÁ LA VIDRIERA.',
+    'AHORA EMPUJA. ¿QUÉ LE HICE?',
+    'EN LA LUZ NO ME ALCANZA.',
+    'EL VALS SE BAILA DE TRES EN TRES.',
+    'ESOS DOS NO SE SUELTAN NI ENFADADOS.',
+    'CASI ARRIBA. NO TE QUEDES ATRÁS.',
+    'AHÍ ESTÁ. EN LA ESQUINA.',
   ],
 };
 

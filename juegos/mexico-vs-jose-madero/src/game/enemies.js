@@ -128,6 +128,61 @@ function stepTraidor(g, e, k) {
   }
 }
 
+// Chambelán (Psalmos): vals en tres tiempos — paso, paso, giro quieto — así su avance es
+// predecible y se le pisa entre giros. Todos comparten reloj (e.t nace a 0) y patrullan el
+// mismo tramo alrededor de su casa: en grupo bailan en formación sincronizada, una puerta
+// rítmica que se abre en el giro (4-2 «El Coro»).
+function stepChambelan(g, e, k) {
+  const phase = e.t % k.vals;
+  e.spin = phase >= 1.2; // el giro: quieto, dando la vuelta (lo dibuja draw-psalmos)
+  e.dir ??= -1;
+  if (e.spin) { e.vx = 0; patrol(g, e); e.facing = e.dir; return; }
+  e.vx = e.dir * (phase < 0.6 ? k.speed : k.speed * 0.55);
+  const r = patrol(g, e);
+  if (r.hitX || r.ledge) e.dir = -e.dir;
+  if (e.x - e.home.x > 44) { e.x = e.home.x + 44; e.dir = -1; }
+  if (e.x - e.home.x < -44) { e.x = e.home.x - 44; e.dir = 1; }
+  e.facing = e.dir;
+}
+
+// Codependientes (Psalmos): pareja unida por la cadena. Patrullan unidos; al vencer a uno
+// (game.js marca e.furia) el otro se enfurece y corre hacia Pepe arrastrando la cadena.
+// Hay que vencer a los dos.
+function stepCodependientes(g, e, k) {
+  if (e.stun > 0) { e.stun -= DT; e.vx = 0; patrol(g, e); return; }
+  if (!e.furia) { patrol(g, e, k.speed); return; }
+  const p = g.player;
+  const dx = p.x + p.w / 2 - (e.x + e.w / 2);
+  const sameFloor = Math.abs((p.y + p.h) - (e.y + e.h)) < 56;
+  if (sameFloor && Math.abs(dx) < k.sight) {
+    e.vx = Math.sign(dx) * k.furiaSpeed;
+    e.facing = Math.sign(dx) || e.facing;
+  }
+  const r = patrol(g, e, Math.abs(e.vx) || k.speed);
+  if (r.ledge && !sameFloor) e.vx = e.facing * k.furiaSpeed; // sin Pepe a su altura, sigue de ronda
+}
+
+// Camisa de fuerza («Padre Nuestro»): patrulla a tumbos (la velocidad oscila con su
+// balanceo) y si ve a Pepe a su altura se le acerca tambaleándose para atraparlo.
+// Aturdida tras un escape (e.stun) se queda sentada unos segundos.
+function stepCamisa(g, e, k) {
+  if (e.stun > 0) { e.stun -= DT; e.vx = 0; patrol(g, e); return; }
+  const p = g.player;
+  const dx = p.x + p.w / 2 - (e.x + e.w / 2);
+  const sameFloor = Math.abs((p.y + p.h) - (e.y + e.h)) < 40;
+  const tumbo = 0.55 + 0.45 * Math.sin(e.t * 5.2); // pasos cortos y largos, como mareada
+  if (sameFloor && Math.abs(dx) < k.sight && g.invuln <= 0) {
+    e.state = 'chase';
+    e.vx = Math.sign(dx) * k.chase * tumbo;
+    e.facing = Math.sign(dx) || e.facing;
+    const r = patrol(g, e, Math.abs(e.vx));
+    if (r.ledge) e.vx = 0; // no se tira por el borde persiguiendo
+  } else {
+    e.state = 'walk';
+    patrol(g, e, k.speed * tumbo);
+  }
+}
+
 export function stepEnemy(g, e) {
   if (!e.alive) { e.deadT += DT; return; }
   const k = ENEMY[e.kind];
@@ -143,6 +198,9 @@ export function stepEnemy(g, e) {
   else if (e.kind === 'charro') stepReportero(g, e, e.unmasked ? { ...k, speed: k.speed2, dashSpeed: k.dashSpeed2 } : k);
   else if (e.kind === 'murcielago') stepMurcielago(g, e, k);
   else if (e.kind === 'fantasma') stepFantasma(g, e, k);
+  else if (e.kind === 'chambelan') stepChambelan(g, e, k);
+  else if (e.kind === 'codependientes') stepCodependientes(g, e, k);
+  else if (e.kind === 'camisa') stepCamisa(g, e, k);
   else patrol(g, e, k.speed);
   if (e.y > g.level.h * TILE + 64) e.alive = false;
 }
@@ -157,4 +215,6 @@ export function bounceOff(g, e) {
   else if (e.state === 'lunge') { e.state = 'rest'; e.t = 0; e.vx = 0; e.vy = 0; }
   else if (e.state === 'dive') { e.state = 'climb'; e.t = 0; }
   else if (e.state === 'chase') e.vx = 0;
+  if (e.kind === 'chambelan') e.dir = e.facing;
+  if (e.kind === 'codependientes' && e.furia) e.stun = Math.max(e.stun ?? 0, 0.35);
 }
