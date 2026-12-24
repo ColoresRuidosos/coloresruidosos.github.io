@@ -4,6 +4,7 @@ import { getSprite } from './sprites.js';
 import { hasAtlas, frameName, drawFrame, drawPortrait, drawObject } from './atlas.js';
 import { getBackground } from './backgrounds.js';
 import { drawDrumKit } from './drums.js';
+import { drawCrate, drawBin, CHIP_COLOR } from './props.js';
 import { drawText } from './text.js';
 import { SLOT_COLORS } from '../input/slots.js';
 import { HEROES, POWERUPS } from '../sim/moves.js';
@@ -53,7 +54,7 @@ export function createFx() {
         } else if (e.type === 'block') parts.push({ k: 'block', x: e.x, y: e.y, z: e.z, t: 0, life: 10 });
         else if (e.type === 'land') { parts.push({ k: 'dust', x: e.x, y: e.y, z: 0, t: 0, life: 14 }); if (opts.shake) shake = Math.max(shake, 2); }
         else if (e.type === 'special') parts.push({ k: 'sp', hero: e.hero, slot: e.slot, x: e.x, y: e.y, z: 0, t: 0, life: 36 });
-        else if (e.type === 'break') for (let i = 0; i < 6; i++) parts.push({ k: 'chip', x: e.x, y: e.y, z: 10, vx: (i - 2.5) * 0.7, vz: 2 + (i % 3), t: 0, life: 24 });
+        else if (e.type === 'break') for (let i = 0; i < 6; i++) parts.push({ k: 'chip', c: (CHIP_COLOR[e.kind] || CHIP_COLOR.caja)[i % 2], x: e.x, y: e.y, z: 10, vx: (i - 2.5) * 0.7, vz: 2 + (i % 3), t: 0, life: 24 });
         else if (e.type === 'pickup') parts.push({ k: 'pick', x: e.x, y: e.y, z: 20, t: 0, life: 30, kind: e.kind });
         else if (e.type === 'shield') msg = { text: '¡ENCIENDE LOS AMPLIFICADORES!', sub: 'TRES GOLPES A CADA UNO', t: 0, life: 210 };
         else if (e.type === 'shieldBreak') msg = { text: '¡VOLUMEN AL MÁXIMO!', sub: '¡AHORA, A POR ÉL!', t: 0, life: 150 };
@@ -91,15 +92,8 @@ function drawAmp(ctx, p, x, y, t) {
 function drawProp(ctx, p, x, y, t = 0) {
   if (p.broken) return;
   if (p.kind === 'amp') { drawAmp(ctx, p, x, y, t); return; }
-  if (p.kind === 'caja') {
-    ctx.fillStyle = '#120c18'; ctx.fillRect(x - 11, y - 25, 22, 25);
-    ctx.fillStyle = '#b8864b'; ctx.fillRect(x - 10, y - 24, 20, 23);
-    ctx.fillStyle = '#8a5f30'; ctx.fillRect(x - 10, y - 13, 20, 2); ctx.fillRect(x - 1, y - 24, 2, 23);
-  } else {
-    ctx.fillStyle = '#120c18'; ctx.fillRect(x - 8, y - 22, 16, 22);
-    ctx.fillStyle = '#5d7d8c'; ctx.fillRect(x - 7, y - 21, 14, 20);
-    ctx.fillStyle = '#3f5a66'; ctx.fillRect(x - 7, y - 21, 14, 3); ctx.fillRect(x - 3, y - 15, 2, 12); ctx.fillRect(x + 2, y - 15, 2, 12);
-  }
+  if (p.kind === 'caja') drawCrate(ctx, x, y);
+  else drawBin(ctx, x, y);
 }
 
 const ITEM_DRAW = {
@@ -131,18 +125,25 @@ function drawShot(ctx, s, x, y) {
 function drawFx(ctx, p, cam, opts) {
   const x = Math.round(p.x - cam), y = Math.round(p.y - p.z);
   const k = p.t / p.life;
-  if (p.k === 'spark') {
-    const r = (p.big ? 9 : 6) * (1 - k * 0.5);
-    ctx.fillStyle = opts.flashes === false ? '#ffd23f' : (p.t % 4 < 2 ? '#fff' : '#ffd23f');
-    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + 0.3; ctx.fillRect(Math.round(x + Math.cos(a) * r), Math.round(y + Math.sin(a) * r), 2, 2); }
-    if (p.t < 4) { ctx.fillStyle = '#fff'; ctx.fillRect(x - 2, y - 2, 4, 4); }
+  if (p.k === 'spark') {   // F25: estrella de impacto (rayos que se abren), sin aros de puntos
+    const big = p.big ? 1.4 : 1, len = Math.round((4 + p.t * 1.2) * big), gap = Math.round((1 + p.t * 0.8) * big);
+    const hot = opts.flashes === false ? '#ffd23f' : (p.t < 3 ? '#fff' : '#ffd23f');
+    ctx.fillStyle = '#ff6a2a';
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      for (let i = gap; i < gap + len; i++) ctx.fillRect(x + dx * i - (dy ? 1 : 0), y + dy * i - (dx ? 1 : 0), dx ? 1 : 3, dy ? 1 : 3);
+    }
+    ctx.fillStyle = hot;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (let i = gap; i < gap + len - 1; i++) ctx.fillRect(x + dx * i, y + dy * i, 1, 1);
+    const d = Math.round(len * 0.6);
+    for (const [dx, dy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) for (let i = gap; i < gap + d; i++) ctx.fillRect(x + dx * i, y + dy * i, 1, 1);
+    if (p.t < 5) { ctx.fillStyle = '#fff'; ctx.fillRect(x - 2, y - 1, 5, 3); ctx.fillRect(x - 1, y - 2, 3, 5); }
   } else if (p.k === 'block') {
     ctx.fillStyle = '#9fd6ff'; for (let i = 0; i < 4; i++) ctx.fillRect(x - 6 + i * 4, y - 6 + (i % 2) * 3, 2, 2);
   } else if (p.k === 'dust') {
     ctx.fillStyle = `rgba(210,200,180,${0.6 * (1 - k)})`;
     ctx.fillRect(x - 10 - p.t, y - 2, 6, 3); ctx.fillRect(x + 4 + p.t, y - 2, 6, 3);
   } else if (p.k === 'chip') {
-    ctx.fillStyle = '#8a5f30'; ctx.fillRect(x, y, 3, 3);
+    ctx.fillStyle = '#1a1018'; ctx.fillRect(x - 1, y - 1, 4, 4); ctx.fillStyle = p.c || '#8a5f30'; ctx.fillRect(x, y, 2, 2);
   } else if (p.k === 'pick') {
     drawText(ctx, PICK_TEXT[p.kind] || '★', x, y - 20, { color: '#ffd23f', align: 'center' });
   } else if (p.k === 'sp') {
@@ -156,6 +157,17 @@ function drawFx(ctx, p, cam, opts) {
       ctx.fillStyle = col; for (let i = 0; i < 5; i++) { const a = p.t * 0.25 + i * 1.256; drawText(ctx, '♥', x + Math.cos(a) * 26 - 2, y - 30 + Math.sin(a) * 12, { color: col, shadow: null }); }
     }
   }
+}
+
+// F25: marcas de jugador que coinciden se separan en horizontal (+9, −9, +18…).
+export function markerOffsets(list) {
+  const placed = [];
+  return list.map((m) => {
+    let dx = 0;
+    for (let k = 1; placed.some((p) => Math.abs(p[0] - (m.x + dx)) < 8 && Math.abs(p[1] - m.top) < 5) && k < 9; k++) dx = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 9;
+    placed.push([m.x + dx, m.top]);
+    return { dx, dy: 0 };
+  });
 }
 
 // ---- HUD (F11): una tarjeta por jugador arriba; barra del jefe abajo ----
@@ -183,12 +195,12 @@ export function drawHud(ctx, world, extra = {}) {
       drawText(ctx, `♥${p.lives}`, x + 25, y + 19, { color: '#ff4d4d' });
       drawText(ctx, String(p.score).padStart(6, '0'), x + 89, y + 19, { color: '#cfc9e0', align: 'right' });
     }
-    if (p.power && !p.out) {   // F7: potenciador activo con su barra de tiempo
-      ctx.fillStyle = 'rgba(10,8,20,0.72)'; ctx.fillRect(x, y + 26, 48, 16);
-      drawItem(ctx, p.power.kind, x + 11, y + 41);
-      ctx.fillStyle = '#120c18'; ctx.fillRect(x + 21, y + 32, 24, 4);
-      ctx.fillStyle = POWER_COLOR[p.power.kind] || '#fff';
-      ctx.fillRect(x + 22, y + 33, Math.max(1, Math.round(22 * p.power.t / POWERUPS[p.power.kind].ticks)), 2);
+    if (p.power && !p.out) {   // F7/F25: potenciador activo dentro de la tarjeta: icono sobre el retrato y barra abajo
+      const col = POWER_COLOR[p.power.kind] || '#fff';
+      ctx.fillStyle = 'rgba(10,8,20,0.85)'; ctx.fillRect(x + 13, y + 15, 12, 12);
+      ctx.fillStyle = col; ctx.fillRect(x + 13, y + 15, 12, 1);
+      ctx.save(); ctx.translate(x + 19, y + 26); ctx.scale(0.55, 0.55); drawItem(ctx, p.power.kind, 0, 0); ctx.restore();
+      ctx.fillStyle = col; ctx.fillRect(x + 26, y + 25, Math.max(1, Math.round(62 * p.power.t / POWERUPS[p.power.kind].ticks)), 2);
     }
   }
   const boss = world.fighters.find((f) => f.team === 'e' && f.def.boss && f.state !== 'dead');
@@ -229,6 +241,8 @@ export function drawWorld(ctx, world, fx, opts = {}) {
     ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(Math.round(f.x - cam), Math.round(f.y), w, 3, 0, 0, Math.PI * 2); ctx.fill();
   }
   actors.sort((a, b) => a.y - b.y);
+  const heroes = world.fighters.filter((f) => f.team === 'p' && !f.removed && !f.out && !f.away).sort((a, b) => a.slot - b.slot);
+  const markDx = new Map(markerOffsets(heroes.map((f) => ({ x: f.x, top: f.y - f.z - f.def.h }))).map((o, i) => [heroes[i], o.dx]));
   for (const a of actors) {
     if (a.draw) { a.draw(); continue; }
     const f = a.f;
@@ -287,8 +301,9 @@ export function drawWorld(ctx, world, fx, opts = {}) {
     }
     if (f.team === 'p' && !f.away) {   // marca del jugador
       ctx.fillStyle = SLOT_COLORS[f.slot];
-      const mx = x - 3, my = topY - 8;
-      ctx.fillRect(mx, my, 7, 2); ctx.fillRect(mx + 2, my + 2, 3, 2);
+      const mx = x - 3 + (markDx.get(f) || 0), my = topY - 8;
+      ctx.fillStyle = '#120c18'; ctx.fillRect(mx - 1, my - 1, 9, 4); ctx.fillRect(mx + 1, my + 2, 5, 3);
+      ctx.fillStyle = SLOT_COLORS[f.slot]; ctx.fillRect(mx, my, 7, 2); ctx.fillRect(mx + 2, my + 2, 3, 1);
       if (f.weapon) drawItem(ctx, f.weapon.kind, x + f.face * 10, y - 22);
     }
     if (f.team === 'p' && f.away) drawText(ctx, '…', x, topY - 10, { color: '#ffd23f', align: 'center' });

@@ -250,6 +250,17 @@ Al vencerlo, «¡A LA AZOTEA!», el **concierto final** (F17) y la pantalla de r
 - En el concierto toca las **PALMAS** (sigue la parte de la batería) y aplaude al ritmo.
 - Para probar o enseñarlo sin terminar el juego: `?tony` lo desbloquea.
 
+**F25 Pulido visual** (24 dic 2026, revisión con capturas; el usuario: «Arregla y pásame los detalles que faltan»). Sin cambiar cómo se juega:
+- **Cajas y papeleras** en pixel art con volumen (tablas, sombra, tapa, brillo), al nivel de los fondos. Al romperse sueltan astillas del color del objeto.
+- **Chispa de golpe**: una estrella de impacto con rayos, en vez de un aro de puntos que parecía un fallo.
+- **Sin amontonarse**: los bots (demo y pruebas) se reparten entre los enemigos y por la pantalla; dos bots no se ponen en el mismo sitio. Las marcas de jugador se separan si dos músicos coinciden.
+- **Concierto**: todos los músicos caben enteros en pantalla; el confeti cae detrás de las autopistas y no tapa las notas.
+- **Marcador**: el potenciador activo va dentro de la tarjeta del jugador (icono pequeño sobre el retrato y barra de tiempo abajo), sin recuadros sueltos. Los retratos tienen el mismo fondo y encuadre (el de Tony, más cerca de la cara).
+- **Pausa**: menú centrado en un panel, con el juego oscurecido detrás.
+- **Resultados**: retratos grandes y tarjetas sin huecos.
+- **Viñeta de nivel**: el fondo del nivel detrás del texto.
+- Lo que necesita imágenes nuevas (poses de Tony y del Director, ropa coherente, batería y público dibujados) va en `art/PROMPTS-PULIDO.md` para hacerlo con Gemini.
+
 **F21 Modo demostración** (20 nov 2026). Tras **1 minuto sin tocar nada en el menú principal**, el juego se juega solo, como en las recreativas: alterna una partida de un nivel con 4 bots y el concierto con 4 bots, con «DEMO · PULSA CUALQUIER BOTÓN». Cualquier tecla, botón, toque o clic vuelve al menú. Cada demostración dura 40 s y luego vuelve al menú. No toca la sala ni los jugadores unidos. Sin sonido hasta que alguien haya interactuado (regla del navegador).
 
 **F22 La batería de Jota** (20 nov 2026, el usuario: «el baterista en su ataque especial debería tener su batería, porque ni en el modo guitar hero sale»). En su especial «REDOBLE» aparece una batería delante de Jota (bombo, caja, tom y platillos) que golpea a ritmo. En el concierto, Jota toca detrás de su batería. Dibujo provisional por código.

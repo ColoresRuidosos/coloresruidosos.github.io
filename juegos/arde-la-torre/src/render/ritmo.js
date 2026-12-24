@@ -21,7 +21,7 @@ function laneX(cx, lane) { return Math.round(cx - LANE_W * 1.5 + lane * LANE_W);
 
 function highway(ctx, c, p, cx, ms, opts, bpm, instrument) {
   const x0 = laneX(cx, 0), w = LANE_W * 3;
-  ctx.fillStyle = 'rgba(8,6,16,0.62)'; ctx.fillRect(x0 - 2, TOP, w + 4, H - TOP - 14);
+  ctx.fillStyle = 'rgba(8,6,16,0.74)'; ctx.fillRect(x0 - 2, TOP, w + 4, H - TOP - 14);
   ctx.fillStyle = SLOT_COLORS[p.slot]; ctx.fillRect(x0 - 2, TOP, w + 4, 2);
   if (instrument) drawText(ctx, instrument, cx, H - 23, { color: SLOT_COLORS[p.slot], align: 'center' });
   // líneas de compás que bajan
@@ -66,12 +66,22 @@ function highway(ctx, c, p, cx, ms, opts, bpm, instrument) {
   if (pr.combo >= 5) drawText(ctx, `RACHA ${pr.combo}${multiplier(pr.combo) > 1 ? ` X${multiplier(pr.combo)}` : ''}`, cx, TOP + 14, { color: '#fff', align: 'center' });
 }
 
+// F25: posición de cada músico en el escenario, siempre entero dentro de la pantalla.
+export function bandLayout(players) {
+  const n = players.length;
+  return players.map((p, i) => {
+    const c = Math.round(W / 2 + (i - (n - 1) / 2) * Math.min(92, 360 / n)), side = i < n / 2 ? -1 : 1;
+    return Math.max(26, Math.min(W - 26, c + side * (n === 1 ? 70 : 44)));
+  });
+}
+
 // Banda en el escenario: cada músico alterna dos poses al ritmo; si acaba de acertar, da un golpe de guitarra.
-function band(ctx, players, c, ms, bpm, centers) {
+function band(ctx, players, c, ms, bpm) {
   const beat = Math.floor(ms / (60000 / bpm));
+  const xs = bandLayout(players);
   players.forEach((p, i) => {
     const n = players.length, side = i < n / 2 ? -1 : 1;
-    const x = Math.max(16, Math.min(W - 16, centers[i] + side * (n === 1 ? 70 : 44)));
+    const x = xs[i];
     const y = p.type === 'jota' ? 174 : 184;        // Jota, un poco más arriba, detrás de su batería
     const pr = c.players[p.slot];
     const hit = pr.last && pr.last.kind !== 'miss' && ms - pr.last.ms < 160;
@@ -173,7 +183,7 @@ export function drawConcert(ctx, { concert: c, ms, level, players, bpm, opts = {
   }
   const n = players.length;
   const centers = players.map((_, i) => Math.round(W / 2 + (i - (n - 1) / 2) * Math.min(92, 360 / n)));
-  band(ctx, players, c, ms, bpm, centers);
+  band(ctx, players, c, ms, bpm);
   crowd(ctx, c, ms, bpm, opts);
   players.forEach((p, i) => highway(ctx, c, p, centers[i], ms, opts, bpm, instruments[p.type]));
   if (ms - unisonAt < 900) {

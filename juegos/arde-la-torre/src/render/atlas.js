@@ -161,13 +161,18 @@ export function drawMenuFigure(ctx, type, palette, pose, frame, x, y, h, face = 
 }
 
 // Retrato cuadrado (HUD, selección, resultados).
+// F25: retratos de medio cuerpo (Tony) se encuadran más cerca de la cara: [x, y, lado] en fracciones del retrato.
+export const PORTRAIT_ZOOM = { tony: [0.2, 0.02, 0.6], manager: [0.2, 0.02, 0.6] };
 export function drawPortrait(ctx, type, palette, h, dx, dy, size) {
   const im = image(type);
   const fr = im && SOURCES[type].FRAMES.portrait;
+  ctx.fillStyle = '#2a2140'; ctx.fillRect(dx, dy, size, size);              // F25: el mismo fondo para todos
+  ctx.fillStyle = '#3a2f56'; ctx.fillRect(dx, dy, size, Math.round(size / 2));
   if (fr) {
     ctx.save();
     if (palette && TINT[palette % TINT.length]) ctx.filter = TINT[palette % TINT.length];
-    ctx.drawImage(im, fr[0], fr[1], fr[2], fr[3], dx, dy, size, size);
+    const z = PORTRAIT_ZOOM[type] || [0, 0, 1];
+    ctx.drawImage(im, fr[0] + fr[2] * z[0], fr[1] + fr[3] * z[1], fr[2] * z[2], fr[3] * z[2], dx, dy, size, size);
     ctx.restore();
     return;
   }

@@ -130,4 +130,8 @@
 | T12.5 | Controles de recreativa con `?arcade` (MAME / I-PAC) (F23) | ✅ `tests/input.test.js` |
 | T12.6 | Montarlo en la recreativa del manager según su modelo | ⏳ el usuario: modelo o foto de la máquina |
 | T12.7 | Tests y código: Tony desbloqueable al terminar la historia (guardado), quinto músico en selección y móviles, palmas en el concierto (F24) | ✅ `tests/misc.test.js` · `tests/input.test.js` · `tests/browser.test.js` |
+| T13.1 | Tests y código: los bots no se amontonan (reparto de objetivos y posiciones) y marcas de jugador separadas (F25) | ✅ `tests/pulido.test.js` (de 50 % a ~10 % del tiempo pegados) |
+| T13.2 | Tests y código: HUD sin recuadros fuera de la tarjeta; banda del concierto dentro de pantalla (F25) | ✅ `tests/pulido.test.js` |
+| T13.3 | Render: cajas, papeleras y chispa; retratos con fondo y encuadre comunes; pausa, resultados y viñeta (F25) | ✅ revisado en capturas |
+| T13.4 | `art/PROMPTS-PULIDO.md`: prompts para las imágenes que faltan (F25) | ✅ · ⏳ el usuario: generarlas |
 | T7.4 | Publicar en `/games/arde-la-torre/` y añadir la tarjeta en `data/games.json` (`scripts/publicar.mjs`) | ✅ publicado el 19 nov 2026 («Publica, vamos allá») |
