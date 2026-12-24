@@ -130,6 +130,11 @@ juegos/arde-la-torre/
 - `render/atlas.js`: `PORTRAIT_ZOOM` para encuadrar retratos de cuerpo entero (Tony); `drawPortrait` pinta un fondo común.
 - `render/screens.js`: pausa en panel centrado, resultados con retrato de 40 px, viñeta sobre el fondo del nivel.
 
+### 6.2 Modo navideño (F26)
+- `render/navidad.js`: `christmasOn(fecha, pref)`, `setChristmas`/`isChristmas` (estado de la pantalla), `headTop(alfa, w, h)` (busca la cabeza: la primera fila con un tramo opaco de ≥ 6 px, para que los brazos en alto no cuenten), `drawHat`, `snowField` + `drawSnow`, `drawLights` y `drawGift`.
+- `render/atlas.js`: `headOf(tipo, pose)` calcula y guarda la cabeza de cada fotograma (relativa al ancla) cuando carga la imagen.
+- `core/save.js`: opción `navidad` ('auto' | 'si' | 'no'); `main.js` la aplica con la fecha y los parámetros; la pausa la cambia.
+
 ## 7. Arte con presupuesto cero (vía A, con un experimento de la vía B)
 
 ### 7.1 Vía A: Gemini o ChatGPT (por defecto)

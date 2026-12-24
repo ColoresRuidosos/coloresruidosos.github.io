@@ -3,7 +3,8 @@ import { W, H } from '../sim/constants.js';
 import { SLOT_COLORS } from '../input/slots.js';
 import { HEROES } from '../sim/moves.js';
 import { drawText } from './text.js';
-import { drawFrame } from './atlas.js';
+import { drawFrame, headOf } from './atlas.js';
+import { isChristmas, drawHat, drawSnowAt } from './navidad.js';
 import { drawDrumKit } from './drums.js';
 import { getBackground } from './backgrounds.js';
 import { multiplier } from '../sim/ritmo.js';
@@ -92,6 +93,7 @@ function band(ctx, players, c, ms, bpm) {
       : hit ? 'guit1' : ms < 0 ? 'idle0' : `win${beat % 2}`;
     ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(x, y, 14, 3, 0, 0, Math.PI * 2); ctx.fill();
     drawFrame(ctx, p.type, p.palette || 0, pose, x, y, -side);
+    if (isChristmas()) { const hd = headOf(p.type, pose); if (hd) drawHat(ctx, x - side * hd.dx, y + hd.dy + 2, hd.w, -side); }   // F26
     if (jota) {                                     // F22: Jota toca detrás de su batería
       const beatPos = ms > 0 ? (ms / (60000 / bpm)) % 1 : 1;
       drawDrumKit(ctx, x, y + 6, -side, hit ? 1 : Math.max(0, 1 - beatPos * 3));   // de cara al público, delante de él
@@ -189,6 +191,7 @@ export function drawConcert(ctx, { concert: c, ms, level, players, bpm, opts = {
   const centers = players.map((_, i) => Math.round(W / 2 + (i - (n - 1) / 2) * Math.min(92, 360 / n)));
   band(ctx, players, c, ms, bpm);
   crowd(ctx, c, ms, bpm, opts);
+  if (isChristmas()) drawSnowAt(ctx, Math.max(0, ms) * 0.06);   // F26: nieve (≈ 1 paso por fotograma)
   players.forEach((p, i) => highway(ctx, c, p, centers[i], ms, opts, bpm, instruments[p.type]));
   if (ms - unisonAt < 900) {
     const k = (ms - unisonAt) / 900;

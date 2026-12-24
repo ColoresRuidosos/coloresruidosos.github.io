@@ -1,10 +1,11 @@
 // Vista del juego (F11, plan §6): capas, sombras, actores ordenados por profundidad, efectos y HUD.
 import { W, H, FLOOR_TOP } from '../sim/constants.js';
 import { getSprite } from './sprites.js';
-import { hasAtlas, frameName, drawFrame, drawPortrait, drawObject } from './atlas.js';
+import { hasAtlas, frameName, drawFrame, drawPortrait, drawObject, headOf } from './atlas.js';
 import { getBackground } from './backgrounds.js';
 import { drawDrumKit } from './drums.js';
 import { drawCrate, drawBin, CHIP_COLOR } from './props.js';
+import { isChristmas, drawHat, drawSnowAt, drawLights, drawGift } from './navidad.js';
 import { drawText } from './text.js';
 import { SLOT_COLORS } from '../input/slots.js';
 import { HEROES, POWERUPS } from '../sim/moves.js';
@@ -92,7 +93,10 @@ function drawAmp(ctx, p, x, y, t) {
 function drawProp(ctx, p, x, y, t = 0) {
   if (p.broken) return;
   if (p.kind === 'amp') { drawAmp(ctx, p, x, y, t); return; }
-  if (p.kind === 'caja') drawCrate(ctx, x, y);
+  if (isChristmas()) {   // F26: envueltos para regalo
+    if (p.kind === 'caja') drawGift(ctx, x, y, 21, 22, '#c8202a', '#3fdc7a');
+    else drawGift(ctx, x, y, 15, 19, '#1f7a3a', '#ffd23f');
+  } else if (p.kind === 'caja') drawCrate(ctx, x, y);
   else drawBin(ctx, x, y);
 }
 
@@ -227,6 +231,7 @@ export function drawWorld(ctx, world, fx, opts = {}) {
     for (let i = 0; i < 5; i++) { const hh = 10 + ((world.tick * 3 + i * 17) % 22); ctx.fillStyle = i % 2 ? '#ffd23f' : '#ff6a2a'; ctx.fillRect(x + 2 + i * 2, FLOOR_TOP - 30 - hh, 2, hh); }
   }
 
+  if (isChristmas()) drawLights(ctx, world.tick, opts.flashes !== false, 31, 96);   // F26: guirnalda al fondo
   const actors = [];
   for (const p of world.props) if (!p.broken) actors.push({ y: p.y, draw: () => drawProp(ctx, p, Math.round(p.x - cam), Math.round(p.y), world.tick) });
   for (const it of world.items) actors.push({ y: it.y - 1, draw: () => drawItem(ctx, it.kind, it.x - cam, it.y, world.tick) });
@@ -263,6 +268,10 @@ export function drawWorld(ctx, world, fx, opts = {}) {
       else if (f.state === 'fall' || f.state === 'thrown') ctx.rotate(-0.9);
       ctx.drawImage(spr.canvas, -spr.ox, -spr.oy);
       ctx.restore();
+    }
+    if (drawnH && isChristmas() && !['down', 'dead', 'fall', 'thrown'].includes(f.state)) {   // F26: gorro
+      const hd = headOf(f.type, frameName(f));
+      if (hd) drawHat(ctx, x + face * hd.dx, y + hd.dy + 2, hd.w, face);
     }
     if (f.type === 'jota' && f.state === 'special') {   // F22: el «REDOBLE» se toca en su batería
       const k = f.t % 6 / 6;
@@ -309,6 +318,7 @@ export function drawWorld(ctx, world, fx, opts = {}) {
     if (f.team === 'p' && f.away) drawText(ctx, '…', x, topY - 10, { color: '#ffd23f', align: 'center' });
   }
   if (fx) for (const p of fx.parts) drawFx(ctx, p, cam, opts);
+  if (isChristmas()) drawSnowAt(ctx, world.tick);   // F26
   ctx.restore();
 
   if (fx && fx.msg) {

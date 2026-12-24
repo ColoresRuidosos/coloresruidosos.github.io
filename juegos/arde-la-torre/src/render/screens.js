@@ -4,9 +4,10 @@ import { HEROES, HERO_IDS, EXTRA_HEROES } from '../sim/moves.js';
 import { SLOT_COLORS } from '../input/slots.js';
 import { drawText } from './text.js';
 import { drawQR } from './qr.js';
-import { drawMenuFigure, drawPortrait } from './atlas.js';
+import { drawMenuFigure, drawPortrait, headOf, hasAtlas } from './atlas.js';
 import { JPG as TITULO } from '../data/fondo-titulo.js';
 import { getBackground } from './backgrounds.js';
+import { isChristmas, drawHat, drawSnowAt } from './navidad.js';
 
 const BG = '#0e0b1a';
 
@@ -57,7 +58,12 @@ export function drawTitle(ctx, t, sel = 0) {
   HERO_IDS.forEach((id, i) => {
     const x = i < 2 ? 50 + i * 50 : W - 100 + (i - 2) * 50;
     drawMenuFigure(ctx, id, 0, 'idle', Math.floor(t / 24) % 2, x, H - 18, HEROES[id].h, i >= 2 ? -1 : 1);
+    if (isChristmas() && hasAtlas(id)) { const f = i >= 2 ? -1 : 1, hd = headOf(id, `idle${Math.floor(t / 24) % 2}`); if (hd) drawHat(ctx, x + f * hd.dx, H - 18 + hd.dy + 2, hd.w, f); }
   });
+  if (isChristmas()) {   // F26
+    drawSnowAt(ctx, t);
+    drawText(ctx, '¡FELIZ NAVIDAD!', W / 2, 62, { color: '#fff', scale: 2, align: 'center', shadow: '#a3161f' });
+  }
   // F19: menú con dos modos
   ctx.fillStyle = 'rgba(10,6,20,0.78)'; ctx.fillRect(W / 2 - 64, TITLE_MENU_Y - 5, 128, 40);
   ['HISTORIA', 'SOLO EL CONCIERTO'].forEach((txt, i) => {
@@ -206,7 +212,7 @@ export function drawIntro(ctx, level, t) {
   drawText(ctx, 'FICCIÓN · HOMENAJE NO OFICIAL', W / 2, H - 12, { color: '#4a4560', align: 'center' });
 }
 
-export const PAUSE_ITEMS = ['continuar', 'sacudida', 'asistido', 'destellos', 'volumen', 'salir'];
+export const PAUSE_ITEMS = ['continuar', 'sacudida', 'asistido', 'destellos', 'volumen', 'navidad', 'salir'];
 export function drawPause(ctx, sel, opts) {
   ctx.fillStyle = 'rgba(6,4,12,0.9)'; ctx.fillRect(0, 0, W, H);
   const pw = 220, px = (W - pw) / 2, py = 52, ph = PAUSE_ITEMS.length * 16 + 14;   // F25: panel centrado
@@ -216,7 +222,7 @@ export function drawPause(ctx, sel, opts) {
   const yes = (b) => (b ? 'SÍ' : 'NO');
   const labels = {
     continuar: 'CONTINUAR', sacudida: `SACUDIDA DE PANTALLA: ${yes(opts.shake)}`, asistido: `MODO ASISTIDO: ${yes(opts.assisted)}`,
-    destellos: `DESTELLOS: ${opts.flashes ? 'NORMALES' : 'REDUCIDOS'}`, volumen: `VOLUMEN: ${Math.round(opts.volume * 10)}/10`, salir: 'SALIR AL TÍTULO',
+    destellos: `DESTELLOS: ${opts.flashes ? 'NORMALES' : 'REDUCIDOS'}`, volumen: `VOLUMEN: ${Math.round(opts.volume * 10)}/10`, navidad: `NAVIDAD: ${{ auto: 'AUTO', si: 'SÍ', no: 'NO' }[opts.navidad || 'auto']}`, salir: 'SALIR AL TÍTULO',
   };
   PAUSE_ITEMS.forEach((k, i) => {
     const y = py + 9 + i * 16, on = i === sel;

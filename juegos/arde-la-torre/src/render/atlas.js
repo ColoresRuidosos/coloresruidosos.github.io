@@ -15,6 +15,7 @@ import * as DIRECTOR from '../data/atlas-director.js';
 import * as PRESIDENTE from '../data/atlas-presidente.js';
 import * as BATERIA from '../data/atlas-bateria.js';
 import * as PUBLICO from '../data/atlas-publico.js';
+import { headTop } from './navidad.js';
 import * as MANAGER from '../data/atlas-manager.js';
 import * as OBJETOS from '../data/atlas-objetos.js';
 import { getSprite, getPortrait } from './sprites.js';
@@ -144,6 +145,25 @@ export function drawFrame(ctx, type, palette, name, x, y, face = 1, scale = 1) {
   ctx.drawImage(im, sx, sy, sw, sh, -ox, -oy, sw, sh);
   ctx.restore();
   return sh;
+}
+
+// F26: cabeza de cada fotograma (para el gorro), relativa al ancla; se calcula una vez cuando carga la imagen.
+const heads = new Map();
+export function headOf(type, name) {
+  const im = image(type);
+  const fr = im && resolveFrame(type, name);
+  if (!fr || typeof document === 'undefined') return null;
+  const key = `${type}:${fr.join(',')}`;
+  if (heads.has(key)) return heads.get(key);
+  const [sx, sy, sw, sh, ox, oy] = fr;
+  const c = document.createElement('canvas'); c.width = sw; c.height = sh;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, sx, sy, sw, sh, 0, 0, sw, sh);
+  const d = g.getImageData(0, 0, sw, sh).data, a = new Uint8Array(sw * sh);
+  for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
+  const hd = headTop(a, sw, sh, 6, 7, ox);
+  const r = hd && { dx: hd.x - ox, dy: hd.y - oy, w: hd.w };
+  heads.set(key, r);
+  return r;
 }
 
 // Objeto del suelo o arma en la mano (hoja «objetos»). Devuelve false si no hay dibujo.

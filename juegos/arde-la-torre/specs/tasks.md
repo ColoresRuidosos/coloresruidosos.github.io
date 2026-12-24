@@ -135,4 +135,7 @@
 | T13.3 | Render: cajas, papeleras y chispa; retratos con fondo y encuadre comunes; pausa, resultados y viñeta (F25) | ✅ revisado en capturas |
 | T13.4 | `art/PROMPTS-PULIDO.md`: prompts para las imágenes que faltan (F25) | ✅ · ⏳ el usuario: generarlas |
 | T13.5 | Tests y código: hojas nuevas del Director, Tony (saltos, agarre, lanzar), batería y público (F25) | ✅ `tests/arte-pulido.test.js` |
+| T14.1 | Tests y código: cuándo es Navidad (fechas, preferencia y parámetros) y opción guardada (F26) | ✅ `tests/navidad.test.js` |
+| T14.2 | Tests y código: cabeza de cada pose para el gorro; nieve determinista y lenta (F26) | ✅ `tests/navidad.test.js` (brazos y puños en alto no cuentan) |
+| T14.3 | Render: gorros, nieve, guirnalda, regalos, «¡FELIZ NAVIDAD!» y opción en la pausa (F26) | ✅ revisado en capturas (todas las poses de la banda y Tony) |
 | T7.4 | Publicar en `/games/arde-la-torre/` y añadir la tarjeta en `data/games.json` (`scripts/publicar.mjs`) | ✅ publicado el 19 nov 2026 («Publica, vamos allá») |

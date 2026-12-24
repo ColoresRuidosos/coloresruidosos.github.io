@@ -21,11 +21,13 @@ import { drawText } from './render/text.js';
 import { drawMenuFigure, drawPortrait } from './render/atlas.js';
 import { getBackground } from './render/backgrounds.js';
 import * as CANCION from './data/cancion-final.js';
+import { christmasOn, setChristmas } from './render/navidad.js';
 
 // Dónde está el mando cuando esta página se abre como archivo suelto (file://): en la web de Colores Ruidosos.
 const PAD_WEB = 'https://coloresruidosos.github.io/games/arde-la-torre/mando/';
 const Q = new URLSearchParams(location.search);
 const BOT = Q.has('bot');
+setChristmas(Q.has('navidad') || (!Q.has('nonavidad') && christmasOn(new Date(), loadOptions().navidad)));   // F26
 const AUTO = Number(Q.get('auto')) || 0;
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');

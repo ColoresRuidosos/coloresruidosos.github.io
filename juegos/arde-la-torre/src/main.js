@@ -17,6 +17,7 @@ import { peerTransport, loopbackTransport } from './net/transport.js';
 import { iceConfig } from './net/ice.js';
 import { qrMatrix } from './render/qr.js';
 import { drawWorld, drawHud, createFx } from './render/view.js';
+import { christmasOn, setChristmas } from './render/navidad.js';
 import { drawTitle, TITLE_MENU_Y, drawLobby, drawIntro, drawPause, drawBanner, drawResults, PAUSE_ITEMS } from './render/screens.js';
 import { drawText } from './render/text.js';
 import { createAudio } from './audio/player.js';
@@ -61,6 +62,9 @@ const edges = new Map();                 // clave de fuente → detector de flan
 const edgeOf = (key, inp) => { if (!edges.has(key)) edges.set(key, createEdges()); return edges.get(key)(inp); };
 const fx = createFx();
 
+// F26: modo navideño (del 1 de diciembre al 6 de enero, o lo que diga la pausa; `?navidad` / `?nonavidad` para probar).
+function applyChristmas() { setChristmas(Q.has('navidad') || (!Q.has('nonavidad') && christmasOn(new Date(), opts.navidad))); }
+applyChristmas();
 const app = { screen: 'titulo', t: 0, world: null, countdown: 0, pauseSel: 0, pausedBy: null, banner: null, results: null, net: 'PREPARANDO|LA SALA…' };
 window.__arde = app;
 app.activity = false;
@@ -428,6 +432,7 @@ function stepPause() {
   else if (item === 'sacudida') opts.shake = !opts.shake;
   else if (item === 'asistido') { opts.assisted = !opts.assisted; if (app.world) app.world.opts.assisted = opts.assisted; }
   else if (item === 'destellos') opts.flashes = !opts.flashes;
+  else if (item === 'navidad') { const o = ['auto', 'si', 'no']; opts.navidad = o[(o.indexOf(opts.navidad) + (e.left ? 2 : 1)) % 3]; applyChristmas(); }
   else if (item === 'volumen') { opts.volume = Math.round(Math.min(1, Math.max(0, opts.volume + (e.left ? -0.1 : 0.1))) * 10) / 10; audio.setVolume(opts.volume); }
   else if (item === 'salir' && e.golpe) { audio.resume(); audio.stop(); app.world = null; app.concert = null; app.pausedFrom = null; go('titulo'); for (const s of slots.joined()) slots.setReady(s.slot, false); }
   saveOptions(opts);
