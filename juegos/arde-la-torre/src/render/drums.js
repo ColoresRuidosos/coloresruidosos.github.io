@@ -1,4 +1,4 @@
-// Batería de Jota (F22): dibujada por código en pixel art. (x, y) = suelo bajo el bombo; `hit` (0–1) mueve platillos y parches.
+// Batería de Jota (F22, F25): la hoja `bateria` de Gemini; mientras carga, dibujada por código. (x, y) = suelo bajo el bombo; `hit` (0–1) mueve platillos y parches.
 const OUT = '#120c18';
 function ellipse(ctx, x, y, rx, ry, fill) {
   ctx.fillStyle = OUT; ctx.beginPath(); ctx.ellipse(x, y, rx + 1, ry + 1, 0, 0, Math.PI * 2); ctx.fill();
@@ -13,8 +13,12 @@ function cymbal(ctx, x, y, r, tilt) {
   ctx.restore();
 }
 
+import { drawFrame } from './atlas.js';
+
 export function drawDrumKit(ctx, x, y, face = 1, hit = 0) {
   x = Math.round(x); y = Math.round(y);
+  if (drawFrame(ctx, 'bateria', 0, hit > 0.5 ? 'kit1' : 'kit0', x, y, face)) return;   // F25: la batería de Gemini
+  // dibujo por código mientras carga la imagen
   const f = face < 0 ? -1 : 1, wob = Math.sin(hit * Math.PI) * 0.35;
   // platillos al fondo (crash alto y charles)
   stand(ctx, x + f * 16, y, y - 40); cymbal(ctx, x + f * 16, y - 41, 9, f * (0.25 + wob));

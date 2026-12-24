@@ -88,6 +88,7 @@ SHEETS = {
 #   idle0-1 · walk0-3 · wind/atk (puñetazo) · charge0-2 · shoot0-2 · grab0-1 · throw0-1 · block · call · hurt · fall0-1 · down.
 # `target` = alto de pie en el juego ≈ def.h × 66/58 (la misma proporción que los músicos).
 # `erase`: franjas (y0, y1) donde Gemini escribió rótulos; se borra el texto claro sin tocar zapatos ni sombras.
+DIRECTOR_WALK_H = 75   # se ajusta abajo para que ande a la misma altura que está de pie
 _E = ['idle0', 'idle1', 'walk0', 'walk1', 'walk2', 'walk3']
 _D = ['hurt', 'fall0', 'fall1', 'down']
 def _enemy(file, rows, names, target, **kw):
@@ -107,7 +108,10 @@ SHEETS.update({
     # Director: Gemini dio solo 2 pasos y una pose de cada ataque, con rótulos; el agarre y el lanzamiento traen
     # a la víctima dibujada en transparente, así que se descartan (el juego usa el puñetazo).
     'director': _enemy('director.jpg', [4, 3, 4], ['idle0', 'idle1', 'walk0', 'walk1', 'atk', 'charge0', 'grab0', 'throw0', 'hurt', 'fall0', 'down'],
-                       75, skip=['grab0', 'throw0'], erase=[(425, 515), (925, 1015), (1425, 1536)]),
+                       75, skip=['grab0', 'throw0', 'walk0', 'walk1', 'atk', 'hurt', 'down'], erase=[(425, 515), (925, 1015), (1425, 1536)]) + [
+        # 24 dic (F25): hoja nueva con 4 pasos, preparar y dar el puñetazo, golpe recibido y tumbado (sin rótulos).
+        dict(dir='enemigos', file='director-2.png', rows=[4, 4], names=['walk0', 'walk1', 'walk2', 'walk3', 'wind', 'atk', 'hurt', 'down'],
+             ref=['walk0', 'walk1', 'walk2', 'walk3'], target=DIRECTOR_WALK_H, loose=['down'])],
     # Presidente: 3 poses quieto, rótulos en inglés y en español, y el disco volando aparte (se descarta).
     'presidente': _enemy('presidente.jpg', [7, 8, 6],
                          ['idle0', 'idle1', 'idle2', 'walk0', 'walk1', 'walk2', 'walk3',
@@ -130,10 +134,17 @@ SHEETS['manager'] = [dict(dir='enemigos', file='manager.jpg', rows=[16], target=
            (2190, 1148, 2430, 1612)],
     loose=['fall0', 'fall1', 'down'], erase=[(320, 486, 610, 542), (1530, 486, 1860, 542), (180, 926, 840, 990), (1570, 926, 1960, 990),
            (330, 1188, 1020, 1240), (1690, 1348, 1930, 1402), (0, 1622, 2528, 1696)]),
+    # 24 dic (F25): saltos, patada, agarre, rodillazo, lanzar por encima del hombro y lanzar la carpeta (que se descarta).
+    dict(dir='enemigos', file='tony-2.png', rows=[7], names=['jump0', 'air', 'grab', 'knee', 'throw0', 'shoot0', 'carpeta'],
+         ref=['shoot0'], target=65, loose=['jump0', 'air'], skip=['carpeta']),
     # Retrato (F24, Tony jugable): la pose de frente de su imagen de referencia.
     dict(dir='enemigos', file='manager-1.jpg', rows=[3], names=['ref0', 'ref1', 'portrait'], ref=['portrait'], target=75,
          loose=[], skip=['ref0', 'ref1'], portrait='portrait')]
-ENEMIES = [k for k in SHEETS if k not in ('antonio', 'pepe', 'dani', 'jota', 'objetos')]
+# F25 (24 dic): batería de Jota (quieta y en golpe) y público del concierto (8 siluetas de espaldas, cortadas por la cintura).
+SHEETS['bateria'] = [dict(dir='objetos', file='bateria.png', rows=[2], names=['kit0', 'kit1'], ref=['kit0'], target=42 / SIZE_MUL, loose=[])]
+SHEETS['publico'] = [dict(dir='objetos', file='publico.png', rows=[8], names=[f'fan{i}' for i in range(8)],
+                          ref=['fan0', 'fan1', 'fan5', 'fan6'], target=40 / SIZE_MUL, loose=[])]
+ENEMIES = [k for k in SHEETS if k not in ('antonio', 'pepe', 'dani', 'jota', 'objetos', 'bateria', 'publico')]
 
 
 def erase_text(a, mask, bands):

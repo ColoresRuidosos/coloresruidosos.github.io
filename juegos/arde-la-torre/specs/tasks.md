@@ -134,4 +134,5 @@
 | T13.2 | Tests y código: HUD sin recuadros fuera de la tarjeta; banda del concierto dentro de pantalla (F25) | ✅ `tests/pulido.test.js` |
 | T13.3 | Render: cajas, papeleras y chispa; retratos con fondo y encuadre comunes; pausa, resultados y viñeta (F25) | ✅ revisado en capturas |
 | T13.4 | `art/PROMPTS-PULIDO.md`: prompts para las imágenes que faltan (F25) | ✅ · ⏳ el usuario: generarlas |
+| T13.5 | Tests y código: hojas nuevas del Director, Tony (saltos, agarre, lanzar), batería y público (F25) | ✅ `tests/arte-pulido.test.js` |
 | T7.4 | Publicar en `/games/arde-la-torre/` y añadir la tarjeta en `data/games.json` (`scripts/publicar.mjs`) | ✅ publicado el 19 nov 2026 («Publica, vamos allá») |

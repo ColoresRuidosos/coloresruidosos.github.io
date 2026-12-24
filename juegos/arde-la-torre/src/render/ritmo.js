@@ -122,6 +122,10 @@ function fan(ctx, f, ms, pulse, mood) {
   const x = f.x + Math.round(Math.sin(ms / 800 + f.j * 6) * s), y = f.y - hop;
   const hw = Math.round(6 * s), headR = 4 * s, shoulderY = y - Math.round(8 * s);
   const rim = RIM[Math.floor(f.h * RIM.length)];
+  // F25: siluetas de Gemini (de espaldas, a contraluz); con el público animado, más brazos en alto.
+  const raised = f.k < 0.15 + mood * 0.7;
+  const pick = raised ? Math.floor(f.j * 4) : 4 + Math.floor(f.h * 4);
+  if (drawFrame(ctx, 'publico', 0, `fan${pick}`, x, f.y + Math.round(10 * s) - hop, f.j > 0.5 ? -1 : 1, s * 0.55)) return;
   ctx.fillStyle = tone; ctx.strokeStyle = tone; ctx.lineCap = 'round';
   // brazos en alto, en V, que se balancean
   if (f.k < 0.15 + mood * 0.7) {
