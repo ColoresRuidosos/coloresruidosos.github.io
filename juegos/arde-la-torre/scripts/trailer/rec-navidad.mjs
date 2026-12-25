@@ -1,4 +1,4 @@
-// Tráiler navideño (T11.2, 25 dic): graba escenas con ?navidad. Antes: npm run build.
+// Tráiler navideño (T11.2, 25 dic) y de todo lo nuevo (TRAILER_VARIANT=todo, con el adelanto 3D): graba escenas con ?navidad. Antes: npm run build.
 //   TRAILER_DIR=… node scripts/trailer/rec-navidad.mjs   → <dir>/raw/<escena>/*.webm y marks.json
 //   TRAILER_DIR=… TRAILER_VARIANT=navidad python3 -I scripts/trailer/build.py
 import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
@@ -7,7 +7,7 @@ const GAME = resolve(new URL('.', import.meta.url).pathname, '..', '..');
 const OUT = resolve(process.env.TRAILER_DIR || resolve(GAME, 'dist', 'trailer'), 'raw') + '/';
 const BASE = 'file://' + resolve(GAME, 'dist', 'index.html');
 const SIZE = { width: 1920, height: 1080 };
-const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 const marks = {};
 const tap = async (pg, k) => { await pg.keyboard.down(k); await pg.waitForTimeout(90); await pg.keyboard.up(k); await pg.waitForTimeout(250); };
 async function scene(name, url, ready, wait, dur, act) {
@@ -24,6 +24,7 @@ async function scene(name, url, ready, wait, dur, act) {
   console.log(name, marks[name]);
 }
 const N = '?nonet&navidad&tony';
+const BASE3D = 'file://' + resolve(GAME, 'dist', '3d.html');   // F27: adelanto del parking en 3D
 const only = process.argv[2];
 const S = [
   ['titulo', BASE + N, null, 1500, 5],
@@ -39,6 +40,7 @@ const S = [
       await pg.waitForTimeout(1500);
       await pg.evaluate(() => { const w = window.__arde.world; for (const f of w.fighters) if (f.team === 'e') { f.hp = 0; f.state = 'dead'; f.removed = true; } w.pending = []; });
     }],
+  ['nivel3d', BASE3D + N + '&auto=4&bot&seed=21&nivel=1&heroes=tony,antonio,pepe,dani', () => window.__arde.screen === 'juego' && window.__arde.view3d.active, 2500, 7],
   ['concierto', BASE + N + '&auto=4&bot&concierto&heroes=antonio,pepe,dani,jota',
     () => window.__arde.screen === 'concierto' && window.__arde.concert.started, 14000, 10],
 ];

@@ -42,6 +42,19 @@ if VARIANT == 'navidad':   # T11.2 (25 dic): lo nuevo y el modo navideño
         ('clip', 'concierto', 4, [('PÚBLICO Y BATERÍA NUEVOS', 0, 2), ('CADA UNO TOCA SU INSTRUMENTO', 2, 4)]),
         ('end', None, 3, []),
     ]
+if VARIANT == 'todo':      # T11.3 (25 dic): todo lo nuevo, con los gorros arreglados y el adelanto 3D
+    SEGS = [
+        ('clip', 'titulo', 2, []),
+        ('card', ['TODO LO NUEVO EN', 'ARDE LA TORRE'], 1, []),
+        ('clip', 'nivel1', 3, [('MODO NAVIDAD: NIEVE Y REGALOS', 0, 1.5), ('GORROS PARA TODA LA BANDA', 1.5, 3)]),
+        ('clip', 'seleccion', 2, [('NUEVO: TONY, EL MANAGER', 0, 2)]),
+        ('clip', 'nivel3', 2, [('EL DIRECTOR, CON MÁS GOLPES', 0, 2)]),
+        ('clip', 'sorpresa', 2, [('¡JEFE SORPRESA!', 0, 2)]),
+        ('card', ['Y EN CAMINO...'], 1, []),
+        ('clip', 'nivel3d', 3, [('ADELANTO: EL PARKING EN 3D', 0, 1.5), ('EN PRUEBAS', 1.5, 3)]),
+        ('clip', 'concierto', 4, [('PÚBLICO Y BATERÍA NUEVOS', 0, 2), ('CADA UNO TOCA SU INSTRUMENTO', 2, 4)]),
+        ('end', None, 3, []),
+    ]
 FORMATS = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
 
 def run(cmd): subprocess.run(cmd, check=True)
@@ -69,7 +82,7 @@ def end_png(W, H, path):
     yy = H // 2 - (34 * big) // 2 if W > H else H // 2 - 420
     pixfont.draw(b, 'ARDE LA TORRE', W // 2, yy, big, YEL, RED, 'center')
     sm = 7 if W > H else 6
-    if VARIANT == 'navidad':
+    if VARIANT in ('navidad', 'todo'):
         lines = ([('¡FELIZ NAVIDAD!', WHITE), ('', None), ('YA DISPONIBLE · GRATIS EN EL NAVEGADOR', YEL), ('COLORESRUIDOSOS.GITHUB.IO', WHITE)]
                  if W > H else [('¡FELIZ NAVIDAD!', WHITE), ('', None), ('YA DISPONIBLE', YEL), ('GRATIS EN EL NAVEGADOR', YEL), ('COLORESRUIDOSOS.GITHUB.IO', WHITE)])
     else: lines = ([('BEAT EM UP COOPERATIVO DE 16 BITS', WHITE), ('HASTA 4 JUGADORES · TU MÓVIL ES EL MANDO', WHITE), ('', None), ('PRÓXIMAMENTE', YEL)]
