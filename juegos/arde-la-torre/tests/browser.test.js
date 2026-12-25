@@ -389,3 +389,22 @@ test('T12.7 al terminar la historia se desbloquea Tony, sale el aviso y se puede
     await browser.close();
   }
 });
+
+test('T11.2 ?heroes elige los músicos de los bots (para grabar el tráiler); Tony solo si está desbloqueado', { skip, timeout: 60000 }, async () => {
+  const browser = await pw.chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 768, height: 432 } });
+    const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(`file://${process.cwd()}/dist/index.html?nonet&auto=2&bot&seed=3&tony&heroes=tony,dani`);
+    await page.waitForFunction(() => window.__arde && window.__arde.screen === 'juego', null, { timeout: 30000 });
+    assert.deepEqual(await page.evaluate(() => window.__arde.world.fighters.filter((f) => f.team === 'p').map((f) => f.type)), ['tony', 'dani']);
+    await page.goto(`file://${process.cwd()}/dist/index.html?nonet&auto=1&bot&seed=3&heroes=tony`);
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(`file://${process.cwd()}/dist/index.html?nonet&auto=1&bot&seed=3&heroes=tony`);
+    await page.waitForFunction(() => window.__arde && window.__arde.screen === 'juego', null, { timeout: 30000 });
+    assert.deepEqual(await page.evaluate(() => window.__arde.world.fighters.filter((f) => f.team === 'p').map((f) => f.type)), ['antonio'], 'bloqueado: músico por defecto');
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});

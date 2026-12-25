@@ -29,6 +29,19 @@ SEGS = [
     ('clip', 'concierto', 5, [('¡EL CONCIERTO EN LA AZOTEA!', 0, 2.5), ('CADA UNO TOCA SU INSTRUMENTO', 2.5, 5)]),
     ('end', None, 3, []),
 ]
+VARIANT = os.environ.get('TRAILER_VARIANT', '')
+if VARIANT == 'navidad':   # T11.2 (25 dic): lo nuevo y el modo navideño
+    SEGS = [
+        ('clip', 'titulo', 2, []),
+        ('card', ['NAVIDAD EN', 'LA TORRE PICASSO'], 1, []),
+        ('clip', 'nivel1', 3, [('NIEVE, GORROS Y REGALOS', 0, 1.5), ('HASTA 4 JUGADORES', 1.5, 3)]),
+        ('clip', 'seleccion', 2, [('NUEVO: TONY, EL MANAGER', 0, 2)]),
+        ('clip', 'nivel3', 2, [('EL DIRECTOR, CON MÁS GOLPES', 0, 2)]),
+        ('clip', 'sorpresa', 3, [('¡JEFE SORPRESA!', 0, 3)]),
+        ('card', ['Y ARRIBA', 'TE ESPERA...'], 1, []),
+        ('clip', 'concierto', 4, [('PÚBLICO Y BATERÍA NUEVOS', 0, 2), ('CADA UNO TOCA SU INSTRUMENTO', 2, 4)]),
+        ('end', None, 3, []),
+    ]
 FORMATS = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
 
 def run(cmd): subprocess.run(cmd, check=True)
@@ -56,7 +69,10 @@ def end_png(W, H, path):
     yy = H // 2 - (34 * big) // 2 if W > H else H // 2 - 420
     pixfont.draw(b, 'ARDE LA TORRE', W // 2, yy, big, YEL, RED, 'center')
     sm = 7 if W > H else 6
-    lines = ([('BEAT EM UP COOPERATIVO DE 16 BITS', WHITE), ('HASTA 4 JUGADORES · TU MÓVIL ES EL MANDO', WHITE), ('', None), ('PRÓXIMAMENTE', YEL)]
+    if VARIANT == 'navidad':
+        lines = ([('¡FELIZ NAVIDAD!', WHITE), ('', None), ('YA DISPONIBLE · GRATIS EN EL NAVEGADOR', YEL), ('COLORESRUIDOSOS.GITHUB.IO', WHITE)]
+                 if W > H else [('¡FELIZ NAVIDAD!', WHITE), ('', None), ('YA DISPONIBLE', YEL), ('GRATIS EN EL NAVEGADOR', YEL), ('COLORESRUIDOSOS.GITHUB.IO', WHITE)])
+    else: lines = ([('BEAT EM UP COOPERATIVO DE 16 BITS', WHITE), ('HASTA 4 JUGADORES · TU MÓVIL ES EL MANDO', WHITE), ('', None), ('PRÓXIMAMENTE', YEL)]
              if W > H else [('BEAT EM UP DE 16 BITS', WHITE), ('HASTA 4 JUGADORES', WHITE), ('TU MÓVIL ES EL MANDO', WHITE), ('', None), ('PRÓXIMAMENTE', YEL)])
     y = yy + 11 * big
     for t, c in lines:
@@ -110,7 +126,7 @@ def build(fmt):
     lst = f'{T}/gfx/{fmt}-list.txt'
     open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
     total = sum(s[2] for s in SEGS) * BAR
-    final = f'{T}/arde-la-torre-trailer-{fmt}.mp4'
+    final = f'{T}/arde-la-torre-trailer{"-" + VARIANT if VARIANT else ""}-{fmt}.mp4'
     run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-ss', f'{MUSIC_START:.3f}', '-t', f'{total:.3f}', '-i', SONG,
          '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
          '-af', f'afade=t=in:st=0:d=0.3,afade=t=out:st={total - 2:.3f}:d=2', '-movflags', '+faststart', '-shortest', final])

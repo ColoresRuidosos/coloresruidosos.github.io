@@ -455,7 +455,9 @@ function step() {
         app.tapped = false; audio.unlock(); audio.play(0);
         app.screen = 'sala'; app.t = 0; primeEdges();
         if (AUTO) {
-          for (let i = 0; i < AUTO; i++) { const k = slots.join(LOCAL[i].key, LOCAL[i].kind, { hero: HERO_IDS[i % 4] }); slots.setReady(k, true); }
+          // ?heroes=tony,dani… elige los músicos de los bots (tráiler); solo los disponibles (Tony, si está desbloqueado).
+          const pick = (Q.get('heroes') || '').split(',').map((h) => (slots.heroes.includes(h) ? h : null));
+          for (let i = 0; i < AUTO; i++) { const k = slots.join(LOCAL[i].key, LOCAL[i].kind, { hero: pick[i] || HERO_IDS[i % 4] }); slots.setReady(k, true); }
           newGame();
         }
       }
