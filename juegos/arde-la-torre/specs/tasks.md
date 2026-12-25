@@ -140,7 +140,7 @@
 | T14.3 | Render: gorros, nieve, guirnalda, regalos, «¡FELIZ NAVIDAD!» y opción en la pausa (F26) | ✅ revisado en capturas (todas las poses de la banda y Tony) |
 | T14.4 | Gorros con punto fijo por personaje y pose (`scripts/gorros.py` → `src/data/gorros.js`), en 2D y 3D | ✅ `tests/navidad.test.js` |
 | T11.2 | Tráiler navideño (25 dic): lo nuevo (Tony, Director, batería, público) y el modo navideño; `?heroes=` elige los músicos de los bots | ✅ `scripts/trailer/rec-navidad.mjs` + `TRAILER_VARIANT=navidad` · `tests/browser.test.js` |
-| T11.3 | Tráiler con todo lo nuevo (Navidad, gorros arreglados, Tony, jefe sorpresa, adelanto 3D): `TRAILER_VARIANT=todo` | ✅ `scripts/trailer/rec-navidad.mjs` + `build.py` |
+| T11.3 | Tráiler con todo lo nuevo (Navidad, gorros arreglados, Tony, jefe sorpresa; sin el 3D): `TRAILER_VARIANT=todo` | ✅ `scripts/trailer/rec-navidad.mjs` + `build.py` |
 | T15.1 | Tests: cámara y coordenadas del 3D; el juego 2D no lleva Three.js; `3d.html` juega el nivel 1 sin errores (F27) | ✅ `tests/view3d.test.js` · `tests/browser.test.js` |
 | T15.2 | Escena del parking en 3D: suelo, pared, techo, luces, columnas, niebla; sprites, sombras, efectos y Navidad (F27) | ✅ `src/render/view3d.js` |
 | T15.3 | Enlace de prueba para que el usuario decida (F27) | ⬜ |

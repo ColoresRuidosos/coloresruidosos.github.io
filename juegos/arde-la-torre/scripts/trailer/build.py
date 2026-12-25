@@ -42,17 +42,16 @@ if VARIANT == 'navidad':   # T11.2 (25 dic): lo nuevo y el modo navideño
         ('clip', 'concierto', 4, [('PÚBLICO Y BATERÍA NUEVOS', 0, 2), ('CADA UNO TOCA SU INSTRUMENTO', 2, 4)]),
         ('end', None, 3, []),
     ]
-if VARIANT == 'todo':      # T11.3 (25 dic): todo lo nuevo, con los gorros arreglados y el adelanto 3D
+if VARIANT == 'todo':      # T11.3 (25 dic): todo lo nuevo, con los gorros arreglados (sin el 3D, a petición del usuario)
     SEGS = [
         ('clip', 'titulo', 2, []),
         ('card', ['TODO LO NUEVO EN', 'ARDE LA TORRE'], 1, []),
         ('clip', 'nivel1', 3, [('MODO NAVIDAD: NIEVE Y REGALOS', 0, 1.5), ('GORROS PARA TODA LA BANDA', 1.5, 3)]),
         ('clip', 'seleccion', 2, [('NUEVO: TONY, EL MANAGER', 0, 2)]),
         ('clip', 'nivel3', 2, [('EL DIRECTOR, CON MÁS GOLPES', 0, 2)]),
-        ('clip', 'sorpresa', 2, [('¡JEFE SORPRESA!', 0, 2)]),
-        ('card', ['Y EN CAMINO...'], 1, []),
-        ('clip', 'nivel3d', 3, [('ADELANTO: EL PARKING EN 3D', 0, 1.5), ('EN PRUEBAS', 1.5, 3)]),
-        ('clip', 'concierto', 4, [('PÚBLICO Y BATERÍA NUEVOS', 0, 2), ('CADA UNO TOCA SU INSTRUMENTO', 2, 4)]),
+        ('clip', 'sorpresa', 3, [('¡JEFE SORPRESA!', 0, 3)]),
+        ('card', ['Y ARRIBA', 'TE ESPERA...'], 1, []),
+        ('clip', 'concierto', 5, [('PÚBLICO Y BATERÍA NUEVOS', 0, 2.5), ('CADA UNO TOCA SU INSTRUMENTO', 2.5, 5)]),
         ('end', None, 3, []),
     ]
 FORMATS = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
