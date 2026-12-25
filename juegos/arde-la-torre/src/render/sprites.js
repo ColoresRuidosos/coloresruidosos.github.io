@@ -25,11 +25,14 @@ const ENEMY_LOOKS = {
   recepcionista: { skin: '#f0c09a', hair: '#7a2a1a', hairStyle: 'mono', top: '#b0262e', top2: '#f4f4f0', legs: '#262630', shoes: '#111', headset: true, skirt: true, inst: 'telefono' },
   tecnico: { skin: '#d79a72', hair: '#3a2a1a', hairStyle: 'gorra', top: '#e07b1f', legs: '#e07b1f', shoes: '#2a2a2a', inst: 'caja', wide: 4, beard: true },
   director: { skin: '#e2a982', hair: '#444', hairStyle: 'engominado', top: '#2c2f3a', top2: '#f4f4f0', tie: '#a3242c', legs: '#2c2f3a', shoes: '#000', wide: 3, inst: 'maletin' },
+  manager: { skin: '#e2ad88', hair: '#5a3e2a', hairStyle: 'engominado', top: '#a8a8ae', top2: '#151518', legs: '#22222a', shoes: '#111', wide: 4, beard: true, glasses: true, inst: 'maletin' },   // Tony, provisional (F20)
   presidente: { skin: '#e8b896', hair: '#d8d8d8', hairStyle: 'engominado', top: '#eeeee6', top2: '#2a2a2a', tie: '#d9b21f', legs: '#eeeee6', shoes: '#5a3a1a', wide: 4, sunglasses: true },
 };
 
 export function lookFor(type, palette = 0) {
-  const base = HERO_LOOKS[type] || ENEMY_LOOKS[type];
+  // Tony jugable (F24) usa el aspecto del Manager; un tipo desconocido nunca debe dejar el dibujo sin aspecto
+  // (un error aquí congelaba la pantalla mientras cargaba su imagen).
+  const base = HERO_LOOKS[type] || ENEMY_LOOKS[type] || (type === 'tony' && ENEMY_LOOKS.manager) || ENEMY_LOOKS.becario;
   const sw = HERO_LOOKS[type] && PALETTE_SWAPS[palette % PALETTE_SWAPS.length];
   return sw ? { ...base, ...sw } : base;
 }

@@ -88,6 +88,7 @@ SHEETS = {
 #   idle0-1 · walk0-3 · wind/atk (puñetazo) · charge0-2 · shoot0-2 · grab0-1 · throw0-1 · block · call · hurt · fall0-1 · down.
 # `target` = alto de pie en el juego ≈ def.h × 66/58 (la misma proporción que los músicos).
 # `erase`: franjas (y0, y1) donde Gemini escribió rótulos; se borra el texto claro sin tocar zapatos ni sombras.
+DIRECTOR_WALK_H = 75   # se ajusta abajo para que ande a la misma altura que está de pie
 _E = ['idle0', 'idle1', 'walk0', 'walk1', 'walk2', 'walk3']
 _D = ['hurt', 'fall0', 'fall1', 'down']
 def _enemy(file, rows, names, target, **kw):
@@ -107,7 +108,10 @@ SHEETS.update({
     # Director: Gemini dio solo 2 pasos y una pose de cada ataque, con rótulos; el agarre y el lanzamiento traen
     # a la víctima dibujada en transparente, así que se descartan (el juego usa el puñetazo).
     'director': _enemy('director.jpg', [4, 3, 4], ['idle0', 'idle1', 'walk0', 'walk1', 'atk', 'charge0', 'grab0', 'throw0', 'hurt', 'fall0', 'down'],
-                       75, skip=['grab0', 'throw0'], erase=[(425, 515), (925, 1015), (1425, 1536)]),
+                       75, skip=['grab0', 'throw0', 'walk0', 'walk1', 'atk', 'hurt', 'down'], erase=[(425, 515), (925, 1015), (1425, 1536)]) + [
+        # 24 dic (F25): hoja nueva con 4 pasos, preparar y dar el puñetazo, golpe recibido y tumbado (sin rótulos).
+        dict(dir='enemigos', file='director-2.png', rows=[4, 4], names=['walk0', 'walk1', 'walk2', 'walk3', 'wind', 'atk', 'hurt', 'down'],
+             ref=['walk0', 'walk1', 'walk2', 'walk3'], target=DIRECTOR_WALK_H, loose=['down'])],
     # Presidente: 3 poses quieto, rótulos en inglés y en español, y el disco volando aparte (se descarta).
     'presidente': _enemy('presidente.jpg', [7, 8, 6],
                          ['idle0', 'idle1', 'idle2', 'walk0', 'walk1', 'walk2', 'walk3',
@@ -118,16 +122,39 @@ SHEETS.update({
 # Objetos (F7): una fila de 12. Escala común: el extintor mide ~20 px (la silla y el pie de micro, algo más).
 _OBJ = ['bocadillo', 'cafe', 'pua', 'setlist', 'ampli', 'pedal', 'suerte', 'pase', 'grapadora', 'extintor', 'silla', 'pie']
 SHEETS['objetos'] = [dict(dir='objetos', file='objetos.png', rows=[12], names=_OBJ, ref=['extintor'], target=20 / SIZE_MUL, loose=_OBJ)]
-ENEMIES = [k for k in SHEETS if k not in ('antonio', 'pepe', 'dani', 'jota', 'objetos')]
+# Tony, el manager (F20): Gemini escribió rótulos y mezcló filas, así que cada pose va en su caja (x0, y0, x1, y1).
+# Las dos poses de «lanzar contrato» salieron cortadas por la cintura y no se usan (lanza con la pose de «llamar»).
+# target 67 (20 nov): misma estatura que la banda (con 75 medía 86 px frente a 77).
+SHEETS['manager'] = [dict(dir='enemigos', file='manager.jpg', rows=[16], target=67, ref=['idle0', 'idle1'],
+    names=['idle0', 'idle1', 'walk0', 'walk1', 'walk2', 'walk3', 'wind', 'atk', 'charge0', 'charge1', 'charge2',
+           'call', 'hurt', 'fall0', 'fall1', 'down', 'win0'],
+    boxes=[(150, 50, 380, 488), (500, 50, 730, 488), (1060, 50, 1300, 488), (1400, 50, 1650, 488), (1750, 50, 1980, 488), (2090, 50, 2340, 488),
+           (140, 505, 420, 925), (560, 505, 880, 925), (1160, 555, 1480, 918), (1590, 552, 1940, 912), (2030, 548, 2360, 918),
+           (1680, 958, 2000, 1350), (150, 1228, 480, 1612), (590, 1250, 1060, 1605), (1120, 1328, 1510, 1612), (1600, 1418, 2070, 1620),
+           (2190, 1148, 2430, 1612)],
+    loose=['fall0', 'fall1', 'down'], erase=[(320, 486, 610, 542), (1530, 486, 1860, 542), (180, 926, 840, 990), (1570, 926, 1960, 990),
+           (330, 1188, 1020, 1240), (1690, 1348, 1930, 1402), (0, 1622, 2528, 1696)]),
+    # 24 dic (F25): saltos, patada, agarre, rodillazo, lanzar por encima del hombro y lanzar la carpeta (que se descarta).
+    dict(dir='enemigos', file='tony-2.png', rows=[7], names=['jump0', 'air', 'grab', 'knee', 'throw0', 'shoot0', 'carpeta'],
+         ref=['shoot0'], target=65, loose=['jump0', 'air'], skip=['carpeta']),
+    # Retrato (F24, Tony jugable): la pose de frente de su imagen de referencia.
+    dict(dir='enemigos', file='manager-1.jpg', rows=[3], names=['ref0', 'ref1', 'portrait'], ref=['portrait'], target=75,
+         loose=[], skip=['ref0', 'ref1'], portrait='portrait')]
+# F25 (24 dic): batería de Jota (quieta y en golpe) y público del concierto (8 siluetas de espaldas, cortadas por la cintura).
+SHEETS['bateria'] = [dict(dir='objetos', file='bateria.png', rows=[2], names=['kit0', 'kit1'], ref=['kit0'], target=42 / SIZE_MUL, loose=[])]
+SHEETS['publico'] = [dict(dir='objetos', file='publico.png', rows=[8], names=[f'fan{i}' for i in range(8)],
+                          ref=['fan0', 'fan1', 'fan5', 'fan6'], target=40 / SIZE_MUL, loose=[])]
+ENEMIES = [k for k in SHEETS if k not in ('antonio', 'pepe', 'dani', 'jota', 'objetos', 'bateria', 'publico')]
 
 
 def erase_text(a, mask, bands):
     """Quita rótulos claros (texto blanco con borde) en las franjas indicadas; deja lo oscuro (zapatos, sombras)."""
     lum = a.mean(axis=2)
-    for y0, y1 in bands:
-        bright = np.zeros_like(mask); bright[y0:y1] = lum[y0:y1] > 150
+    for b in bands:                                   # (y0, y1) franja entera, o (x0, y0, x1, y1) rectángulo
+        x0, y0, x1, y1 = (0, b[0], mask.shape[1], b[1]) if len(b) == 2 else b
+        bright = np.zeros_like(mask); bright[y0:y1, x0:x1] = lum[y0:y1, x0:x1] > 150
         near = box_sum(bright, 3) > 0
-        band = np.zeros_like(mask); band[y0:y1] = True
+        band = np.zeros_like(mask); band[y0:y1, x0:x1] = True
         mask &= ~(near & band)
     return mask
 
@@ -394,7 +421,7 @@ def build(hero):
         bg = background(a)
         mask = erase_floor_lines(a, foreground(a, bg))
         if sh.get('erase'): mask = erase_text(a, mask, sh['erase'])
-        boxes = split(mask, sh['rows'], sh.get('cuts'))
+        boxes = sh['boxes'] if sh.get('boxes') else split(mask, sh['rows'], sh.get('cuts'))   # `boxes`: cajas a mano
         assert len(boxes) == len(sh['names']), (sh['file'], len(boxes))
         crops = {n: crop_frame(a, mask, b) for n, b in zip(sh['names'], boxes)}
         if sh.get('sin_texto'): crops = {n: remove_shirt_text(c) for n, c in crops.items()}

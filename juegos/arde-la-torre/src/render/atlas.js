@@ -13,13 +13,18 @@ import * as JEFE_SEGURIDAD from '../data/atlas-jefeSeguridad.js';
 import * as RECEPCIONISTA from '../data/atlas-recepcionista.js';
 import * as DIRECTOR from '../data/atlas-director.js';
 import * as PRESIDENTE from '../data/atlas-presidente.js';
+import * as BATERIA from '../data/atlas-bateria.js';
+import * as PUBLICO from '../data/atlas-publico.js';
+import { headTop } from './navidad.js';
+import * as MANAGER from '../data/atlas-manager.js';
 import * as OBJETOS from '../data/atlas-objetos.js';
 import { getSprite, getPortrait } from './sprites.js';
 
 const SOURCES = {
   antonio: ANTONIO, pepe: PEPE, dani: DANI, jota: JOTA,
   becario: BECARIO, comercial: COMERCIAL, guardia: GUARDIA, contable: CONTABLE, ejecutiva: EJECUTIVA,
-  jefeSeguridad: JEFE_SEGURIDAD, recepcionista: RECEPCIONISTA, director: DIRECTOR, presidente: PRESIDENTE,
+  jefeSeguridad: JEFE_SEGURIDAD, recepcionista: RECEPCIONISTA, director: DIRECTOR, presidente: PRESIDENTE, manager: MANAGER, tony: MANAGER,
+  bateria: BATERIA, publico: PUBLICO,   // F25: batería de Jota y público del concierto
   objetos: OBJETOS,
 };
 // Poses de Gemini con fallos que se sustituyen por otras del mismo músico (hasta que se repitan las hojas).
@@ -28,8 +33,16 @@ const OVERRIDE = {
   comercial: { wind: 'charge0', atk: 'charge1' },          // su golpe es un maletinazo
   ejecutiva: { wind: 'throw0', atk: 'throw1' },
   contable: { wind: 'shoot0' },
-  director: { wind: 'charge0', walk2: 'walk0', walk3: 'walk1', grab0: 'atk', grab1: 'atk', throw0: 'atk', throw1: 'atk', fall1: 'fall0', call: 'atk' },
+  director: { grab0: 'atk', grab1: 'atk', throw0: 'atk', throw1: 'atk', fall1: 'fall0', call: 'atk' },
   presidente: { throw0: 'grab1', throw1: 'atk2', call: 'idle2' },
+  // F24: Tony jugable usa la hoja del Manager con los nombres de pose de los músicos.
+  tony: {
+    run0: 'charge0', run1: 'charge1', run2: 'charge0', run3: 'charge1', jump1: 'jump0',
+    punch1a: 'wind', punch1b: 'atk', punch2a: 'charge0', punch2b: 'charge1', guit0: 'wind', guit1: 'wind', guit2: 'atk',
+    kick0: 'air', kick1: 'air', throw1: 'atk',
+    rise0: 'fall1', rise1: 'idle1', sp0: 'call', sp1: 'wind', sp2: 'atk', sp3: 'atk', win1: 'idle0',
+  },
+  manager: { shoot1: 'shoot0', shoot2: 'shoot0', grab0: 'grab', grab1: 'knee', throw1: 'atk', block: 'hurt' },   // F25: lanza el contrato con su pose
 };
 const ENEMY_FALLBACK = {
   atk2: 'atk', idle1: 'idle0', idle2: 'idle1', walk1: 'walk0', walk2: 'walk0', walk3: 'walk1', wind: 'idle0', atk: 'wind',
@@ -99,7 +112,8 @@ export function enemyFrameName(f) {
     case 'block': return 'block';
     case 'hurt': case 'grabbed': case 'stun': return 'hurt';
     case 'fall': case 'thrown': return f.vz > 0 ? 'fall0' : 'fall1';
-    case 'down': case 'dead': return 'down';
+    case 'down': return 'down';
+    case 'dead': return f.type === 'manager' && t > 50 ? 'win0' : 'down';   // F20: Tony se levanta y aplaude a la banda
     case 'rise': return t < 8 ? 'fall1' : 'idle0';
     default: return `idle${Math.floor((t + f.id * 7) / 24) % 2}`;
   }
@@ -118,7 +132,7 @@ export function resolveFrame(type, name) {
 }
 
 // Dibuja el fotograma con los pies en (x, y). Devuelve el alto dibujado (o 0 si no hay atlas).
-export function drawFrame(ctx, type, palette, name, x, y, face = 1) {
+export function drawFrame(ctx, type, palette, name, x, y, face = 1, scale = 1) {
   const im = image(type);
   const fr = im && resolveFrame(type, name);
   if (!fr) return 0;
@@ -126,10 +140,30 @@ export function drawFrame(ctx, type, palette, name, x, y, face = 1) {
   ctx.save();
   ctx.translate(Math.round(x), Math.round(y));
   if (face < 0) ctx.scale(-1, 1);
+  if (scale !== 1) ctx.scale(scale, scale);
   if (palette && TINT[palette % TINT.length]) ctx.filter = TINT[palette % TINT.length];
   ctx.drawImage(im, sx, sy, sw, sh, -ox, -oy, sw, sh);
   ctx.restore();
   return sh;
+}
+
+// F26: cabeza de cada fotograma (para el gorro), relativa al ancla; se calcula una vez cuando carga la imagen.
+const heads = new Map();
+export function headOf(type, name) {
+  const im = image(type);
+  const fr = im && resolveFrame(type, name);
+  if (!fr || typeof document === 'undefined') return null;
+  const key = `${type}:${fr.join(',')}`;
+  if (heads.has(key)) return heads.get(key);
+  const [sx, sy, sw, sh, ox, oy] = fr;
+  const c = document.createElement('canvas'); c.width = sw; c.height = sh;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, sx, sy, sw, sh, 0, 0, sw, sh);
+  const d = g.getImageData(0, 0, sw, sh).data, a = new Uint8Array(sw * sh);
+  for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
+  const hd = headTop(a, sw, sh, 6, 7, ox);
+  const r = hd && { dx: hd.x - ox, dy: hd.y - oy, w: hd.w };
+  heads.set(key, r);
+  return r;
 }
 
 // Objeto del suelo o arma en la mano (hoja «objetos»). Devuelve false si no hay dibujo.
@@ -151,13 +185,18 @@ export function drawMenuFigure(ctx, type, palette, pose, frame, x, y, h, face = 
 }
 
 // Retrato cuadrado (HUD, selección, resultados).
+// F25: retratos de medio cuerpo (Tony) se encuadran más cerca de la cara: [x, y, lado] en fracciones del retrato.
+export const PORTRAIT_ZOOM = { tony: [0.2, 0.02, 0.6], manager: [0.2, 0.02, 0.6] };
 export function drawPortrait(ctx, type, palette, h, dx, dy, size) {
   const im = image(type);
   const fr = im && SOURCES[type].FRAMES.portrait;
+  ctx.fillStyle = '#2a2140'; ctx.fillRect(dx, dy, size, size);              // F25: el mismo fondo para todos
+  ctx.fillStyle = '#3a2f56'; ctx.fillRect(dx, dy, size, Math.round(size / 2));
   if (fr) {
     ctx.save();
     if (palette && TINT[palette % TINT.length]) ctx.filter = TINT[palette % TINT.length];
-    ctx.drawImage(im, fr[0], fr[1], fr[2], fr[3], dx, dy, size, size);
+    const z = PORTRAIT_ZOOM[type] || [0, 0, 1];
+    ctx.drawImage(im, fr[0] + fr[2] * z[0], fr[1] + fr[3] * z[1], fr[2] * z[2], fr[3] * z[2], dx, dy, size, size);
     ctx.restore();
     return;
   }

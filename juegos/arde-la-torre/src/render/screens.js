@@ -1,11 +1,13 @@
 // Pantallas (F11): título, sala con QR, viñeta de nivel, pausa con opciones, fin del juego, final y resultado.
 import { W, H } from '../sim/constants.js';
-import { HEROES, HERO_IDS } from '../sim/moves.js';
+import { HEROES, HERO_IDS, EXTRA_HEROES } from '../sim/moves.js';
 import { SLOT_COLORS } from '../input/slots.js';
 import { drawText } from './text.js';
 import { drawQR } from './qr.js';
-import { drawMenuFigure, drawPortrait } from './atlas.js';
+import { drawMenuFigure, drawPortrait, headOf, hasAtlas } from './atlas.js';
 import { JPG as TITULO } from '../data/fondo-titulo.js';
+import { getBackground } from './backgrounds.js';
+import { isChristmas, drawHat, drawSnowAt } from './navidad.js';
 
 const BG = '#0e0b1a';
 
@@ -56,7 +58,12 @@ export function drawTitle(ctx, t, sel = 0) {
   HERO_IDS.forEach((id, i) => {
     const x = i < 2 ? 50 + i * 50 : W - 100 + (i - 2) * 50;
     drawMenuFigure(ctx, id, 0, 'idle', Math.floor(t / 24) % 2, x, H - 18, HEROES[id].h, i >= 2 ? -1 : 1);
+    if (isChristmas() && hasAtlas(id)) { const f = i >= 2 ? -1 : 1, hd = headOf(id, `idle${Math.floor(t / 24) % 2}`); if (hd) drawHat(ctx, x + f * hd.dx, H - 18 + hd.dy + 2, hd.w, f); }
   });
+  if (isChristmas()) {   // F26
+    drawSnowAt(ctx, t);
+    drawText(ctx, '¡FELIZ NAVIDAD!', W / 2, 62, { color: '#fff', scale: 2, align: 'center', shadow: '#a3161f' });
+  }
   // F19: menú con dos modos
   ctx.fillStyle = 'rgba(10,6,20,0.78)'; ctx.fillRect(W / 2 - 64, TITLE_MENU_Y - 5, 128, 40);
   ['HISTORIA', 'SOLO EL CONCIERTO'].forEach((txt, i) => {
@@ -70,7 +77,7 @@ export function drawTitle(ctx, t, sel = 0) {
 // ---- Selección de músico: cuatro ascensores de la torre (idea de «cabinas que se abren»; aspecto propio) ----
 const doors = [0, 0, 0, 0];                          // 0 = cerradas, 1 = abiertas (se animan solas)
 const STAT_MAX = (() => {
-  const v = HERO_IDS.map((id) => { const h = HEROES[id]; return [h.combo.reduce((a, m) => a + m.dmg, 0), h.speed, h.hp]; });
+  const v = [...HERO_IDS, ...EXTRA_HEROES].map((id) => { const h = HEROES[id]; return [h.combo.reduce((a, m) => a + m.dmg, 0), h.speed, h.hp]; });
   return [0, 1, 2].map((k) => Math.max(...v.map((x) => x[k])));
 })();
 const statsOf = (id) => { const h = HEROES[id]; return [h.combo.reduce((a, m) => a + m.dmg, 0), h.speed, h.hp].map((v, k) => v / STAT_MAX[k]); };
@@ -161,6 +168,8 @@ export function drawLobby(ctx, { t, qr, code, slots, countdown, netStatus }) {
     drawText(ctx, 'TU MÓVIL', 49, 28 + size + 13, { color: '#fff', align: 'center' });
     drawText(ctx, 'CÓDIGO', 49, 28 + size + 26, { color: '#8a8698', align: 'center' });
     drawText(ctx, code || '····', 49, 28 + size + 36, { color: '#ffd23f', scale: 2, align: 'center' });
+    drawText(ctx, 'TODOS EN LA', 49, 28 + size + 54, { color: '#3fdc7a', align: 'center' });   // F10.6
+    drawText(ctx, 'MISMA WIFI', 49, 28 + size + 63, { color: '#3fdc7a', align: 'center' });
   } else {
     const lines = String(netStatus || 'PREPARANDO|LA SALA…').split('|');   // líneas cortas: el panel mide 90 px
     lines.forEach((l, k) => drawText(ctx, l.trim(), 49, 40 + k * 10, { color: '#8a8698', align: 'center' }));
@@ -183,7 +192,14 @@ export function drawLobby(ctx, { t, qr, code, slots, countdown, netStatus }) {
 
 export function drawIntro(ctx, level, t) {
   ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#1b1630'; ctx.fillRect(24, 50, W - 48, 110);
+  const bg = getBackground(level);                     // F25: el fondo del nivel detrás, oscurecido y moviéndose despacio
+  if (bg && bg.near) {
+    const pan = Math.min(Math.max(0, bg.near.width - W), t * 0.25);
+    if (bg.far) ctx.drawImage(bg.far, Math.round(-pan * 0.3), 0);
+    ctx.drawImage(bg.near, Math.round(-pan), 0);
+    ctx.fillStyle = 'rgba(8,6,16,0.6)'; ctx.fillRect(0, 0, W, H);
+  }
+  ctx.fillStyle = 'rgba(27,22,48,0.92)'; ctx.fillRect(24, 50, W - 48, 110);
   ctx.fillStyle = '#ffd23f'; ctx.fillRect(24, 50, W - 48, 2); ctx.fillRect(24, 158, W - 48, 2);
   drawText(ctx, level.title, W / 2, 66, { color: '#ffd23f', scale: 2, align: 'center' });
   const n = Math.floor(t / 2);
@@ -196,18 +212,25 @@ export function drawIntro(ctx, level, t) {
   drawText(ctx, 'FICCIÓN · HOMENAJE NO OFICIAL', W / 2, H - 12, { color: '#4a4560', align: 'center' });
 }
 
-export const PAUSE_ITEMS = ['continuar', 'sacudida', 'asistido', 'destellos', 'volumen', 'salir'];
+export const PAUSE_ITEMS = ['continuar', 'sacudida', 'asistido', 'destellos', 'volumen', 'navidad', 'salir'];
 export function drawPause(ctx, sel, opts) {
-  ctx.fillStyle = 'rgba(8,6,16,0.82)'; ctx.fillRect(0, 0, W, H);
-  drawText(ctx, 'PAUSA', W / 2, 30, { color: '#ffd23f', scale: 3, align: 'center' });
+  ctx.fillStyle = 'rgba(6,4,12,0.9)'; ctx.fillRect(0, 0, W, H);
+  const pw = 220, px = (W - pw) / 2, py = 52, ph = PAUSE_ITEMS.length * 16 + 14;   // F25: panel centrado
+  ctx.fillStyle = '#1b1630'; ctx.fillRect(px, py, pw, ph);
+  ctx.fillStyle = '#ffd23f'; ctx.fillRect(px, py, pw, 2); ctx.fillRect(px, py + ph - 2, pw, 2);
+  drawText(ctx, 'PAUSA', W / 2, 18, { color: '#ffd23f', scale: 3, align: 'center', shadow: '#a3242c' });
   const yes = (b) => (b ? 'SÍ' : 'NO');
   const labels = {
     continuar: 'CONTINUAR', sacudida: `SACUDIDA DE PANTALLA: ${yes(opts.shake)}`, asistido: `MODO ASISTIDO: ${yes(opts.assisted)}`,
-    destellos: `DESTELLOS: ${opts.flashes ? 'NORMALES' : 'REDUCIDOS'}`, volumen: `VOLUMEN: ${Math.round(opts.volume * 10)}/10`, salir: 'SALIR AL TÍTULO',
+    destellos: `DESTELLOS: ${opts.flashes ? 'NORMALES' : 'REDUCIDOS'}`, volumen: `VOLUMEN: ${Math.round(opts.volume * 10)}/10`, navidad: `NAVIDAD: ${{ auto: 'AUTO', si: 'SÍ', no: 'NO' }[opts.navidad || 'auto']}`, salir: 'SALIR AL TÍTULO',
   };
-  PAUSE_ITEMS.forEach((k, i) => drawText(ctx, (i === sel ? '▶ ' : '  ') + labels[k], 100, 72 + i * 16, { color: i === sel ? '#ffd23f' : '#fff' }));
-  drawText(ctx, '▲▼ ELIGE · ◀ ▶ CAMBIA · GOLPE ACEPTA', W / 2, H - 20, { color: '#8a8698', align: 'center' });
-  drawText(ctx, 'ASISTIDO: −30 % DE DAÑO RECIBIDO Y VIDAS INFINITAS', W / 2, H - 10, { color: '#4a4560', align: 'center' });
+  PAUSE_ITEMS.forEach((k, i) => {
+    const y = py + 9 + i * 16, on = i === sel;
+    if (on) { ctx.fillStyle = '#a3242c'; ctx.fillRect(px + 6, y - 3, pw - 12, 13); }
+    drawText(ctx, on ? `▶ ${labels[k]} ◀` : labels[k], W / 2, y, { color: on ? '#ffd23f' : '#fff', align: 'center' });
+  });
+  drawText(ctx, '▲▼ ELIGE · ◀ ▶ CAMBIA · GOLPE ACEPTA', W / 2, H - 22, { color: '#8a8698', align: 'center' });
+  drawText(ctx, 'ASISTIDO: −30 % DE DAÑO RECIBIDO Y VIDAS INFINITAS', W / 2, H - 11, { color: '#6a6580', align: 'center' });
 }
 
 export function drawBanner(ctx, text, sub, t) {
@@ -216,27 +239,40 @@ export function drawBanner(ctx, text, sub, t) {
   if (sub && t > 30) drawText(ctx, sub, W / 2, 116, { color: '#fff', align: 'center' });
 }
 
-export function drawResults(ctx, { players, final, t, mode }) {
+export function drawResults(ctx, { players, final, t, mode, unlocked }) {
   ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
   drawText(ctx, final ? '¡CONCIERTO EN LA AZOTEA!' : 'FIN DEL JUEGO', W / 2, 12, { color: final ? '#ffd23f' : '#ff4d4d', scale: 2, align: 'center' });
   if (final) drawText(ctx, mode === 'concierto' ? 'LA TORRE PICASSO · ARDE BOGOTÁ' : 'SILENCIO S.A. NO PUDO APAGAR EL ROCK', W / 2, 32, { color: '#fff', align: 'center' });
   const best = (k) => players.reduce((a, p) => (!a || p[k] > a[k] ? p : a), null);
   const topKo = best('kos'), topFood = best('food');
+  const n = players.length, cw = 88, gap = 5, x0 = Math.round((W - (n * cw + (n - 1) * gap)) / 2);   // F25: tarjetas centradas
   players.forEach((p, i) => {
-    const x = 10 + i * 93, y = 50;
-    ctx.fillStyle = '#1b1630'; ctx.fillRect(x, y, 88, 126);
-    ctx.fillStyle = SLOT_COLORS[p.slot]; ctx.fillRect(x, y, 88, 2);
-    drawPortrait(ctx, p.type, p.palette, HEROES[p.type].h, x + 32, y + 6, 24);
-    drawText(ctx, HEROES[p.type].name, x + 44, y + 34, { color: SLOT_COLORS[p.slot], align: 'center' });
-    drawText(ctx, String(p.score).padStart(7, '0'), x + 44, y + 48, { color: '#fff', align: 'center' });
-    if (mode === 'concierto') { drawText(ctx, `PRECISIÓN ${p.ritmo ?? 0}%`, x + 44, y + 70, { color: '#3fdc7a', align: 'center' }); return; }
-    drawText(ctx, `TUMBADOS ${p.kos}`, x + 6, y + 64, { color: '#cfc9e0' });
-    drawText(ctx, `BOCADILLOS ${p.food}`, x + 6, y + 74, { color: '#cfc9e0' });
-    drawText(ctx, `CONTINÚES ${p.continues}`, x + 6, y + 84, { color: '#cfc9e0' });
-    if (p.ritmo != null) drawText(ctx, `CONCIERTO ${p.ritmo}%`, x + 6, y + 94, { color: '#3fdc7a' });   // F17: precisión
-    if (players.length > 1 && p === topKo && p.kos > 0) drawText(ctx, '★ MÁS TUMBADOS', x + 44, y + 106, { color: '#ffd23f', align: 'center' });
-    if (players.length > 1 && p === topFood && p.food > 0) drawText(ctx, '★ MÁS BOCADILLOS', x + 44, y + 116, { color: '#ffd23f', align: 'center' });
+    const x = x0 + i * (cw + gap), y = 46;
+    ctx.fillStyle = '#1b1630'; ctx.fillRect(x, y, cw, 124);
+    ctx.fillStyle = SLOT_COLORS[p.slot]; ctx.fillRect(x, y, cw, 2);
+    drawPortrait(ctx, p.type, p.palette, HEROES[p.type].h, x + 24, y + 6, 40);
+    ctx.fillStyle = SLOT_COLORS[p.slot]; ctx.fillRect(x + 24, y + 47, 40, 1);
+    drawText(ctx, HEROES[p.type].name, x + 44, y + 51, { color: SLOT_COLORS[p.slot], align: 'center' });
+    drawText(ctx, String(p.score).padStart(7, '0'), x + 44, y + 61, { color: '#fff', align: 'center' });
+    if (mode === 'concierto') {
+      drawText(ctx, `PRECISIÓN ${p.ritmo ?? 0}%`, x + 44, y + 76, { color: '#3fdc7a', align: 'center' });
+      ctx.fillStyle = '#120c18'; ctx.fillRect(x + 10, y + 88, 68, 5);
+      ctx.fillStyle = '#3fdc7a'; ctx.fillRect(x + 11, y + 89, Math.round(66 * Math.min(1, (p.ritmo ?? 0) / 100)), 3);
+      return;
+    }
+    drawText(ctx, `TUMBADOS ${p.kos}`, x + 6, y + 74, { color: '#cfc9e0' });
+    drawText(ctx, `BOCADILLOS ${p.food}`, x + 6, y + 84, { color: '#cfc9e0' });
+    drawText(ctx, `CONTINÚES ${p.continues}`, x + 6, y + 94, { color: '#cfc9e0' });
+    if (p.ritmo != null) drawText(ctx, `CONCIERTO ${p.ritmo}%`, x + 6, y + 104, { color: '#3fdc7a' });   // F17: precisión
+    if (n > 1 && p === topKo && p.kos > 0) drawText(ctx, '★ TUMBADOS', x + 44, y + 114, { color: '#ffd23f', align: 'center' });
+    else if (n > 1 && p === topFood && p.food > 0) drawText(ctx, '★ BOCADILLOS', x + 44, y + 114, { color: '#ffd23f', align: 'center' });
   });
+  if (unlocked) {                                   // F24: ¡nuevo músico!
+    ctx.fillStyle = '#a3242c'; ctx.fillRect(W / 2 - 110, H - 44, 220, 20);
+    drawPortrait(ctx, unlocked, 0, HEROES[unlocked].h, W / 2 - 108, H - 43, 18);
+    drawText(ctx, '¡NUEVO MÚSICO!', W / 2 + 12, H - 42, { color: '#ffd23f', align: 'center' });
+    drawText(ctx, `${HEROES[unlocked].name}, ${HEROES[unlocked].role}`, W / 2 + 12, H - 33, { color: '#fff', align: 'center' });
+  }
   if (t > 90 && Math.floor(t / 30) % 2) drawText(ctx, 'GOLPE: OTRA VEZ · ESC: MENÚ', W / 2, H - 22, { color: '#ffd23f', align: 'center' });
   drawText(ctx, 'HOMENAJE NO OFICIAL · @COLORESRUIDOSOS', W / 2, H - 10, { color: '#4a4560', align: 'center' });
 }

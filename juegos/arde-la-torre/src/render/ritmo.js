@@ -3,9 +3,15 @@ import { W, H } from '../sim/constants.js';
 import { SLOT_COLORS } from '../input/slots.js';
 import { HEROES } from '../sim/moves.js';
 import { drawText } from './text.js';
-import { drawFrame } from './atlas.js';
+import { drawFrame, headOf } from './atlas.js';
+import { isChristmas, drawHat, drawSnowAt } from './navidad.js';
+import { drawDrumKit } from './drums.js';
 import { getBackground } from './backgrounds.js';
 import { multiplier } from '../sim/ritmo.js';
+
+// F24: Tony no tiene instrumento propio: toca las PALMAS siguiendo la parte de la batería.
+export const partOf = (parts, type) => parts[type] || parts.jota;
+export const instrumentsWith = (inst) => ({ ...inst, tony: 'PALMAS' });
 
 export const LANE_COLORS = ['#ff4d4d', '#3fa9ff', '#ffd23f'];   // los mismos colores que los botones del móvil
 const LANE_NAMES = ['GOLPE', 'SALTO', 'ESPECIAL'];
@@ -16,7 +22,7 @@ function laneX(cx, lane) { return Math.round(cx - LANE_W * 1.5 + lane * LANE_W);
 
 function highway(ctx, c, p, cx, ms, opts, bpm, instrument) {
   const x0 = laneX(cx, 0), w = LANE_W * 3;
-  ctx.fillStyle = 'rgba(8,6,16,0.62)'; ctx.fillRect(x0 - 2, TOP, w + 4, H - TOP - 14);
+  ctx.fillStyle = 'rgba(8,6,16,0.74)'; ctx.fillRect(x0 - 2, TOP, w + 4, H - TOP - 14);
   ctx.fillStyle = SLOT_COLORS[p.slot]; ctx.fillRect(x0 - 2, TOP, w + 4, 2);
   if (instrument) drawText(ctx, instrument, cx, H - 23, { color: SLOT_COLORS[p.slot], align: 'center' });
   // líneas de compás que bajan
@@ -61,17 +67,37 @@ function highway(ctx, c, p, cx, ms, opts, bpm, instrument) {
   if (pr.combo >= 5) drawText(ctx, `RACHA ${pr.combo}${multiplier(pr.combo) > 1 ? ` X${multiplier(pr.combo)}` : ''}`, cx, TOP + 14, { color: '#fff', align: 'center' });
 }
 
+// F25: posición de cada músico en el escenario, siempre entero dentro de la pantalla.
+export function bandLayout(players) {
+  const n = players.length;
+  return players.map((p, i) => {
+    const c = Math.round(W / 2 + (i - (n - 1) / 2) * Math.min(92, 360 / n)), side = i < n / 2 ? -1 : 1;
+    return Math.max(26, Math.min(W - 26, c + side * (n === 1 ? 70 : 44)));
+  });
+}
+
 // Banda en el escenario: cada músico alterna dos poses al ritmo; si acaba de acertar, da un golpe de guitarra.
-function band(ctx, players, c, ms, bpm, centers) {
+function band(ctx, players, c, ms, bpm) {
   const beat = Math.floor(ms / (60000 / bpm));
+  const xs = bandLayout(players);
   players.forEach((p, i) => {
     const n = players.length, side = i < n / 2 ? -1 : 1;
-    const x = Math.max(16, Math.min(W - 16, centers[i] + side * (n === 1 ? 70 : 44))), y = 184;
+    const x = xs[i];
+    const y = p.type === 'jota' ? 174 : 184;        // Jota, un poco más arriba, detrás de su batería
     const pr = c.players[p.slot];
     const hit = pr.last && pr.last.kind !== 'miss' && ms - pr.last.ms < 160;
-    const pose = hit ? 'guit1' : ms < 0 ? 'idle0' : `win${beat % 2}`;
+    const jota = p.type === 'jota';
+    const tony = p.type === 'tony';
+    const pose = jota ? (ms < 0 ? 'idle0' : `sp${(beat + (hit ? 1 : 0)) % 4}`)
+      : tony ? (ms > 0 && (hit || beat % 2 === 0) ? 'win0' : 'idle0')          // F24: Tony da palmas al ritmo
+      : hit ? 'guit1' : ms < 0 ? 'idle0' : `win${beat % 2}`;
     ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(x, y, 14, 3, 0, 0, Math.PI * 2); ctx.fill();
     drawFrame(ctx, p.type, p.palette || 0, pose, x, y, -side);
+    if (isChristmas()) { const hd = headOf(p.type, pose); if (hd) drawHat(ctx, x - side * hd.dx, y + hd.dy + 2, hd.w, -side); }   // F26
+    if (jota) {                                     // F22: Jota toca detrás de su batería
+      const beatPos = ms > 0 ? (ms / (60000 / bpm)) % 1 : 1;
+      drawDrumKit(ctx, x, y + 6, -side, hit ? 1 : Math.max(0, 1 - beatPos * 3));   // de cara al público, delante de él
+    }
   });
 }
 
@@ -98,6 +124,10 @@ function fan(ctx, f, ms, pulse, mood) {
   const x = f.x + Math.round(Math.sin(ms / 800 + f.j * 6) * s), y = f.y - hop;
   const hw = Math.round(6 * s), headR = 4 * s, shoulderY = y - Math.round(8 * s);
   const rim = RIM[Math.floor(f.h * RIM.length)];
+  // F25: siluetas de Gemini (de espaldas, a contraluz); con el público animado, más brazos en alto.
+  const raised = f.k < 0.15 + mood * 0.7;
+  const pick = raised ? Math.floor(f.j * 4) : 4 + Math.floor(f.h * 4);
+  if (drawFrame(ctx, 'publico', 0, `fan${pick}`, x, f.y + Math.round(10 * s) - hop, f.j > 0.5 ? -1 : 1, s * 0.55)) return;
   ctx.fillStyle = tone; ctx.strokeStyle = tone; ctx.lineCap = 'round';
   // brazos en alto, en V, que se balancean
   if (f.k < 0.15 + mood * 0.7) {
@@ -159,8 +189,9 @@ export function drawConcert(ctx, { concert: c, ms, level, players, bpm, opts = {
   }
   const n = players.length;
   const centers = players.map((_, i) => Math.round(W / 2 + (i - (n - 1) / 2) * Math.min(92, 360 / n)));
-  band(ctx, players, c, ms, bpm, centers);
+  band(ctx, players, c, ms, bpm);
   crowd(ctx, c, ms, bpm, opts);
+  if (isChristmas()) drawSnowAt(ctx, Math.max(0, ms) * 0.06);   // F26: nieve (≈ 1 paso por fotograma)
   players.forEach((p, i) => highway(ctx, c, p, centers[i], ms, opts, bpm, instruments[p.type]));
   if (ms - unisonAt < 900) {
     const k = (ms - unisonAt) / 900;

@@ -4,7 +4,7 @@
 
 ## Cómo se hace
 
-1. ¡Todo hecho! Ya están en el juego los 4 músicos (Antonio y Pepe rehechos desde fotos reales), los 9 enemigos y jefes, los objetos, los fondos y el título.
+1. ¡Todo hecho! Ya están en el juego los 4 músicos, Tony el manager, los 9 enemigos y jefes, los objetos, los fondos y el título.
 2. Abre Gemini (gemini.google.com) o ChatGPT.
 3. Abre un chat NUEVO para cada imagen.
 4. Pulsa «Copiar» y pégalo en el chat. Si el paso dice «Sube la foto…» o «Sube la imagen…», primero súbela con el botón + o el clip.

@@ -122,6 +122,19 @@ juegos/arde-la-torre/
 - **HUD:** 4 tarjetas en la fila de arriba con un retrato de 22×22, la vida, las vidas y los puntos.
 - **Arte provisional (v0.1):** los personajes son esqueletos de articulaciones con poses por estado, dibujados por código (`render/sprites.js`) con contorno y sombreado plano; los fondos, igual (`render/backgrounds.js`). Se sustituyen por las hojas de Gemini sin tocar la simulación.
 
+### 6.1 Pulido visual (F25)
+- `render/props.js`: dibujo de cajas y papeleras en pixel art con su sombra; `render/view.js` usa `drawProp` y una chispa en estrella.
+- `sim/bot.js`: al elegir objetivo, penaliza enemigos que ya persigue otro bot y se coloca en el lado libre; sin objetivo, cada bot avanza a su propia altura y distancia. Test: en una partida de 4 bots, la media de músicos a menos de 12 px de otro baja.
+- `render/view.js`: `markerOffsets(heroes)` separa las marcas que coinciden; `drawHud` no pinta fuera de su tarjeta (test con un contexto falso que anota los rectángulos).
+- `render/ritmo.js`: `bandLayout(players)` devuelve x dentro de [26, W − 26] (test); el confeti se dibuja antes de las autopistas.
+- `render/atlas.js`: `PORTRAIT_ZOOM` para encuadrar retratos de cuerpo entero (Tony); `drawPortrait` pinta un fondo común.
+- `render/screens.js`: pausa en panel centrado, resultados con retrato de 40 px, viñeta sobre el fondo del nivel.
+
+### 6.2 Modo navideño (F26)
+- `render/navidad.js`: `christmasOn(fecha, pref)`, `setChristmas`/`isChristmas` (estado de la pantalla), `headTop(alfa, w, h)` (busca la cabeza: la primera fila con un tramo opaco de ≥ 6 px, para que los brazos en alto no cuenten), `drawHat`, `snowField` + `drawSnow`, `drawLights` y `drawGift`.
+- `render/atlas.js`: `headOf(tipo, pose)` calcula y guarda la cabeza de cada fotograma (relativa al ancla) cuando carga la imagen.
+- `core/save.js`: opción `navidad` ('auto' | 'si' | 'no'); `main.js` la aplica con la fecha y los parámetros; la pausa la cambia.
+
 ## 7. Arte con presupuesto cero (vía A, con un experimento de la vía B)
 
 ### 7.1 Vía A: Gemini o ChatGPT (por defecto)
