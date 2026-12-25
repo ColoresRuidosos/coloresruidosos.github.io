@@ -90,7 +90,7 @@ function drawAmp(ctx, p, x, y, t) {
   } else drawText(ctx, '!', x, y - 42, { color: '#ff4d4d', align: 'center' });
 }
 
-function drawProp(ctx, p, x, y, t = 0) {
+export function drawProp(ctx, p, x, y, t = 0) {
   if (p.broken) return;
   if (p.kind === 'amp') { drawAmp(ctx, p, x, y, t); return; }
   if (isChristmas()) {   // F26: envueltos para regalo
@@ -117,7 +117,7 @@ const PICK_TEXT = { pua: '+1000', bocadillo: '♥', cafe: '♥', ampli: '¡AMPLI
 const POWER_COLOR = { ampli: '#ffd23f', pedal: '#ff6a2a', suerte: '#3fdc7a' };
 export function drawItem(ctx, kind, x, y, t = 0) { if (drawObject(ctx, kind, x, y)) return; (ITEM_DRAW[kind] || ITEM_DRAW.cafe)(ctx, Math.round(x), Math.round(y), t); }
 
-function drawShot(ctx, s, x, y) {
+export function drawShot(ctx, s, x, y) {
   const yy = Math.round(y - s.z);
   if (s.kind === 'telefono') { ctx.fillStyle = '#120c18'; ctx.fillRect(x - 6, yy - 4, 12, 7); ctx.fillStyle = '#e8e2d0'; ctx.fillRect(x - 5, yy - 3, 10, 5); ctx.fillStyle = '#333'; ctx.fillRect(x - 3, yy - 1, 6, 1); }
   else if (s.kind === 'contrato') { ctx.fillStyle = '#120c18'; ctx.fillRect(x - 6, yy - 5, 12, 10); ctx.fillStyle = '#f4f0e0'; ctx.fillRect(x - 5, yy - 4, 10, 8); ctx.fillStyle = '#8a8698'; ctx.fillRect(x - 3, yy - 2, 6, 1); ctx.fillRect(x - 3, yy, 5, 1); ctx.fillStyle = '#a3242c'; ctx.fillRect(x + 1, yy + 2, 3, 1); }
@@ -126,7 +126,7 @@ function drawShot(ctx, s, x, y) {
 }
 
 // ---- Efectos ----
-function drawFx(ctx, p, cam, opts) {
+export function drawFx(ctx, p, cam, opts) {
   const x = Math.round(p.x - cam), y = Math.round(p.y - p.z);
   const k = p.t / p.life;
   if (p.k === 'spark') {   // F25: estrella de impacto (rayos que se abren), sin aros de puntos
@@ -321,6 +321,11 @@ export function drawWorld(ctx, world, fx, opts = {}) {
   if (isChristmas()) drawSnowAt(ctx, world.tick);   // F26
   ctx.restore();
 
+  drawWorldOverlay(ctx, world, fx);
+}
+
+// Avisos encima del mundo (mensajes y «¡ADELANTE!»); los usa también el falso 3D (F27).
+export function drawWorldOverlay(ctx, world, fx) {
   if (fx && fx.msg) {
     ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, 34, W, fx.msg.sub ? 30 : 20);
     drawText(ctx, fx.msg.text, W / 2, 37, { color: '#ffd23f', scale: 2, align: 'center' });

@@ -139,4 +139,7 @@
 | T14.2 | Tests y código: cabeza de cada pose para el gorro; nieve determinista y lenta (F26) | ✅ `tests/navidad.test.js` (brazos y puños en alto no cuentan) |
 | T14.3 | Render: gorros, nieve, guirnalda, regalos, «¡FELIZ NAVIDAD!» y opción en la pausa (F26) | ✅ revisado en capturas (todas las poses de la banda y Tony) |
 | T11.2 | Tráiler navideño (25 dic): lo nuevo (Tony, Director, batería, público) y el modo navideño; `?heroes=` elige los músicos de los bots | ✅ `scripts/trailer/rec-navidad.mjs` + `TRAILER_VARIANT=navidad` · `tests/browser.test.js` |
+| T15.1 | Tests: cámara y coordenadas del 3D; el juego 2D no lleva Three.js; `3d.html` juega el nivel 1 sin errores (F27) | ✅ `tests/view3d.test.js` · `tests/browser.test.js` |
+| T15.2 | Escena del parking en 3D: suelo, pared, techo, luces, columnas, niebla; sprites, sombras, efectos y Navidad (F27) | ✅ `src/render/view3d.js` |
+| T15.3 | Enlace de prueba para que el usuario decida (F27) | ⬜ |
 | T7.4 | Publicar en `/games/arde-la-torre/` y añadir la tarjeta en `data/games.json` (`scripts/publicar.mjs`) | ✅ publicado el 19 nov 2026 («Publica, vamos allá») |

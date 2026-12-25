@@ -135,6 +135,12 @@ juegos/arde-la-torre/
 - `render/atlas.js`: `headOf(tipo, pose)` calcula y guarda la cabeza de cada fotograma (relativa al ancla) cuando carga la imagen.
 - `core/save.js`: opción `navidad` ('auto' | 'si' | 'no'); `main.js` la aplica con la fecha y los parámetros; la pausa la cambia.
 
+### 6.3 Falso 3D (F27)
+- `render/view3d.js` (Three.js, solo en `3d.html`): `toScene(x, y, z)` pasa de coordenadas del juego a la escena (X = x, altura = z, profundidad = y); `cameraFor(camX)` coloca la cámara para que el ancho visible a media profundidad sea ≈ 384; `createView3d()` monta la escena del parking y dibuja cada fotograma en un lienzo WebGL de 384×216 que se copia al lienzo del juego; después el marcador y los avisos 2D de siempre.
+- Sprites: cada actor tiene un lienzo pequeño donde se pinta su fotograma (con gorro si es Navidad) y que sirve de textura a un plano. Sombra: un disco oscuro en el suelo.
+- Efectos y avisos: `view.js` separa `drawWorldOverlay` (mensajes y «¡ADELANTE!»); las chispas se proyectan con la cámara y se dibujan encima.
+- `src/main-3d.js` = `view3d.js` + `main.js`; `build.mjs` genera `dist/3d.html` y `dist/3d-sin-red.html`. `dist/index.html` no lleva Three.js.
+
 ## 7. Arte con presupuesto cero (vía A, con un experimento de la vía B)
 
 ### 7.1 Vía A: Gemini o ChatGPT (por defecto)

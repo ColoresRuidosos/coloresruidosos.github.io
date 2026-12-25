@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "peerjs": "^1.5.5",
-    "qrcode-generator": "^1.4.4"
+    "qrcode-generator": "^1.4.4",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "esbuild": "^0.23.1",

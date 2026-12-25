@@ -67,6 +67,9 @@ function applyChristmas() { setChristmas(Q.has('navidad') || (!Q.has('nonavidad'
 applyChristmas();
 const app = { screen: 'titulo', t: 0, world: null, countdown: 0, pauseSel: 0, pausedBy: null, banner: null, results: null, net: 'PREPARANDO|LA SALA…' };
 window.__arde = app;
+// F27: en 3d.html, el nivel del parking se dibuja en falso 3D (si no hay WebGL, en 2D).
+const view3d = globalThis.ARDE_VIEW3D ? globalThis.ARDE_VIEW3D() : null;
+app.view3d = view3d;
 app.activity = false;
 window.__TITLE_MENU_Y = TITLE_MENU_Y;
 app.mode = Q.has('concierto') ? 'concierto' : 'historia';   // F19: HISTORIA o SOLO EL CONCIERTO
@@ -518,7 +521,7 @@ function draw() {
     case 'intro': drawIntro(ctx, app.world.level, app.t); break;
     case 'juego': case 'pausa': case 'superado': case 'final': case 'fin':
       if (app.screen === 'pausa' && app.pausedFrom === 'concierto') { drawConcertScreen(); drawPause(ctx, app.pauseSel, opts); break; }
-      drawWorld(ctx, app.world, fx, opts);
+      if (!(view3d && view3d.draw(ctx, app.world, fx, opts))) drawWorld(ctx, app.world, fx, opts);
       drawHud(ctx, app.world, { code: app.code, joinHint: app.code ? 'ÚNETE' : 'GOLPE' });
       if (app.screen === 'pausa') drawPause(ctx, app.pauseSel, opts);
       if (app.screen === 'superado') drawBanner(ctx, '¡PLANTA SUPERADA!', 'SEGUIMOS SUBIENDO…', app.t);

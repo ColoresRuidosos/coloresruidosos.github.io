@@ -408,3 +408,25 @@ test('T11.2 ?heroes elige los músicos de los bots (para grabar el tráiler); To
     await browser.close();
   }
 });
+
+test('T15.1 3d.html: el nivel 1 se juega en 3D sin errores y el lienzo no está vacío', { skip, timeout: 90000 }, async () => {
+  const browser = await pw.chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+  try {
+    const page = await browser.newPage({ viewport: { width: 768, height: 432 } });
+    const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(`file://${process.cwd()}/dist/3d.html?nonet&auto=2&bot&seed=3`);
+    await page.waitForFunction(() => window.__arde && window.__arde.screen === 'juego', null, { timeout: 30000 });
+    await page.waitForTimeout(2500);
+    assert.equal(await page.evaluate(() => window.__arde.view3d && window.__arde.view3d.active), true, 'se dibuja en 3D');
+    const colors = await page.evaluate(() => {
+      const c = document.getElementById('game'), d = c.getContext('2d').getImageData(0, 40, c.width, c.height - 60).data, set = new Set();
+      for (let i = 0; i < d.length; i += 4 * 97) set.add(`${d[i] >> 4},${d[i + 1] >> 4},${d[i + 2] >> 4}`);
+      return set.size;
+    });
+    assert.ok(colors > 20, `colores en pantalla: ${colors}`);
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/3d.png` });
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});

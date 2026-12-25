@@ -270,6 +270,15 @@ Al vencerlo, «¡A LA AZOTEA!», el **concierto final** (F17) y la pantalla de r
 - **Cajas y papeleras envueltas para regalo** (papel con lazo).
 - En el título, «¡FELIZ NAVIDAD!».
 
+**F27 Prueba de falso 3D «HD-2D»** (25 dic 2026, el usuario: «Que arranque la prueba», tras la evaluación de un mundo 3D al estilo de los beat 'em up 3D de los 90). Experimento aparte; el juego en 2D no cambia.
+- **Página aparte** `3d.html` (y su variante para el enlace de Claude). Solo el **nivel 1 (parking)** se dibuja en 3D; los demás niveles, el título, la selección y el concierto siguen en 2D.
+- **Misma jugabilidad**: la simulación, los controles, los móviles, el marcador y los textos no cambian. Solo cambia el dibujo.
+- **Escenario 3D sencillo**: suelo de hormigón con profundidad, pared del fondo con la imagen del parking, techo con fluorescentes que iluminan, columnas con franjas amarillas y negras en 3D (algunas delante de la acción), niebla al fondo.
+- **Personajes y objetos** con sus sprites actuales, como «cartones» de cara a la cámara, iluminados por las luces del parking, con su sombra en el suelo. Gorros y nieve si es Navidad.
+- **Cámara en perspectiva** que sigue a la banda desde un poco arriba; al ancho de la acción se ve lo mismo que en 2D, para que las oleadas y los bordes funcionen igual.
+- Golpes, chispas y avisos se dibujan encima, en su sitio.
+- Debe ir fluido en un ordenador normal y en un móvil de gama media (se dibuja a 384×216, como el 2D).
+
 **F21 Modo demostración** (20 nov 2026). Tras **1 minuto sin tocar nada en el menú principal**, el juego se juega solo, como en las recreativas: alterna una partida de un nivel con 4 bots y el concierto con 4 bots, con «DEMO · PULSA CUALQUIER BOTÓN». Cualquier tecla, botón, toque o clic vuelve al menú. Cada demostración dura 40 s y luego vuelve al menú. No toca la sala ni los jugadores unidos. Sin sonido hasta que alguien haya interactuado (regla del navegador).
 
 **F22 La batería de Jota** (20 nov 2026, el usuario: «el baterista en su ataque especial debería tener su batería, porque ni en el modo guitar hero sale»). En su especial «REDOBLE» aparece una batería delante de Jota (bombo, caja, tom y platillos) que golpea a ritmo. En el concierto, Jota toca detrás de su batería. Dibujo provisional por código.
