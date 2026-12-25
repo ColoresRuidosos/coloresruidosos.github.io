@@ -70,3 +70,23 @@ test('T14.2 con el brazo entero en alto (ancho), se elige la cabeza que está so
   assert.equal(hd.y, 10);
   assert.ok(Math.abs(hd.x - 18.5) <= 1, `x=${hd.x}`);
 });
+
+test('T14.4 gorros con punto fijo por personaje y pose (tabla), sin detectar la cabeza al jugar', async () => {
+  const { GORROS } = await import('../src/data/gorros.js');
+  const { headOf, resolveName } = await import('../src/render/atlas.js');
+  const fighters = ['antonio', 'pepe', 'dani', 'jota', 'becario', 'comercial', 'guardia', 'contable', 'ejecutiva', 'jefeSeguridad', 'recepcionista', 'director', 'presidente', 'manager'];
+  for (const t of fighters) {
+    const { FRAMES } = await import(`../src/data/atlas-${t}.js`);
+    for (const [n, [, , w, h, ox, oy]] of Object.entries(FRAMES)) {
+      if (n === 'portrait') continue;
+      assert.ok(n in GORROS[t], `${t}.${n} sin entrada`);
+      const g = GORROS[t][n];
+      if (!g) continue;
+      assert.ok(g[0] + ox >= -6 && g[0] + ox <= w + 6 && g[1] + oy >= -2 && g[1] + oy < h, `${t}.${n} fuera del dibujo: ${g}`);
+    }
+  }
+  // headOf lee la tabla (sin lienzo ni imagen cargada); Tony usa la hoja del Manager; las poses sustituidas usan la suya.
+  assert.deepEqual(headOf('pepe', 'throw0'), { dx: GORROS.pepe.throw0[0], dy: GORROS.pepe.throw0[1], w: GORROS.pepe.throw0[2] });
+  assert.deepEqual(headOf('tony', 'run0'), headOf('manager', resolveName('tony', 'run0')));
+  assert.equal(headOf('dani', 'dj0'), null);
+});

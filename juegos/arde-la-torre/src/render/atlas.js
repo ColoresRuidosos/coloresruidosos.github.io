@@ -15,7 +15,7 @@ import * as DIRECTOR from '../data/atlas-director.js';
 import * as PRESIDENTE from '../data/atlas-presidente.js';
 import * as BATERIA from '../data/atlas-bateria.js';
 import * as PUBLICO from '../data/atlas-publico.js';
-import { headTop } from './navidad.js';
+import { GORROS } from '../data/gorros.js';
 import * as MANAGER from '../data/atlas-manager.js';
 import * as OBJETOS from '../data/atlas-objetos.js';
 import { getSprite, getPortrait } from './sprites.js';
@@ -122,13 +122,18 @@ export function enemyFrameName(f) {
 export const frameName = (f) => (f.team === 'e' ? enemyFrameName(f) : heroFrameName(f));
 
 // Fotograma [x, y, w, h, ox, oy] de un tipo, con sustituciones; null si el tipo no tiene atlas.
-export function resolveFrame(type, name) {
+// Nombre de la pose que se dibuja de verdad (tras sustituciones y equivalencias).
+export function resolveName(type, name) {
   const src = SOURCES[type];
   if (!src) return null;
   const F = src.FRAMES, fb = src === OBJETOS ? {} : (type in { antonio: 1, pepe: 1, dani: 1, jota: 1 } ? FALLBACK : ENEMY_FALLBACK);
   let n = (OVERRIDE[type] && OVERRIDE[type][name]) || name;
   for (let k = 0; k < 8 && !F[n] && fb[n]; k++) n = (OVERRIDE[type] && OVERRIDE[type][fb[n]]) || fb[n];
-  return F[n] || F.idle0 || null;
+  return F[n] ? n : F.idle0 ? 'idle0' : null;
+}
+export function resolveFrame(type, name) {
+  const n = resolveName(type, name);
+  return n ? SOURCES[type].FRAMES[n] : null;
 }
 
 // Dibuja el fotograma con los pies en (x, y). Devuelve el alto dibujado (o 0 si no hay atlas).
@@ -148,22 +153,11 @@ export function drawFrame(ctx, type, palette, name, x, y, face = 1, scale = 1) {
 }
 
 // F26: cabeza de cada fotograma (para el gorro), relativa al ancla; se calcula una vez cuando carga la imagen.
-const heads = new Map();
+// Gorro de Navidad (F26): punto fijo por personaje y pose (tabla de scripts/gorros.py), sin detectar nada al jugar.
 export function headOf(type, name) {
-  const im = image(type);
-  const fr = im && resolveFrame(type, name);
-  if (!fr || typeof document === 'undefined') return null;
-  const key = `${type}:${fr.join(',')}`;
-  if (heads.has(key)) return heads.get(key);
-  const [sx, sy, sw, sh, ox, oy] = fr;
-  const c = document.createElement('canvas'); c.width = sw; c.height = sh;
-  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, sx, sy, sw, sh, 0, 0, sw, sh);
-  const d = g.getImageData(0, 0, sw, sh).data, a = new Uint8Array(sw * sh);
-  for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
-  const hd = headTop(a, sw, sh, 6, 7, ox);
-  const r = hd && { dx: hd.x - ox, dy: hd.y - oy, w: hd.w };
-  heads.set(key, r);
-  return r;
+  const n = resolveName(type, name), src = type === 'tony' ? 'manager' : type;
+  const g = n && GORROS[src] && GORROS[src][n];
+  return g ? { dx: g[0], dy: g[1], w: g[2] } : null;
 }
 
 // Objeto del suelo o arma en la mano (hoja «objetos»). Devuelve false si no hay dibujo.

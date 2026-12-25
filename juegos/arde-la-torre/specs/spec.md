@@ -270,6 +270,8 @@ Al vencerlo, «¡A LA AZOTEA!», el **concierto final** (F17) y la pantalla de r
 - **Cajas y papeleras envueltas para regalo** (papel con lazo).
 - En el título, «¡FELIZ NAVIDAD!».
 
+- **Gorros con punto fijo** (25 dic 2026, el usuario: «arréglalos con un punto de anclaje fijo por personaje y pose en lugar de detectar la cabeza»): cada personaje y pose tiene guardado dónde va el gorro (tabla revisada a mano); el juego no busca la cabeza mientras se juega. Igual en 2D y en la prueba 3D. Sin gorro en poses en que no se ve la cabeza (Dani girando en el aire).
+
 **F27 Prueba de falso 3D «HD-2D»** (25 dic 2026, el usuario: «Que arranque la prueba», tras la evaluación de un mundo 3D al estilo de los beat 'em up 3D de los 90). Experimento aparte; el juego en 2D no cambia.
 - **Página aparte** `3d.html` (y su variante para el enlace de Claude). Solo el **nivel 1 (parking)** se dibuja en 3D; los demás niveles, el título, la selección y el concierto siguen en 2D.
 - **Misma jugabilidad**: la simulación, los controles, los móviles, el marcador y los textos no cambian. Solo cambia el dibujo.
